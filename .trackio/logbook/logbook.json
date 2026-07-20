@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "title": "Repro - Heavy-Tailed AdaGrad",
+  "emoji": "🎯",
+  "space_id": "DineshAI/fiYjuwsbFE",
+  "paper": {
+    "openreview_id": "fiYjuwsbFE",
+    "arxiv_id": "2605.18694"
+  },
+  "tags": [
+    "icml2026-repro",
+    "paper-fiYjuwsbFE"
+  ],
+  "updated_at": "2026-07-20T08:35:38+00:00",
+  "root": {
+    "slug": "index",
+    "title": "Repro - Heavy-Tailed AdaGrad",
+    "file": "pages/index.md",
+    "children": [
+      {
+        "slug": "claim-1-heavy-tail-rate",
+        "title": "Claim 1 — Heavy-tail rate",
+        "file": "pages/claim-1-heavy-tail-rate/page.md",
+        "children": []
+      },
+      {
+        "slug": "claim-2-tail-index-adaptivity",
+        "title": "Claim 2 — Tail-index adaptivity",
+        "file": "pages/claim-2-tail-index-adaptivity/page.md",
+        "children": []
+      },
+      {
+        "slug": "claim-3-lower-bound",
+        "title": "Claim 3 — Lower bound",
+        "file": "pages/claim-3-lower-bound/page.md",
+        "children": []
+      },
+      {
+        "slug": "methods",
+        "title": "Methods",
+        "file": "pages/methods/page.md",
+        "children": []
+      },
+      {
+        "slug": "negative-controls",
+        "title": "Negative controls",
+        "file": "pages/negative-controls/page.md",
+        "children": []
+      },
+      {
+        "slug": "conclusion",
+        "title": "Conclusion",
+        "file": "pages/conclusion/page.md",
+        "children": []
+      }
+    ]
+  },
+  "agent_view_tokens": 1500,
+  "revision": "1784536538546145908"
+}

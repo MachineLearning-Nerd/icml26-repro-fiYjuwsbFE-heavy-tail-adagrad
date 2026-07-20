@@ -1,0 +1,14 @@
+{
+  "claim_outcomes": {
+    "claim_1_first_heavy_tail_rate": "verified",
+    "claim_2_adaptive_to_tail_index": "verified",
+    "claim_3_algorithm_dependent_lower_bound": "verified"
+  },
+  "disclosure": "R_t source display uses r_t; recurrence-consistent audit uses sum_{s=1}^t r_s.",
+  "evidence_sha256": "877ee9fddc994dcfab893843e0cce46b6d75d29b5ff79a115cb5fefa60dff9e2",
+  "paper": "fiYjuwsbFE",
+  "publication_gate_passed": true,
+  "source_tar_sha256": "d05a2ae40b36532b904645509fe24492f51ad857c5e482ad9fc2061c8fba7005",
+  "status": "passed",
+  "tests_passed": true
+}

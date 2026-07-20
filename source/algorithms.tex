@@ -1,0 +1,434 @@
+
+\section{$\protect\AdaGrad$ under Heavy-Tailed Noise\label{sec:AdaGrad}}
+
+The optimizer focused on in this work, $\AdaGrad$, is described in
+Algorithm \ref{alg:AdaGrad}. $\AdaGrad$ was independently introduced
+in two pioneering works by \citet{McMahanS10} and \citet{JMLR:v12:duchi11a}.
+The key mechanism of $\AdaGrad$ is to dynamically adjust the stepsize,
+i.e., $\frac{\gamma}{\lambda+\sqrt{\bv_{t}}}$, based on all stochastic
+gradient information up to the current iteration in a coordinate-wise
+manner.
+
+\subsection{Upper Bound}
+
+We present the first provable upper bound for $\AdaGrad$ under heavy-tailed
+noise in the following Theorem \ref{thm:main-AdaGrad-ub}, the proof
+of which is deferred to Appendix \ref{sec:AdaGrad-ub}.
+\begin{thm}
+\label{thm:main-AdaGrad-ub}Under Assumptions \ref{assu:lb}, \ref{assu:smooth},
+\ref{assu:unbias}, and \ref{assu:heavy}, let $\Delta\triangleq f(\bx_{1})-f_{\star}$,
+then for any $\gamma>0$ and $\lambda>0$, $\AdaGrad$ (Algorithm
+\ref{alg:AdaGrad}) guarantees
+\begin{align*}
+ & \E\left[\frac{1}{T}\sum_{t=1}^{T}\left\Vert \nabla f(\bx_{t})\right\Vert _{1}\right]\\
+\leq & \O\left(\frac{A}{\sqrt{T}}+\frac{C\left\Vert \bsig\right\Vert _{1}}{T^{\frac{\p-1}{\p}}}+\frac{\sqrt{B\left\Vert \bsig\right\Vert _{1}}}{T^{\frac{\p-1}{2\p}}}+\frac{\sqrt{C}\left\Vert \bsig\right\Vert _{1}}{T^{\frac{3\p-4}{4\p}}}\right),
+\end{align*}
+where $A\defeq d\lambda+\frac{\Delta}{\gamma}+\gamma\left\Vert \bL\right\Vert _{1}\ln\res_{T}$,
+$B\defeq\frac{\Delta}{\gamma}+\gamma\left\Vert \bL\right\Vert _{1}\ln\res_{T}$,
+$C\defeq\ln^{\frac{1}{\cp}+\frac{1}{2}}\res_{T}$, and $\res_{T}$
+is in the order of $\poly(T,\left\Vert \bL\right\Vert _{1},\left\Vert \bL\right\Vert _{\infty},\left\Vert \bsig\right\Vert _{\infty},\left\Vert \nabla f(\bx_{1})\right\Vert _{\infty},\gamma,1/\lambda)$.
+\end{thm}
+
+\begin{rem}
+For the precise definition of $\res_{T}$, we refer the reader to
+Theorem \ref{thm:AdaGrad-ub}.
+\end{rem}
+
+To the best of our knowledge, Theorem \ref{thm:main-AdaGrad-ub} provides
+the first convergence rate for $\AdaGrad$ under heavy-tailed noise
+when the tail index $\p$ lies in the regime $\left(\nicefrac{4}{3},2\right]$.
+Remarkably, this result holds under the standard assumptions without
+requiring any algorithmic modifications or prior knowledge of problem-dependent
+parameters. In contrast, the minimax rate $\Theta(1/T^{\frac{\p-1}{3\p-2}})$
+in the literature has been achieved only when problem-dependent parameters,
+particularly the value of $\p$, are assumed to be known.
+
+The important feature of Theorem \ref{thm:main-AdaGrad-ub} is its
+adaptivity. First, it is adaptive to the tail index $\p$. In other
+words, $\AdaGrad$ can automatically adapt to the largest admissible
+value of $\p$ without any tuning. In particular, in the boundary
+case $\p=2$, Theorem \ref{thm:main-AdaGrad-ub} recovers the well-known
+$\tilde{\O}(1/T^{\frac{1}{4}})$ rate of $\AdaGrad$, matching existing
+results in the literature \citep{pmlr-v195-wang23a,pmlr-v291-jiang25c}.
+Next, the convergence rate is also adaptive to the noise level $\left\Vert \bsig\right\Vert _{1}$,
+as in the existing analysis of $\AdaGrad$ under $\p=2$. More precisely,
+Theorem \ref{thm:main-AdaGrad-ub} recovers the best possible rate
+$\tilde{\O}(1/T^{\frac{1}{2}})$ in the noiseless case when $\bsig=\bzero$
+(or $\left\Vert \bsig\right\Vert _{1}$ is sufficiently small to be
+negligible). In summary, Theorem \ref{thm:main-AdaGrad-ub} is the
+first time demonstrating that $\AdaGrad$ is simultaneously adaptive
+to both the tail index $\p$ and the noise level $\left\Vert \bsig\right\Vert _{1}$.
+
+Therefore, we would like to highlight that, as far as we know, this
+is the first concrete theoretical evidence supporting the advantage
+of adaptive gradient methods over $\SGD$ under heavy-tailed noise.
+
+\paragraph{Novel technique in the analysis.}
+
+Now, we discuss the novel part of our proof. Following the literature
+on $\AdaGrad$, our analysis also employs a proxy stepsize proposed
+by \citet{pmlr-v97-ward19a} (also known as decorrelated stepsize
+\citep{pmlr-v178-faw22a}), i.e., a vector $\bw_{t}\in\R_{\geq0}^{d}$
+that is predictable (in other words, $\bw_{t}\in\F_{t-1}$) to approximate
+$\bv_{t}$. As far as we know, there are typically two choices for
+$\bw_{t}$ in the literature. One is to set $\bw_{t}\defeq\bv_{t-1}+(\nabla f(\bx_{t}))^{2}+\bsig^{2}$
+\citep{pmlr-v97-ward19a}. The other is to set $\bw_{t}\defeq\bv_{t-1}$
+\citep{pmlr-v195-wang23a}.
+
+The technical contribution of our analysis is to further generalize
+the first kind of proxy stepsize. Concretely, we set
+\[
+\bw_{t}\defeq\bv_{t-1}+(\nabla f(\bx_{t}))^{2}+\bc^{2},
+\]
+where $\bc\in\R_{\geq0}^{d}$ is a free parameter that can be determined
+at the end of the proof. Though this extension seems simple, it is
+in fact critical to the analysis. If one simply picks $\bc=\bsig$
+as in many existing works (e.g., \citet{pmlr-v291-jiang25c}), the
+best possible rate we can derive is in the order of $\tilde{\O}(1/T^{\frac{2\p-3}{2\p}})$,
+which is always worse than the rate $\tilde{\O}(1/T^{\frac{3\p-4}{4\p}})$
+given in Theorem \ref{thm:main-AdaGrad-ub}. Instead, in our proof,
+we pick
+\[
+\bc_{i}\defeq\frac{\bsig_{i}T^{\frac{1}{2}-\frac{1}{\cp}}}{D_{T,i}^{\frac{1}{2}-\frac{1}{\cp}}},\forall i\in\left[d\right],
+\]
+where
+\[
+D_{T,i}\defeq2\ln\left(1+\frac{\bsig_{i}T^{\frac{1}{\p}}+\E\left[\sqrt{\sum_{t=1}^{T}(\nabla_{i}f(\bx_{t}))^{2}}\right]}{\lambda/\sqrt{2}}\right).
+\]
+This choice turns out to be the key to obtaining the rate $\tilde{\O}(1/T^{\frac{3\p-4}{4\p}})$
+stated in Theorem \ref{thm:main-AdaGrad-ub}.
+
+In particular, our choice of $\bc$ degenerates to $\bsig$ when $\p=2$,
+since $\frac{1}{2}-\frac{1}{\cp}=0$ due to $\cp=\frac{\p}{\p-1}=2$,
+meaning that our $\bw_{t}$ naturally recovers the popular proxy stepsize
+$\bw_{t}=\bv_{t-1}+(\nabla f(\bx_{t}))^{2}+\bsig^{2}$ in the classical
+finite-variance situation. Thus, our technique is indeed a novel generalization.
+
+For more details of this technique, see Appendix \ref{sec:AdaGrad-ub}.
+
+\subsection{Algorithm-Dependent Lower Bound}
+
+\begin{algorithm*}[t]
+\caption{\label{alg:AdaGradNorm}$\protect\AdaGradNorm$ \citep{pmlr-v97-ward19a}}
+
+\textbf{Input:} initial point $\bx_{1}\in\R^{d}$, learning rate $\gamma>0$,
+hyperparameter $\lambda>0$
+
+\textbf{Initialization:} $v_{0}=0$
+
+\textbf{for} $t=1$ \textbf{to} $T$ \textbf{do}
+
+$\quad$$v_{t}=v_{t-1}+\left\Vert \bg_{t}\right\Vert _{2}^{2}$
+
+$\quad$$\bx_{t+1}=\bx_{t}-\frac{\gamma}{\lambda+\sqrt{v_{t}}}\bg_{t}$
+
+\textbf{end for}
+\end{algorithm*}
+
+In this subsection, we provide the first algorithm-dependent lower
+bound for $\AdaGrad$ under heavy-tailed non-convex optimization.
+\begin{thm}
+\label{thm:main-AdaGrad-lb-1d}Let $d=1$, for any given $\Delta>0$,
+$L>0$, $\p\in\left(1,2\right]$, $\sigma\geq0$, $0<\epsilon\leq\sqrt{2\Delta L}$,
+$\sx_{1}\in\R$, $\gamma>0$, there exists a function $f:\R\to\R$
+associated with a stochastic gradient oracle $g$ satisfying Assumptions
+\ref{assu:lb} (and also $f(\sx_{1})-\inf_{\sx\in\R}f(\sx)\leq\Delta$),
+\ref{assu:smooth} (with parameter $L$), \ref{assu:unbias}, and
+\ref{assu:heavy} (with parameters $\p$ and $\sigma$). Moreover,
+if using $\AdaGrad$ (Algorithm \ref{alg:AdaGrad}), with initial
+point $\sx_{1}$, learning rate $\gamma$, and hyperparameter $\lambda=0$,
+to optimize $f$ by interacting with $g$, one must use at least
+\[
+\Omega\left(\frac{\frac{\Delta^{2}}{\gamma^{2}}+\gamma^{2}L^{2}\ln^{2}(\frac{\gamma L}{\epsilon})}{\epsilon^{2}}+\frac{\left(\frac{\Delta^{2}}{\gamma^{2}}+\gamma^{2}L^{2}\ln^{2}(\frac{\gamma L}{\epsilon})\right)\sigma^{\frac{\p}{\p-1}}}{\epsilon^{\frac{3\p-2}{\p-1}}}\right)
+\]
+iterations to make $\E\left[\frac{1}{T}\sum_{t=1}^{T}\left|f'(\sx_{t})\right|\right]\leq\O(\epsilon)$
+for small enough $\epsilon$.
+\end{thm}
+
+\begin{rem}
+The requirement of $\lambda=0$ is only for simplicity. See Theorem
+\ref{thm:AdaGrad-lb-1d} for the full version that allows $\lambda\geq0$.
+\end{rem}
+
+\begin{rem}
+For simplicity, we restrict our attention to the case $d=1$. Following
+the proof of Theorem 4 in \citet{pmlr-v291-jiang25c}, Theorem \ref{thm:main-AdaGrad-lb-1d}
+can be extended to the high-dimensional setting.
+\end{rem}
+
+Theorem \ref{thm:main-AdaGrad-lb-1d} provides the first algorithm-dependent
+lower bound for $\AdaGrad$ in the case $d=1$, explicitly capturing
+the dependence on the input learning rate.
+
+To better understand Theorem \ref{thm:main-AdaGrad-lb-1d}, let us
+first consider $\p=2$, corresponding to the finite-variance setting.
+In this case, Theorem \ref{thm:main-AdaGrad-lb-1d} degenerates to
+\[
+\Omega\left(\frac{\frac{\Delta^{2}}{\gamma^{2}}+\gamma^{2}L^{2}\ln^{2}(\frac{\gamma L}{\epsilon})}{\epsilon^{2}}+\frac{\left(\frac{\Delta^{2}}{\gamma^{2}}+\gamma^{2}L^{2}\ln^{2}(\frac{\gamma L}{\epsilon})\right)\sigma^{2}}{\epsilon^{4}}\right).
+\]
+We claim that the above bound improves upon the existing one-dimensional
+lower bound 
+\[
+\Omega\left(\frac{\Delta L\ln(\frac{\Delta L}{\epsilon^{2}})}{\epsilon^{2}}+\frac{\Delta L\sigma^{2}\ln(\frac{\Delta L}{\epsilon^{2}})}{\epsilon^{4}}\right)
+\]
+established by \citet{pmlr-v291-jiang25c} (see their Lemma 16). Indeed,
+note that
+\begin{align*}
+ & \inf_{\gamma>0}\frac{\Delta^{2}}{\gamma^{2}}+\gamma^{2}L^{2}\ln^{2}\left(\frac{\gamma L}{\epsilon}\right)\\
+= & \inf_{\eta>0}\frac{\Delta L}{2}\left(\frac{1}{\eta}+\eta\ln^{2}\left(\frac{2\eta\Delta L}{\epsilon^{2}}\right)\right)\geq\frac{\Delta L}{2}\ln\left(\frac{2\Delta L}{\epsilon^{2}}\right),
+\end{align*}
+where we substitute $\gamma=\sqrt{2\eta\Delta/L}$ in the first step
+and apply Lemma \ref{lem:AdaGrad-lb-1d-numeric-2} in the second step.
+Therefore, our lower bound for $\AdaGrad$ is strictly more refined
+than the best-known one in the literature.
+
+For general $\p\in\left(1,2\right]$, Theorem \ref{thm:main-AdaGrad-lb-1d}
+is saying that, without any prior information on $\Delta$ and $L$,
+$\AdaGrad$ is impossible to attain the minimax rate $\Omega\left(\frac{\Delta L}{\epsilon^{2}}+\frac{\Delta L\sigma^{\frac{\p}{\p-1}}}{\epsilon^{\frac{3\p-2}{\p-1}}}\right)$
+\citep{NEURIPS2020_b05b57f6,liu2025nonconvex,pmlr-v313-liu26a} for
+non-convex optimization under heavy-tailed noise. Moreover, even if
+$\Delta$ and $L$ are known, Theorem \ref{thm:main-AdaGrad-lb-1d}
+indicates that an extra polylogarithmic factor is also unavoidable
+for $\AdaGrad$. These two facts together reveal some fundamental
+limitations of $\AdaGrad$.
+
+Since the proof is rather technical, we provide only a brief overview
+here and refer the interested reader to Appendix \ref{sec:AdaGrad-lb}
+for the analysis. Our proof builds upon the framework developed in
+\citet{pmlr-v291-jiang25c} and \citet{pmlr-v258-hubler25a}. Concretely,
+we show that for a certain stochastic gradient oracle, one can construct
+a function parameterized by the learning rate $\gamma$ such that,
+with constant probability, $f'(\sx_{t})\geq\Omega(\epsilon)$ for
+any $t\in\left[T\right]$ if $T$ is smaller than a threshold that
+also depends on $\gamma$. As a consequence, we derive an algorithm-dependent
+lower bound that explicitly captures the dependence on the input learning
+rate.
+
+Finally, we suspect that our lower bound is not tight in $\epsilon$.
+Improving it could be an interesting task that we hope will be addressed
+in the future.
+
+\section{$\protect\AdaGradNorm$ Can be Faster, Conditionally}
+
+In this section, we consider a variant of $\AdaGrad$, namely $\AdaGradNorm$
+(Algorithm \ref{alg:AdaGradNorm}). Unlike $\AdaGrad$, $\AdaGradNorm$
+no longer maintains a coordinate-wise update rule. Instead, its stepsize
+is now a scalar and is constructed based on the accumulated squared
+norm of the stochastic gradients in history. Although $\AdaGradNorm$
+is not widely implemented in practice, it is popular in theoretical
+studies due to its simplicity.
+\begin{rem}
+Our analysis of $\AdaGradNorm$ still applies under the common norm-based
+heavy-tailed assumption, i.e., $\E_{t-1}\left[\left\Vert \bxi_{t}\right\Vert _{2}^{\p}\right]\leq\sigma^{\p}$
+for some $\sigma\geq0$. However, to avoid introducing more assumptions,
+we still consider the coordinate-wise Assumption \ref{assu:heavy}
+in the analysis of $\AdaGradNorm$.
+\end{rem}
+
+
+\subsection{A Faster Upper Bound}
+\begin{thm}
+\label{thm:main-AdaGradNorm-ub-bounded}Under Assumptions \ref{assu:lb},
+\ref{assu:smooth}, \ref{assu:unbias}, and \ref{assu:heavy}, suppose
+$f^{\star}\defeq\sup_{\bx\in\R^{d}}f(\bx)<+\infty$, let $\Delta_{\star}\triangleq f^{\star}-f_{\star}$,
+then for any $\gamma>0$ and $\lambda>0$, $\AdaGradNorm$ (Algorithm
+\ref{alg:AdaGradNorm}) guarantees
+\[
+\E\left[\frac{1}{T}\sum_{t=1}^{T}\left\Vert \nabla f(\bx_{t})\right\Vert _{2}\right]\leq\O\left(\frac{A}{\sqrt{T}}+\frac{\sqrt{B\left\Vert \bsig\right\Vert _{\p}}}{T^{\frac{\p-1}{2\p}}}\right),
+\]
+where $A\defeq\sqrt{\frac{\lambda\Delta_{\star}}{\gamma}}+\frac{\Delta_{\star}}{\gamma}+\gamma\left\Vert \bL\right\Vert _{\infty}$
+and $B\defeq\frac{\Delta_{\star}}{\gamma}+\gamma\left\Vert \bL\right\Vert _{\infty}$.
+\end{thm}
+
+\begin{rem}
+In fact, we can prove a bound using $\E\left[\frac{1}{T}\sum_{t=1}^{T}\left\Vert \nabla f(\bx_{t})\right\Vert _{2}^{2}\right]$
+as a stricter convergence metric (see (\ref{eq:main-AdaGradNorm-ub-bounded-5})
+later).
+\end{rem}
+
+\begin{rem}
+Without additionally assuming an upper boundedness on the objective
+function, we can still show that $\AdaGradNorm$ converges at a rate
+of $\tilde{\O}(1/T^{\frac{3\p-4}{4\p}})$, in the same order as Theorem
+\ref{thm:main-AdaGrad-ub}. The interested reader could refer to Theorem
+\ref{thm:AdaGradNorm-ub} in Appendix \ref{sec:AdaGradNorm-ub} for
+details.
+\end{rem}
+
+The key result in this section is Theorem \ref{thm:main-AdaGradNorm-ub-bounded},
+stating a faster rate for $\AdaGradNorm$ under an extra assumption
+of bounded objectives, which has also been considered in the existing
+literature on adaptive gradient methods (e.g., \citet{NEURIPS2021_ac10ff19,pmlr-v267-chezhegov25a}).
+
+Before moving on, we would like to discuss Theorem \ref{thm:main-AdaGradNorm-ub-bounded}
+further. First, it gives a faster rate $\O(1/T^{\frac{\p-1}{2\p}})$
+without any extra polylogarithmic terms, which never becomes vacuous
+for any $\p\in\left(1,2\right]$, significantly improving upon Theorem
+\ref{thm:main-AdaGrad-ub}. Moreover, similar to Theorem \ref{thm:main-AdaGrad-ub},
+it still adapts to the tail index $\p$ and the noise level $\left\Vert \bsig\right\Vert _{\p}$\footnote{Note that the change from $\left\Vert \bsig\right\Vert _{1}$ in Theorem
+\ref{thm:main-AdaGrad-ub} to $\left\Vert \bsig\right\Vert _{\p}$
+in Theorem \ref{thm:main-AdaGradNorm-ub-bounded} is reasonable and
+can be expected, since we are using the $2$-norm as the convergence
+metric.}, reflecting the power of adaptive gradient methods. More interestingly,
+this result perfectly matches the best-known rate $\O(1/T^{\frac{\p-1}{2\p}})$
+achieved by $\NSGD\text{(}\mathtt{M}\text{)}$ in the case where problem-dependent
+parameters are unknown in advance \citep{pmlr-v258-hubler25a,liu2025nonconvex}.
+
+Finally, we would like to comment that, even under the assumption
+of bounded objective functions, it is unclear to us whether $\AdaGrad$
+can achieve the rate $\O(1/T^{\frac{\p-1}{2\p}})$, since the proof
+strategy of Theorem \ref{thm:main-AdaGradNorm-ub-bounded} is specifically
+designed for $\AdaGradNorm$ (see Remark \ref{rem:main-AdaGradNorm-ub-bounded-remark-1}).
+
+\subsection{Theoretical Analysis}
+
+In this subsection, we aim to prove Theorem \ref{thm:main-AdaGradNorm-ub-bounded}.
+Our proof is strongly inspired by the recent work of \citet{pmlr-v313-liu26a},
+which shows that $\AdaGradNorm$ guarantees an optimal regret bound
+in online convex optimization under heavy-tailed noise, even without
+knowing $\p$. Although the problems studied are quite different,
+one will see that the underlying ideas and proof strategies are closely
+related (see Remark \ref{rem:main-AdaGradNorm-ub-bounded-remark-2}).
+
+\begin{proof}[Proof of Theorem \ref{thm:main-AdaGradNorm-ub-bounded}]
+In the following proof, let us denote the stepsize in $\AdaGradNorm$
+by $\gamma_{t}\defeq\frac{\gamma}{\lambda+\sqrt{v_{t}}},\forall t\in\N$.
+
+We start with Assumption \ref{assu:smooth} and use the update rule
+of $\AdaGradNorm$ to obtain
+\begin{align*}
+f(\bx_{t+1}) & \leq f(\bx_{t})+\left\langle \nabla f(\bx_{t}),\bx_{t+1}-\bx_{t}\right\rangle +\frac{\left\Vert \bx_{t+1}-\bx_{t}\right\Vert _{\bL}^{2}}{2}\\
+ & =f(\bx_{t})-\gamma_{t}\left\langle \nabla f(\bx_{t}),\bg_{t}\right\rangle +\frac{\gamma_{t}^{2}\left\Vert \bg_{t}\right\Vert _{\bL}^{2}}{2}\\
+ & \leq f(\bx_{t})-\gamma_{t}\left\langle \nabla f(\bx_{t}),\bg_{t}\right\rangle +\frac{\gamma_{t}^{2}\left\Vert \bL\right\Vert _{\infty}\left\Vert \bg_{t}\right\Vert _{2}^{2}}{2}.
+\end{align*}
+Divide both sides of the above inequality by $\gamma_{t}$ and rearrange
+terms to have
+\[
+\left\langle \nabla f(\bx_{t}),\bg_{t}\right\rangle \leq\frac{f(\bx_{t})-f(\bx_{t+1})}{\gamma_{t}}+\frac{\gamma_{t}\left\Vert \bL\right\Vert _{\infty}\left\Vert \bg_{t}\right\Vert _{2}^{2}}{2},
+\]
+which implies the following inequality after taking expectations on
+both sides (due to Assumption \ref{assu:unbias}),
+\begin{align}
+ & \E\left[\left\Vert \nabla f(\bx_{t})\right\Vert _{2}^{2}\right]\nonumber \\
+\leq & \E\left[\frac{f(\bx_{t})-f(\bx_{t+1})}{\gamma_{t}}\right]+\frac{\left\Vert \bL\right\Vert _{\infty}\E\left[\gamma_{t}\left\Vert \bg_{t}\right\Vert _{2}^{2}\right]}{2}.\label{eq:main-AdaGradNorm-ub-bounded-1}
+\end{align}
+\begin{rem}
+\label{rem:main-AdaGradNorm-ub-bounded-remark-1}The above derivation
+cannot be applied to $\AdaGrad$ due to the coordinate-wise stepsize
+in it.
+\end{rem}
+
+\vspace{-0.1cm}
+\begin{rem}
+\label{rem:main-AdaGradNorm-ub-bounded-remark-2}The reader familiar
+with the online convex optimization literature, and in particular
+with the regret analysis of $\AdaGradNorm$, may notice that (\ref{eq:main-AdaGradNorm-ub-bounded-1})
+is closely related to the standard inequality characterizing single-step
+progress, if recognizing $f(\bx_{t})-f_{\star}$ as a notion of ``distance''.
+Therefore, under the boundedness assumption on the objective function,
+one may expect that $\E\left[\sum_{t=1}^{T}\left\Vert \nabla f(\bx_{t})\right\Vert _{2}^{2}\right]$
+grows sublinearly in $T$.
+
+However, the classical regret bound for $\AdaGradNorm$ is proved
+in the deterministic setting (or under finite-variance noise). Thanks
+to recent progress by \citet{pmlr-v313-liu26a}, which has proved
+that $\AdaGradNorm$ is also robust to heavy-tailed noise and achieves
+an optimal regret bound without knowing $\p$. Inspired by \citet{pmlr-v313-liu26a},
+we are able to present the following analysis.
+\end{rem}
+
+We sum (\ref{eq:main-AdaGradNorm-ub-bounded-1}) from $t=1$ to $T$
+to have
+\begin{align}
+ & \E\left[\sum_{t=1}^{T}\left\Vert \nabla f(\bx_{t})\right\Vert _{2}^{2}\right]\nonumber \\
+\leq & \E\left[\sum_{t=1}^{T}\frac{f(\bx_{t})-f(\bx_{t+1})}{\gamma_{t}}\right]+\frac{\left\Vert \bL\right\Vert _{\infty}}{2}\E\left[\sum_{t=1}^{T}\gamma_{t}\left\Vert \bg_{t}\right\Vert _{2}^{2}\right].\label{eq:main-AdaGradNorm-ub-bounded-2}
+\end{align}
+Observe that
+\begin{align}
+ & \sum_{t=1}^{T}\frac{f(\bx_{t})-f(\bx_{t+1})}{\gamma_{t}}\nonumber \\
+= & \frac{f(\bx_{1})-f_{\star}}{\gamma_{1}}-\frac{f(\bx_{T+1})-f_{\star}}{\gamma_{T}}\nonumber \\
+ & +\sum_{t=1}^{T-1}\left(\frac{1}{\gamma_{t+1}}-\frac{1}{\gamma_{t}}\right)\left(f(\bx_{t+1})-f_{\star}\right)\nonumber \\
+\leq & \frac{f(\bx_{1})-f_{\star}}{\gamma_{1}}+\sum_{t=1}^{T-1}\left(\frac{1}{\gamma_{t+1}}-\frac{1}{\gamma_{t}}\right)\left(f(\bx_{t+1})-f_{\star}\right)\nonumber \\
+\overset{(a)}{\leq} & \frac{\Delta_{\star}}{\gamma_{T}}=\frac{\lambda\Delta_{\star}}{\gamma}+\frac{\Delta_{\star}}{\gamma}\sqrt{v_{T}},\label{eq:main-AdaGradNorm-ub-bounded-3}
+\end{align}
+where $(a)$ is due to
+\begin{eqnarray*}
+\frac{1}{\gamma_{t}}\leq\frac{1}{\gamma_{t+1}}, & f\leq f^{\star}, & \Delta_{\star}=f^{\star}-f_{\star}.
+\end{eqnarray*}
+
+Moreover, we note that
+\begin{align}
+\gamma_{t}\left\Vert \bg_{t}\right\Vert _{2}^{2} & =\frac{\gamma\left\Vert \bg_{t}\right\Vert _{2}^{2}}{\lambda+\sqrt{v_{t}}}\leq\frac{\gamma\left\Vert \bg_{t}\right\Vert _{2}^{2}}{\sqrt{\lambda^{2}+v_{t}}}\nonumber \\
+ & \leq2\gamma\left(\sqrt{\lambda^{2}+v_{t}}-\sqrt{\lambda^{2}+v_{t-1}}\right)\nonumber \\
+\Rightarrow\sum_{t=1}^{T}\gamma_{t}\left\Vert \bg_{t}\right\Vert _{2}^{2} & \leq2\gamma\left(\sqrt{\lambda^{2}+v_{T}}-\lambda\right)\leq2\gamma\sqrt{v_{T}}.\label{eq:main-AdaGradNorm-ub-bounded-4}
+\end{align}
+
+To ease the notation, we write $u_{T}=\sum_{t=1}^{T}\left\Vert \nabla f(\bx_{t})\right\Vert _{2}^{2}$.
+Plug (\ref{eq:main-AdaGradNorm-ub-bounded-3}) and (\ref{eq:main-AdaGradNorm-ub-bounded-4})
+back into (\ref{eq:main-AdaGradNorm-ub-bounded-2}) to obtain
+\begin{align*}
+ & \E\left[u_{T}\right]\leq\frac{\lambda\Delta_{\star}}{\gamma}+\left(\frac{\Delta_{\star}}{\gamma}+\gamma\left\Vert \bL\right\Vert _{\infty}\right)\E\left[\sqrt{v_{T}}\right]\\
+\overset{(b)}{\leq} & \frac{\lambda\Delta_{\star}}{\gamma}+\sqrt{2}\left(\frac{\Delta_{\star}}{\gamma}+\gamma\left\Vert \bL\right\Vert _{\infty}\right)\left(\left\Vert \bsig\right\Vert _{\p}T^{\frac{1}{\p}}+\E\left[\sqrt{u_{T}}\right]\right)\\
+\overset{(c)}{\leq} & \frac{\lambda\Delta_{\star}}{\gamma}+\sqrt{2}\left(\frac{\Delta_{\star}}{\gamma}+\gamma\left\Vert \bL\right\Vert _{\infty}\right)\left(\left\Vert \bsig\right\Vert _{\p}T^{\frac{1}{\p}}+\sqrt{\E\left[u_{T}\right]}\right),
+\end{align*}
+where $(b)$ holds by Lemma \ref{lem:main-AdaGradNorm-v} and $(c)$
+is due to H\"{o}lder's inequality. Note that by AM-GM inequality
+\begin{align*}
+ & \sqrt{2}\left(\frac{\Delta_{\star}}{\gamma}+\gamma\left\Vert \bL\right\Vert _{\infty}\right)\sqrt{\E\left[u_{T}\right]}\\
+\leq & \left(\frac{\Delta_{\star}}{\gamma}+\gamma\left\Vert \bL\right\Vert _{\infty}\right)^{2}+\frac{\E\left[u_{T}\right]}{2}.
+\end{align*}
+Next, we rearrange terms, plug in $u_{T}=\sum_{t=1}^{T}\left\Vert \nabla f(\bx_{t})\right\Vert _{2}^{2}$,
+and divide both sides by $T$ to obtain
+\begin{equation}
+\E\left[\frac{1}{T}\sum_{t=1}^{T}\left\Vert \nabla f(\bx_{t})\right\Vert _{2}^{2}\right]\leq\O\left(\frac{A^{2}}{T}+\frac{B\left\Vert \bsig\right\Vert _{\p}}{T^{\frac{\p-1}{\p}}}\right),\label{eq:main-AdaGradNorm-ub-bounded-5}
+\end{equation}
+where $A=\sqrt{\frac{\lambda\Delta_{\star}}{\gamma}}+\frac{\Delta_{\star}}{\gamma}+\gamma\left\Vert \bL\right\Vert _{\infty}$
+and $B=\frac{\Delta_{\star}}{\gamma}+\gamma\left\Vert \bL\right\Vert _{\infty}$
+are defined in the statement of Theorem \ref{thm:main-AdaGradNorm-ub-bounded}.
+
+Finally, we can apply the following inequality to recover Theorem
+\ref{thm:main-AdaGradNorm-ub-bounded}, 
+\begin{align*}
+ & \E\left[\frac{1}{T}\sum_{t=1}^{T}\left\Vert \nabla f(\bx_{t})\right\Vert _{2}\right]\leq\E\left[\sqrt{\frac{1}{T}\sum_{t=1}^{T}\left\Vert \nabla f(\bx_{t})\right\Vert _{2}^{2}}\right]\\
+\leq & \sqrt{\E\left[\frac{1}{T}\sum_{t=1}^{T}\left\Vert \nabla f(\bx_{t})\right\Vert _{2}^{2}\right]}\overset{(\ref{eq:main-AdaGradNorm-ub-bounded-5})}{\leq}\O\left(\frac{A}{\sqrt{T}}+\frac{\sqrt{B\left\Vert \bsig\right\Vert _{\p}}}{T^{\frac{\p-1}{2\p}}}\right),
+\end{align*}
+where the first step holds by the concavity of $\sqrt{\sx}$ and the
+second step is due to H\"{o}lder's inequality.
+\end{proof}
+
+The above proof relies on the following lemma, which shows that the
+term $\E\left[\sqrt{v_{t}}\right]$ can be upper bounded by $\left\Vert \bsig\right\Vert _{\p}t^{\frac{1}{\p}}$
+and $\E\left[\sqrt{u_{t}}\right]$ for any $\p\in\left[1,2\right]$.
+Essentially the same observation was also made in \citet{pmlr-v313-liu26a}.
+\begin{lem}
+\label{lem:main-AdaGradNorm-v}Under Assumption \ref{assu:heavy},
+for any $t\in\N$, $\AdaGradNorm$ (Algorithm \ref{alg:AdaGradNorm})
+guarantees
+\[
+\E\left[\sqrt{v_{t}}\right]\leq\sqrt{2}\left\Vert \bsig\right\Vert _{\p}t^{\frac{1}{\p}}+\E\left[\sqrt{2u_{t}}\right],
+\]
+where $u_{t}\triangleq\sum_{s=1}^{t}\left\Vert \nabla f(\bx_{s})\right\Vert _{2}^{2},\forall t\in$$\N$.
+\end{lem}
+
+\begin{proof}
+By the definition of $v_{t}$, we have
+\begin{align*}
+\sqrt{v_{t}} & =\sqrt{\sum_{s=1}^{t}\left\Vert \bg_{s}\right\Vert _{2}^{2}}=\sqrt{\sum_{s=1}^{t}\left\Vert \bxi_{s}+\nabla f(\bx_{s})\right\Vert _{2}^{2}}\\
+ & \leq\sqrt{2\sum_{s=1}^{t}\left\Vert \bxi_{s}\right\Vert _{2}^{2}+2\sum_{s=1}^{t}\left\Vert \nabla f(\bx_{s})\right\Vert _{2}^{2}}\\
+ & \leq\sqrt{2\sum_{s=1}^{t}\left\Vert \bxi_{s}\right\Vert _{2}^{2}}+\sqrt{2u_{t}}\\
+ & \leq\sqrt{2}\left(\sum_{s=1}^{t}\sum_{i=1}^{d}\left|\bxi_{s,i}\right|^{\p}\right)^{\frac{1}{\p}}+\sqrt{2u_{t}},
+\end{align*}
+where the last step is by applying $\left\Vert \cdot\right\Vert _{2}\leq\left\Vert \cdot\right\Vert _{\p}$
+twice when $\p\in\left[1,2\right]$, i.e.,
+\[
+\sqrt{\sum_{s=1}^{t}\left\Vert \bxi_{s}\right\Vert _{2}^{2}}\leq\sqrt{\sum_{s=1}^{t}\left\Vert \bxi_{s}\right\Vert _{\p}^{2}}\leq\left(\sum_{s=1}^{t}\left\Vert \bxi_{s}\right\Vert _{\p}^{\p}\right)^{\frac{1}{\p}}.
+\]
+Finally, by H\"{o}lder's inequality, we conclude that
+\begin{align*}
+\E\left[\sqrt{v_{t}}\right] & \leq\sqrt{2}\left(\E\left[\sum_{s=1}^{t}\sum_{i=1}^{d}\left|\bxi_{s,i}\right|^{\p}\right]\right)^{\frac{1}{\p}}+\E\left[\sqrt{2u_{t}}\right]\\
+ & \leq\sqrt{2}\left\Vert \bsig\right\Vert _{\p}t^{\frac{1}{\p}}+\E\left[\sqrt{2u_{t}}\right],
+\end{align*}
+where the last step is due to $\E\left[\left|\bxi_{s,i}\right|^{\p}\right]\leq\bsig_{i}^{\p},\forall s\in\left[t\right],i\in\left[d\right]$
+by Assumption \ref{assu:heavy}. 
+\end{proof}
+

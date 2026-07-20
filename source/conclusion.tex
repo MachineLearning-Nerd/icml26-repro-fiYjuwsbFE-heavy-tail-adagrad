@@ -1,0 +1,39 @@
+
+\section{Conclusion, Limitations, and Future Work\label{sec:conclusion}}
+
+\paragraph{Conclusion.}
+
+This work makes the first attempt to understand whether $\AdaGrad$,
+the origin of adaptive gradient methods, can converge in non-convex
+optimization under heavy-tailed noise. We partially address this question
+by establishing the first convergence rate for $\AdaGrad$ when the
+tail index $\p$ lies in the range $\left(\nicefrac{4}{3},2\right]$.
+Importantly, the obtained rate adapts to the tail index and the noise
+level simultaneously. Moreover, we derive an algorithm-dependent lower
+bound for $\AdaGrad$ in the same setting when $d=1$, suggesting
+that the existing minimax rate for heavy-tailed non-convex optimization
+is not attainable by $\mathtt{AdaGrad}$. In addition, we show that
+$\AdaGradNorm$, a popular variant of $\AdaGrad$ in theoretical studies,
+can achieve a faster rate for all $\p\in\left(1,2\right]$ when the
+objective function is bounded. We believe these results shed new light
+on the empirical success of adaptive gradient methods.
+
+\paragraph{Limitations.}
+
+This study has two main limitations. First, the derived upper bound
+for $\AdaGrad$ becomes vacuous when $\p\in\left(1,\nicefrac{4}{3}\right]$.
+Second, the algorithm-dependent lower bound does not significantly
+improve upon the minimax rate in terms of $\epsilon$. Determining
+whether these upper and lower bounds are both loose, or whether one
+of them is in fact tight, is an important direction for future research.
+
+\paragraph{Future Work.}
+
+Several promising directions remain open for future investigation.
+For example, it is worthwhile to study whether more widely implemented
+adaptive gradient methods (e.g., $\Adam$ and $\AdamW$) can converge
+under heavy-tailed noise and to characterize their limitations, thereby
+helping to demystify their strong performance in practice. Another
+direction is to analyze the convergence behavior of adaptive gradient
+methods under both heavy-tailed noise and other more realistic assumptions,
+such as the generalized smoothness condition proposed by \citet{Zhang2020Why}.

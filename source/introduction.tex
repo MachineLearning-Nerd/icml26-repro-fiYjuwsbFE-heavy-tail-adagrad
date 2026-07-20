@@ -1,0 +1,209 @@
+
+\section{Introduction}
+
+The heavy-tailed phenomenon has been widely observed in the optimization
+process for modern machine learning tasks across various domains \citep{pmlr-v97-simsekli19a,pmlr-v139-garg21b,pmlr-v238-battash24a},
+and is particularly prevalent when training attention-based models
+\citep{NIPS2017_3f5ee243,NEURIPS2020_b05b57f6,ahn2024linear}. More
+concretely, it refers to the gradient noise (i.e., the difference
+between the stochastic gradient and the true gradient) having only
+a finite $\p$-th moment for some $\p\in\left(1,2\right]$, rather
+than satisfying the classical finite-variance condition (i.e., $\p=2$)
+commonly adopted in the stochastic optimization literature \citep{doi:10.1137/16M1080173,lan2020first}. 
+
+For first-order methods, two approaches are known to guarantee provable
+convergence in non-convex optimization under heavy-tailed noise. One
+way is based on gradient clipping (i.e., Clipped Stochastic Gradient
+Descent ($\ClipSGD$)), which artificially limits the norm of the
+stochastic gradient within a user-specific threshold \citep{NEURIPS2020_b05b57f6,pmlr-v195-liu23c,pmlr-v202-sadiev23a,NEURIPS2023_4c454d34}.
+The other kind relies on gradient normalization, as recently discovered
+by \citet{pmlr-v258-hubler25a,liu2025nonconvex,JMLR:v26:24-1991},
+who show that the normalization mechanism in Normalized Stochastic
+Gradient Descent (with Momentum) ($\NSGD\text{(}\text{\ensuremath{\mathtt{M}}}\text{)}$)
+\citep{nesterov1984minimization,pmlr-v119-cutkosky20b} can also successfully
+tackle heavy-tailed noise. Interestingly, \citet{pmlr-v258-hubler25a,liu2025nonconvex}
+also provided a convergence rate achieved without any prior knowledge
+of problem-dependent parameters, which is the first in the literature.
+In particular, the feature of not requiring any information on the
+tail index $\p$ highlights a key advantage of using $\NSGD\text{(}\text{\ensuremath{\mathtt{M}}}\text{)}$.
+
+Despite the progress, an important gap still remains between theory
+and practice. Specifically, the above results cannot cover a well-known
+class of algorithms widely used in practice, namely, adaptive gradient
+methods, whose empirical effectiveness has been repeatedly demonstrated
+in the training of neural networks, including large language models.
+This class includes $\AdaGrad$, introduced in two pioneering works
+\citep{McMahanS10,JMLR:v12:duchi11a}, followed by $\RMSProp$ \citep{tieleman2012lecture},
+then more practical algorithms nowadays, such as $\Adam$ \citep{kingma2014adam}
+and $\AdamW$ \citep{loshchilov2018decoupled}, along with many further
+variants. In other words, the reason for the strong performance of
+adaptive gradient methods under heavy-tailed noise remains largely
+unclear and warrants further exploration.
+
+To the best of our knowledge, only one recent work by \citet{pmlr-v267-chezhegov25a}
+studies $\AdaGrad$- and $\Adam$-based methods under heavy-tailed
+noise. However, their work has some limitations that we will discuss
+below. 
+
+First and foremost, the main results presented in \citet{pmlr-v267-chezhegov25a}
+are established for \textit{delayed} adaptive gradient algorithms
+introduced by \citet{pmlr-v89-li19c}, in which the stepsize constructed
+at the $t$-th iteration depends only on stochastic gradients up to
+time $t-1$, rather than time $t$. It is known that the delayed variant
+requires a different style of theoretical analysis, since it makes
+the stepsize and the stochastic gradient conditionally independent.
+Moreover, this modification is rarely implemented in practice. Consequently,
+the applicability of their theoretical guarantees to practical algorithms
+is limited, leaving the gap open.
+
+Next, Theorem 3.3 in \citet{pmlr-v267-chezhegov25a} is the only result
+in their work not for the delayed setting. However, it still cannot
+directly apply to $\AdaGrad$ and $\Adam$, as the algorithms considered
+there do not employ the coordinate-wise update and additionally require
+gradient clipping. Moreover, from a theoretical perspective, their
+Theorem 3.3 has two shortcomings. One is the extra assumption of
+boundedness for objective functions, which is stronger than the standard
+lower boundedness condition in the non-convex optimization literature,
+thereby reducing the generality. The other is requiring the value
+of problem-dependent parameters (e.g., the tail index $\p$) as inputs
+to ensure convergence, contradicting the original purpose of adaptive
+gradient methods.
+
+Therefore, \citet{pmlr-v267-chezhegov25a} cannot fully explain the
+empirical success of adaptive gradient methods under heavy-tailed
+noise, leaving a large room for further improvement.
+
+Motivated by the above discussion, we are naturally led to the following
+question:
+\begin{center}
+\textit{Can adaptive gradient methods converge under heavy-tailed
+noise in non-convex optimization, without any algorithmic modifications,
+nonstandard assumptions, or prior knowledge of problem-dependent parameters?}
+\par\end{center}
+
+\subsection{Our Contributions}
+
+In this work, we take the first step toward answering the above question
+through a case study of $\AdaGrad$, the origin of adaptive gradient
+methods, and make the following contributions:
+\begin{itemize}
+\item In Theorem \ref{thm:main-AdaGrad-ub}, we show that $\AdaGrad$ provably
+converges at a rate of $\tilde{\O}(1/T^{\frac{3\p-4}{4\p}})$ after
+$T$ iterations under heavy-tailed noise in non-convex optimization,
+which is meaningful when $\p\in\left(\nicefrac{4}{3},2\right]$. To
+the best of our knowledge, this result provides the first theoretical
+justification for the convergence of $\AdaGrad$ in the heavy-tailed
+setting, without any algorithmic modifications, nonstandard assumptions,
+or prior knowledge of problem-dependent parameters, thereby (partially)
+confirming the question asked earlier.
+\item In Theorem \ref{thm:main-AdaGrad-lb-1d}, we establish the first algorithm-dependent
+lower bound for $\AdaGrad$ in heavy-tailed non-convex optimization,
+explicitly capturing the dependence on the input learning rate. Our
+result suggests that the existing minimax rate for heavy-tailed non-convex
+optimization \citep{NEURIPS2020_b05b57f6,liu2025nonconvex,pmlr-v313-liu26a}
+is generally not attainable by $\AdaGrad$. Even in the special case
+of $\p=2$, our bound also improves upon the existing lower bound
+for $\AdaGrad$ proved by \citet{pmlr-v291-jiang25c}.
+\end{itemize}
+Moreover, we study $\AdaGradNorm$ \citep{pmlr-v97-ward19a}, a popular
+variant of $\AdaGrad$ in theoretical research.
+\begin{itemize}
+\item In Theorem \ref{thm:main-AdaGradNorm-ub-bounded}, we prove that $\AdaGradNorm$
+converges at a rate of $\O(1/T^{\frac{\p-1}{2\p}})$ under the additional
+assumption of bounded objectives, as considered in \citet{pmlr-v267-chezhegov25a}.
+This rate never becomes vacuous for any $\p\in\left(1,2\right]$ and
+also does not require any prior information on problem-dependent parameters.
+\item In Theorem \ref{thm:AdaGradNorm-ub}, we further provide an upper
+bound of $\tilde{\O}(1/T^{\frac{3\p-4}{4\p}})$ for $\AdaGradNorm$
+without the extra boundedness assumption, matching the rate for $\AdaGrad$
+in terms of $T$ in the same setting.
+\end{itemize}
+Finally, in Section \ref{sec:conclusion}, we also discuss the limitations
+of our work and outline possible future directions.
+
+\subsection{Related Work}
+
+We first review the literature on adaptive gradient methods.
+
+\paragraph{Adaptive gradient methods.}
+
+The study of adaptive gradient methods traces back to two pioneering
+works \citep{McMahanS10,JMLR:v12:duchi11a}, independently introducing
+the first adaptive gradient method $\AdaGrad$. Later on, $\RMSProp$,
+a combination of $\AdaGrad$ and the mean square estimation technique,
+was proposed by \citet{tieleman2012lecture}. By further incorporating
+momentum into $\RMSProp$, $\Adam$ was developed in the seminal work
+of \citet{kingma2014adam}. Furthermore, \citet{loshchilov2018decoupled}
+introduced decoupled weight decay into $\Adam$, resulting in a new
+algorithm now known as $\AdamW$. In addition to these methods, numerous
+variants exist in the literature, for example, $\mathtt{AMSGrad}$
+\citep{j.2018on} and $\mathtt{Adafactor}$ \citep{pmlr-v80-shazeer18a}.
+
+Although many adaptive gradient methods were originally designed to
+guarantee sublinear regret in online convex optimization (e.g., $\AdaGrad$
+and $\Adam$), they have been observed to perform well across a wide
+range of modern machine learning tasks, which are however typically
+non-convex. As far as we know, \citet{pmlr-v97-ward19a} established
+the first provable rate for $\AdaGradNorm$ (a simple variant of $\AdaGrad$),
+serving as a cornerstone of theoretical studies for adaptive gradient
+methods in non-convex optimization. Subsequently, a large body of
+work has developed comprehensive studies of the convergence theory
+for different adaptive gradient methods, including $\AdaGrad$, $\RMSProp$,
+$\Adam$, and $\AdamW$ (or their variants), in both deterministic
+and stochastic non-convex optimization \citep{NEURIPS2018_90365351,de2018convergence,Zou_2019_CVPR,shi2021rmsprop,defossez2022a,kavis2022high,pmlr-v178-faw22a,NEURIPS2022_b6260ae5,pmlr-v195-faw23a,pmlr-v202-liu23aa,pmlr-v202-attia23a,NEURIPS2023_eb1a323f,NEURIPS2023_7ac19fdc,pmlr-v195-wang23a,10.1145/3637528.3671718,NEURIPS2024_14bb27f6,liu2025adagrad,pmlr-v291-jiang25c,zhang2025convergence,JMLR:v26:24-0523}.
+However, under the classical finite-variance assumption (or similar
+conditions), the existing theory does not reflect a substantial advantage
+of adaptive gradient methods over $\SGD$, as they share the same
+convergence rate $\tilde{\O}(1/T^{\frac{1}{4}})$ in terms of the
+time horizon $T$ to find a stationary point.
+
+As for lower bounds of adaptive gradient methods, the only result
+we are aware of is for $\AdaGrad$\footnote{For $\AdaGrad$, \citet{crawshaw2025complexity} also proved a lower
+bound result that is not directly comparable to \citet{pmlr-v291-jiang25c}
+due to a different setting.} under $\p=2$ given by \citet{pmlr-v291-jiang25c}, which establishes
+a complexity lower bound of $\Omega((\Delta L\epsilon^{-2}+\Delta L\sigma^{2}\epsilon^{-4})\ln(\Delta L\epsilon^{-2}))$\footnote{For convenience, we only state their result in the one-dimensional
+case. \citet{pmlr-v291-jiang25c} also established a lower bound in
+the high-dimensional case.} to find an $\epsilon$-stationary point, where $\Delta$ denotes
+the initial function value gap, $L>0$ is the smoothness parameter,
+and $\sigma\geq0$ characterizes the noise level. This bound is larger
+than the minimax rate for stochastic non-convex optimization under
+the finite-variance condition \citep{arjevani2023lower}. However,
+it is not algorithm-dependent, since it fails to capture the dependence
+on the input learning rate.\\
+
+Next, we provide a basic background on smooth non-convex optimization
+under heavy-tailed noise.
+
+\paragraph{Upper bound under heavy-tailed noise.}
+
+For clipping-based algorithms (e.g., $\ClipSGD$), several works have
+established the optimal convergence rate $\O(1/T^{\frac{\p-1}{3\p-2}})$
+(or $\tilde{\O}(1/T^{\frac{\p-1}{3\p-2}})$) in both expectation and
+high probability \citep{NEURIPS2020_b05b57f6,NEURIPS2021_26901deb,pmlr-v195-liu23c,NEURIPS2023_4c454d34}.
+Such rates are always derived based on the prior value of problem-dependent
+parameters, in particular, the tail index $\p$. Recent works \citep{pmlr-v258-hubler25a,liu2025nonconvex,JMLR:v26:24-1991}
+further show that the normalization-based method (i.e., $\NSGD\text{(}\mathtt{M}\text{)}$)
+can also achieve the optimal rate of $\O(1/T^{\frac{\p-1}{3\p-2}})$
+when prior information about the problem is available. Moreover, \citet{pmlr-v258-hubler25a,liu2025nonconvex}
+also prove that $\NSGD\text{(}\mathtt{M}\text{)}$ can converge at
+a rate of $\O(1/T^{\frac{\p-1}{2\p}})$ without any prior information.
+
+\paragraph{Lower bound under heavy-tailed noise.}
+
+For non-convex optimization under heavy-tailed noise, to find an $\epsilon$-stationary
+point in expectation, any (possibly randomized) algorithm must query
+at least $\Omega(\Delta L\epsilon^{-2}+\Delta L\sigma^{\frac{\p}{\p-1}}\epsilon^{-\frac{3\p-2}{\p-1}})$
+stochastic gradients \citep{NEURIPS2020_b05b57f6,liu2025nonconvex,pmlr-v313-liu26a},
+where $\p\in\left(1,2\right]$ is the tail index, $\Delta$ denotes
+the initial function value gap, $L>0$ is the smoothness parameter,
+and $\sigma\geq0$ characterizes the noise level. However, the algorithm
+(e.g., $\ClipSGD$) that can achieve this minimax lower bound often
+requires prior knowledge of all these parameters, which is usually
+not practical.
+
+Recently, \citet{pmlr-v258-hubler25a} establishes the first algorithm-dependent
+lower bound for $\NSGD$ in one-dimensional optimization that captures
+the dependence on the stepsize and batch size when problem-dependent
+parameters are unknown in advance. In particular, their result can
+be simplified to an $\Omega((\Delta^{4}+L^{4})\epsilon^{-4}+\sigma^{\frac{2\p}{\p-1}}\epsilon^{-\frac{2\p}{\p-1}})$
+lower bound for $\NSGD$ when no prior information is available.

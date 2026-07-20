@@ -1,0 +1,847 @@
+
+\section{Upper Bound for $\protect\AdaGrad$\label{sec:AdaGrad-ub}}
+
+This section provides the full statement of Theorem \ref{thm:main-AdaGrad-ub}
+and its proof.
+
+\subsection{Full Theorem and Its Proof}
+\begin{thm}[Full statement of Theorem \ref{thm:main-AdaGrad-ub}]
+\label{thm:AdaGrad-ub}Under Assumptions \ref{assu:lb}, \ref{assu:smooth},
+\ref{assu:unbias}, and \ref{assu:heavy}, let $\Delta\triangleq f(\bx_{1})-f_{\star}$,
+then for any $\gamma>0$ and $\lambda>0$, $\AdaGrad$ (Algorithm
+\ref{alg:AdaGrad}) guarantees
+\begin{align*}
+\E\left[\frac{1}{T}\sum_{t=1}^{T}\left\Vert \nabla f(\bx_{t})\right\Vert _{1}\right]\leq & \O\left(\frac{d\lambda+\frac{\Delta}{\gamma}+\gamma\left\Vert \bL\right\Vert _{1}\ln\res_{T}}{\sqrt{T}}+\frac{\left\Vert \bsig\right\Vert _{1}\ln^{\frac{1}{\cp}+\frac{1}{2}}\res_{T}}{T^{\frac{\p-1}{\p}}}\right.\\
+ & \left.\quad+\frac{\sqrt{\left(\frac{\Delta}{\gamma}+\gamma\left\Vert \bL\right\Vert _{1}\ln\res_{T}\right)\left\Vert \bsig\right\Vert _{1}}}{T^{\frac{\p-1}{2\p}}}+\frac{\left\Vert \bsig\right\Vert _{1}\ln^{\frac{1}{2\cp}+\frac{1}{4}}\res_{T}}{T^{\frac{3\p-4}{4\p}}}\right),
+\end{align*}
+where $\res_{T}=1+\frac{\sqrt{2}\left\Vert \bsig\right\Vert _{\infty}T^{\frac{1}{\p}}+2\left\Vert \nabla f(\bx_{1})\right\Vert _{\infty}T^{\frac{1}{2}}+2\gamma\sqrt{\left\Vert \bL\right\Vert _{1}\left\Vert \bL\right\Vert _{\infty}}T^{\frac{3}{2}}}{\lambda}$
+is introduced in Lemma \ref{lem:AdaGrad-ln-bound}.
+\end{thm}
+
+\begin{proof}
+In the following proof, let
+\begin{equation}
+\bc_{i}\defeq\frac{\bsig_{i}T^{\frac{1}{2}-\frac{1}{\cp}}}{D_{T,i}^{\frac{1}{2}-\frac{1}{\cp}}},\forall i\in\left[d\right],\label{eq:AdaGrad-ub-c}
+\end{equation}
+where
+\begin{equation}
+D_{T,i}\defeq2\ln\left(1+\frac{\sqrt{2}\bsig_{i}T^{\frac{1}{\p}}+\E\left[\sqrt{2\bu_{T,i}}\right]}{\lambda}\right),\forall i\in\left[d\right].\label{eq:AdaGrad-ub-D}
+\end{equation}
+By Lemma \ref{lem:AdaGrad-ln-bound}, we have
+\begin{equation}
+\E\left[\ln\left(1+\frac{\bv_{T,i}}{\lambda^{2}}\right)\right]\leq D_{T,i}\leq2\ln\res_{T}.\label{eq:AdaGrad-ub-ineq}
+\end{equation}
+
+We sum up the inequality in Lemma \ref{lem:AdaGrad-core} (with $\bc$
+defined in (\ref{eq:AdaGrad-ub-c})) from $t=1$ to $T$ and use $f(\bx_{1})-f(\bx_{T+1})\leq\Delta$
+(Assumption \ref{assu:lb}) to have
+\begin{align*}
+\frac{\gamma}{2}\E\left[\sum_{t=1}^{T}\left\Vert \frac{(\nabla f(\bx_{t}))^{2}}{\lambda+\sqrt{\bw_{t}}}\right\Vert _{1}\right] & \leq\Delta+\gamma\sum_{i=1}^{d}\frac{\bsig_{i}^{2}}{\bc_{i}}\sum_{t=1}^{T}\left(\E\left[\frac{\bg_{t,i}^{2}}{\lambda^{2}+\bv_{t,i}}\right]\right)^{\frac{2}{\cp}}+\gamma\sum_{i=1}^{d}\left(\bc_{i}+\frac{\gamma\bL_{i}}{2}\right)\sum_{t=1}^{T}\E\left[\frac{\bg_{t,i}^{2}}{\lambda^{2}+\bv_{t,i}}\right]\\
+ & \overset{(a)}{\leq}\Delta+\gamma\sum_{i=1}^{d}\frac{\bsig_{i}^{2}}{\bc_{i}}T^{1-\frac{2}{\cp}}\left(\E\left[\ln\left(1+\frac{\bv_{T,i}}{\lambda^{2}}\right)\right]\right)^{\frac{2}{\cp}}+\gamma\sum_{i=1}^{d}\left(\bc_{i}+\frac{\gamma\bL_{i}}{2}\right)\E\left[\ln\left(1+\frac{\bv_{T,i}}{\lambda^{2}}\right)\right]\\
+ & \overset{(\ref{eq:AdaGrad-ub-ineq})}{\leq}\Delta+\gamma\sum_{i=1}^{d}\left(\frac{\bsig_{i}^{2}}{\bc_{i}}T^{1-\frac{2}{\cp}}D_{T,i}^{\frac{2}{\cp}}+\bc_{i}D_{T,i}\right)+\gamma^{2}\left\Vert \bL\right\Vert _{1}\ln\res_{T}\\
+ & \overset{(\ref{eq:AdaGrad-ub-c})}{=}\Delta+2\gamma\sum_{i=1}^{d}\bsig_{i}T^{\frac{1}{2}-\frac{1}{\cp}}D_{T,i}^{\frac{1}{\cp}+\frac{1}{2}}+\gamma^{2}\left\Vert \bL\right\Vert _{1}\ln\res_{T}\\
+ & \overset{(\ref{eq:AdaGrad-ub-ineq})}{\leq}\Delta+2^{\frac{1}{\cp}+\frac{3}{2}}\gamma\left\Vert \bsig\right\Vert _{1}T^{\frac{1}{2}-\frac{1}{\cp}}\ln^{\frac{1}{\cp}+\frac{1}{2}}\res_{T}+\gamma^{2}\left\Vert \bL\right\Vert _{1}\ln\res_{T}\\
+ & \overset{(b)}{=}\Delta+4\gamma\left\Vert \bsig\right\Vert _{1}T^{\frac{1}{\p}-\frac{1}{2}}\ln^{\frac{1}{\cp}+\frac{1}{2}}\res_{T}+\gamma^{2}\left\Vert \bL\right\Vert _{1}\ln\res_{T},
+\end{align*}
+where $(a)$ is by applying Lemma \ref{lem:AdaGrad-general-ln} with
+$q=\frac{2}{\cp}$ and $q=1$ and $(b)$ is due to $\frac{1}{\cp}\leq\frac{1}{2}$
+and $\frac{1}{2}-\frac{1}{\cp}=\frac{1}{\p}-\frac{1}{2}$. Divide
+both sides of the above inequality by $\frac{\gamma}{2}$ to obtain
+\begin{equation}
+\E\left[\sum_{t=1}^{T}\left\Vert \frac{(\nabla f(\bx_{t}))^{2}}{\lambda+\sqrt{\bw_{t}}}\right\Vert _{1}\right]\leq\frac{2\Delta}{\gamma}+2\gamma\left\Vert \bL\right\Vert _{1}\ln\res_{T}+8\left\Vert \bsig\right\Vert _{1}T^{\frac{1}{\p}-\frac{1}{2}}\ln^{\frac{1}{\cp}+\frac{1}{2}}\res_{T}.\label{eq:AdaGrad-ub-1}
+\end{equation}
+
+Next, recall that $\bu_{t,i}=\sum_{s=1}^{t}(\nabla_{i}f(\bx_{s}))^{2},\forall t\in\N$
+(introduced in Lemma \ref{lem:AdaGrad-v}), we hence have
+\begin{align}
+\E\left[\sqrt{\bu_{T,i}}\right] & =\E\left[\sqrt{\frac{\bu_{T,i}}{\lambda+\sqrt{\bv_{T,i}+\bu_{T,i}+\bc_{i}^{2}}}\times\left(\lambda+\sqrt{\bv_{T,i}+\bu_{T,i}+\bc_{i}^{2}}\right)}\right]\nonumber \\
+ & \overset{(c)}{\leq}\sqrt{\E\left[\frac{\bu_{T,i}}{\lambda+\sqrt{\bv_{T,i}+\bu_{T,i}+\bc_{i}^{2}}}\right]\E\left[\lambda+\sqrt{\bv_{T,i}+\bu_{T,i}+\bc_{i}^{2}}\right]}\nonumber \\
+ & \leq\sqrt{\E\left[\sum_{t=1}^{T}\frac{(\nabla_{i}f(\bx_{t}))^{2}}{\lambda+\sqrt{\bw_{t,i}}}\right]\E\left[\lambda+\sqrt{\bv_{T,i}+\bu_{T,i}+\bc_{i}^{2}}\right]}\nonumber \\
+ & \overset{(d)}{\leq}\sqrt{\E\left[\sum_{t=1}^{T}\frac{(\nabla_{i}f(\bx_{t}))^{2}}{\lambda+\sqrt{\bw_{t,i}}}\right]\left(\lambda+\bc_{i}+\sqrt{2}\bsig_{i}T^{\frac{1}{\p}}+\sqrt{3}\E\left[\sqrt{\bu_{T,i}}\right]\right)}\nonumber \\
+ & \overset{(\ref{eq:AdaGrad-ub-c})}{=}\sqrt{\E\left[\sum_{t=1}^{T}\frac{(\nabla_{i}f(\bx_{t}))^{2}}{\lambda+\sqrt{\bw_{t,i}}}\right]\left(\lambda+\frac{\bsig_{i}}{D_{T,i}^{\frac{1}{2}-\frac{1}{\cp}}}T^{\frac{1}{2}-\frac{1}{\cp}}+\sqrt{2}\bsig_{i}T^{\frac{1}{\p}}+\sqrt{3}\E\left[\sqrt{\bu_{T,i}}\right]\right)},\label{eq:AdaGrad-ub-2}
+\end{align}
+where $(c)$ is by H\"{o}lder's inequality and $(d)$ follows similar
+steps to proving Lemma \ref{lem:AdaGrad-v}. Now, we consider two
+cases:
+\begin{casenv}
+\item $D_{T,i}\geq1$: in this case, we have
+\[
+\frac{\bsig_{i}}{D_{T,i}^{\frac{1}{2}-\frac{1}{\cp}}}T^{\frac{1}{2}-\frac{1}{\cp}}\leq\bsig_{i}T^{\frac{1}{2}-\frac{1}{\cp}}=\bsig_{i}T^{\frac{1}{\p}-\frac{1}{2}}\leq\bsig_{i}T^{\frac{1}{\p}},
+\]
+which implies that
+\[
+\E\left[\sqrt{\bu_{T,i}}\right]\overset{(\ref{eq:AdaGrad-ub-2})}{\leq}\sqrt{\E\left[\sum_{t=1}^{T}\frac{(\nabla_{i}f(\bx_{t}))^{2}}{\lambda+\sqrt{\bw_{t,i}}}\right]\left(\lambda+\left(1+\sqrt{2}\right)\bsig_{i}T^{\frac{1}{\p}}+\sqrt{3}\E\left[\sqrt{\bu_{T,i}}\right]\right)}.
+\]
+\item $D_{T,i}<1$: in this case, we have
+\[
+1>D_{T,i}\overset{(\ref{eq:AdaGrad-ub-D})}{=}2\ln\left(1+\frac{\sqrt{2}\bsig_{i}T^{\frac{1}{\p}}+\E\left[\sqrt{2\bu_{T,i}}\right]}{\lambda}\right),
+\]
+which implies that
+\[
+\E\left[\sqrt{\bu_{T,i}}\right]\leq\bsig_{i}T^{\frac{1}{\p}}+\E\left[\sqrt{\bu_{T,i}}\right]\leq\frac{\sqrt{e}-1}{\sqrt{2}}\lambda.
+\]
+\end{casenv}
+Therefore, we always have
+\[
+\E\left[\sqrt{\bu_{T,i}}\right]\leq\sqrt{\E\left[\sum_{t=1}^{T}\frac{(\nabla_{i}f(\bx_{t}))^{2}}{\lambda+\sqrt{\bw_{t,i}}}\right]\left(\lambda+\left(1+\sqrt{2}\right)\bsig_{i}T^{\frac{1}{\p}}+\sqrt{3}\E\left[\sqrt{\bu_{T,i}}\right]\right)}+\frac{\sqrt{e}-1}{\sqrt{2}}\lambda.
+\]
+Sum up the above inequality for all $i\in\left[d\right]$ to have
+\begin{align}
+\E\left[\sum_{i=1}^{d}\sqrt{\bu_{T,i}}\right] & \leq\sum_{i=1}^{d}\sqrt{\E\left[\sum_{t=1}^{T}\frac{(\nabla_{i}f(\bx_{t}))^{2}}{\lambda+\sqrt{\bw_{t,i}}}\right]\left(\lambda+\left(1+\sqrt{2}\right)\bsig_{i}T^{\frac{1}{\p}}+\sqrt{3}\E\left[\sqrt{\bu_{T,i}}\right]\right)}+\frac{\sqrt{e}-1}{\sqrt{2}}d\lambda\nonumber \\
+ & \overset{(e)}{\leq}\sqrt{\left(\sum_{i=1}^{d}\E\left[\sum_{t=1}^{T}\frac{(\nabla_{i}f(\bx_{t}))^{2}}{\lambda+\sqrt{\bw_{t,i}}}\right]\right)\left(d\lambda+\left(1+\sqrt{2}\right)\left\Vert \bsig\right\Vert _{1}T^{\frac{1}{\p}}+\sqrt{3}\E\left[\sum_{i=1}^{d}\sqrt{\bu_{T,i}}\right]\right)}+\frac{\sqrt{e}-1}{\sqrt{2}}d\lambda\nonumber \\
+ & =\sqrt{\E\left[\sum_{t=1}^{T}\left\Vert \frac{(\nabla f(\bx_{t}))^{2}}{\lambda+\sqrt{\bw_{t}}}\right\Vert _{1}\right]\left(d\lambda+\left(1+\sqrt{2}\right)\left\Vert \bsig\right\Vert _{1}T^{\frac{1}{\p}}+\sqrt{3}\E\left[\sum_{i=1}^{d}\sqrt{\bu_{T,i}}\right]\right)}+\frac{\sqrt{e}-1}{\sqrt{2}}d\lambda\nonumber \\
+\Rightarrow\E\left[\sum_{i=1}^{d}\sqrt{\bu_{T,i}}\right] & \leq\O\left(d\lambda+\E\left[\sum_{t=1}^{T}\left\Vert \frac{(\nabla f(\bx_{t}))^{2}}{\lambda+\sqrt{\bw_{t}}}\right\Vert _{1}\right]+\sqrt{\E\left[\sum_{t=1}^{T}\left\Vert \frac{(\nabla f(\bx_{t}))^{2}}{\lambda+\sqrt{\bw_{t}}}\right\Vert _{1}\right]\left\Vert \bsig\right\Vert _{1}T^{\frac{1}{\p}}}\right),\label{eq:AdaGrad-ub-3}
+\end{align}
+where $(e)$ is due to Cauchy-Schwarz inequality.
+
+Now, we combine (\ref{eq:AdaGrad-ub-1}) and (\ref{eq:AdaGrad-ub-3})
+to obtain
+\begin{align*}
+\E\left[\sum_{i=1}^{d}\sqrt{\bu_{T,i}}\right]\leq & \O\left(d\lambda+\frac{\Delta}{\gamma}+\gamma\left\Vert \bL\right\Vert _{1}\ln\res_{T}+\left\Vert \bsig\right\Vert _{1}T^{\frac{1}{\p}-\frac{1}{2}}\ln^{\frac{1}{\cp}+\frac{1}{2}}\res_{T}\right.\\
+ & \left.\quad+\sqrt{\left(\frac{\Delta}{\gamma}+\gamma\left\Vert \bL\right\Vert _{1}\ln\res_{T}+\left\Vert \bsig\right\Vert _{1}T^{\frac{1}{\p}-\frac{1}{2}}\ln^{\frac{1}{\cp}+\frac{1}{2}}\res_{T}\right)\left\Vert \bsig\right\Vert _{1}T^{\frac{1}{\p}}}\right).
+\end{align*}
+Lastly, we observe that
+\[
+\sum_{i=1}^{d}\sqrt{\bu_{T,i}}=\sum_{i=1}^{d}\sqrt{\sum_{t=1}^{T}(\nabla_{i}f(\bx_{t}))^{2}}\geq\frac{\sum_{i=1}^{d}\sum_{t=1}^{T}\left|\nabla_{i}f(\bx_{t})\right|}{\sqrt{T}}=\frac{\sum_{t=1}^{T}\left\Vert \nabla f(\bx_{t})\right\Vert _{1}}{\sqrt{T}},
+\]
+which gives us
+\begin{align*}
+\E\left[\frac{1}{T}\sum_{t=1}^{T}\left\Vert \nabla f(\bx_{t})\right\Vert _{1}\right]\leq & \O\left(\frac{d\lambda+\frac{\Delta}{\gamma}+\gamma\left\Vert \bL\right\Vert _{1}\ln\res_{T}}{\sqrt{T}}+\frac{\left\Vert \bsig\right\Vert _{1}\ln^{\frac{1}{\cp}+\frac{1}{2}}\res_{T}}{T^{\frac{\p-1}{\p}}}\right.\\
+ & \left.\quad+\frac{\sqrt{\left(\frac{\Delta}{\gamma}+\gamma\left\Vert \bL\right\Vert _{1}\ln\res_{T}\right)\left\Vert \bsig\right\Vert _{1}}}{T^{\frac{\p-1}{2\p}}}+\frac{\left\Vert \bsig\right\Vert _{1}\ln^{\frac{1}{2\cp}+\frac{1}{4}}\res_{T}}{T^{\frac{3\p-4}{4\p}}}\right).
+\end{align*}
+\end{proof}
+
+
+\subsection{Helpful Lemmas}
+
+To prove Theorem \ref{thm:AdaGrad-ub}, we require the following four
+lemmas. Before presenting them, we recall a key ingredient in our
+analysis, the generalized proxy stepsize, defined as follows
+\[
+\bw_{t}\defeq\bv_{t-1}+(\nabla f(\bx_{t}))^{2}+\bc^{2}\in\F_{t-1},
+\]
+where $\bc\in\R_{\geq0}^{d}$ is a free parameter that will be specified
+in the final proof. As discussed in Section \ref{sec:AdaGrad}, it
+plays a crucial role in establishing the final convergence rate.
+
+We are now ready to give the first result, Lemma \ref{lem:AdaGrad-core},
+which characterizes the per-iteration progress of $\AdaGrad$.
+\begin{lem}
+\label{lem:AdaGrad-core}Under Assumptions \ref{assu:smooth}, \ref{assu:unbias},
+and \ref{assu:heavy}, for any $\bc\in\R_{\geq0}^{d}$ and $t\in\N$,
+$\AdaGrad$ (Algorithm \ref{alg:AdaGrad}) guarantees
+\[
+\frac{\gamma}{2}\E\left[\left\Vert \frac{(\nabla f(\bx_{t}))^{2}}{\lambda+\sqrt{\bw_{t}}}\right\Vert _{1}\right]\leq\E\left[f(\bx_{t})-f(\bx_{t+1})\right]+\gamma\sum_{i=1}^{d}\frac{\bsig_{i}^{2}}{\bc_{i}}\left(\E\left[\frac{\bg_{t,i}^{2}}{\lambda^{2}+\bv_{t,i}}\right]\right)^{\frac{2}{\cp}}+\gamma\sum_{i=1}^{d}\left(\bc_{i}+\frac{\gamma\bL_{i}}{2}\right)\E\left[\frac{\bg_{t,i}^{2}}{\lambda^{2}+\bv_{t,i}}\right].
+\]
+\end{lem}
+
+\begin{proof}
+We start with Assumption \ref{assu:smooth} and use the update rule
+of $\AdaGrad$ to obtain
+\begin{align*}
+f(\bx_{t+1}) & \leq f(\bx_{t})+\left\langle \nabla f(\bx_{t}),\bx_{t+1}-\bx_{t}\right\rangle +\frac{\left\Vert \bx_{t+1}-\bx_{t}\right\Vert _{\bL}^{2}}{2}\\
+ & =f(\bx_{t})-\gamma\left\langle \nabla f(\bx_{t}),\frac{\bg_{t}}{\lambda+\sqrt{\bv_{t}}}\right\rangle +\frac{\gamma^{2}}{2}\left\Vert \frac{\bg_{t}}{\lambda+\sqrt{\bv_{t}}}\right\Vert _{\bL}^{2}\\
+ & \leq f(\bx_{t})-\gamma\left\langle \nabla f(\bx_{t}),\frac{\bg_{t}}{\lambda+\sqrt{\bv_{t}}}\right\rangle +\frac{\gamma^{2}}{2}\left\Vert \frac{\bL\bg_{t}^{2}}{\lambda^{2}+\bv_{t}}\right\Vert _{1}\\
+ & =f(\bx_{t})-\gamma\left\langle \nabla f(\bx_{t}),\frac{\bg_{t}}{\lambda+\sqrt{\bw_{t}}}\right\rangle +\gamma\left\langle \nabla f(\bx_{t}),\frac{\bg_{t}}{\lambda+\sqrt{\bw_{t}}}-\frac{\bg_{t}}{\lambda+\sqrt{\bv_{t}}}\right\rangle +\frac{\gamma^{2}}{2}\left\Vert \frac{\bL\bg_{t}^{2}}{\lambda^{2}+\bv_{t}}\right\Vert _{1}.
+\end{align*}
+Take conditional expectations on both sides of the above inequality
+to obtain
+\begin{align}
+ & \E_{t-1}\left[f(\bx_{t+1})\right]\nonumber \\
+\leq & f(\bx_{t})-\gamma\left\Vert \frac{(\nabla f(\bx_{t}))^{2}}{\lambda+\sqrt{\bw_{t}}}\right\Vert _{1}+\gamma\E_{t-1}\left[\left\langle \nabla f(\bx_{t}),\frac{\bg_{t}}{\lambda+\sqrt{\bw_{t}}}-\frac{\bg_{t}}{\lambda+\sqrt{\bv_{t}}}\right\rangle \right]+\frac{\gamma^{2}}{2}\E_{t-1}\left[\left\Vert \frac{\bL\bg_{t}^{2}}{\lambda^{2}+\bv_{t}}\right\Vert _{1}\right]\nonumber \\
+= & f(\bx_{t})-\gamma\left\Vert \frac{(\nabla f(\bx_{t}))^{2}}{\lambda+\sqrt{\bw_{t}}}\right\Vert _{1}+\gamma\sum_{i=1}^{d}\E_{t-1}\left[\frac{\nabla_{i}f(\bx_{t})\bg_{t,i}}{\lambda+\sqrt{\bw_{t,i}}}-\frac{\nabla_{i}f(\bx_{t})\bg_{t,i}}{\lambda+\sqrt{\bv_{t,i}}}\right]+\frac{\gamma^{2}}{2}\sum_{i=1}^{d}\E_{t-1}\left[\frac{\bL_{i}\bg_{t,i}^{2}}{\lambda^{2}+\bv_{t,i}}\right],\label{eq:AdaGrad-core-1}
+\end{align}
+where the first step is by 
+\[
+\E_{t-1}\left[\left\langle \nabla f(\bx_{t}),\frac{\bg_{t}}{\lambda+\sqrt{\bw_{t}}}\right\rangle \right]\overset{\bx_{t},\bw_{t}\in\F_{t-1}}{=}\left\langle \nabla f(\bx_{t}),\frac{\E_{t-1}\left[\bg_{t}\right]}{\lambda+\sqrt{\bw_{t}}}\right\rangle \overset{\text{Assumption }\ref{assu:unbias}}{=}\left\langle \nabla f(\bx_{t}),\frac{\nabla f(\bx_{t})}{\lambda+\sqrt{\bw_{t}}}\right\rangle =\left\Vert \frac{(\nabla f(\bx_{t}))^{2}}{\lambda+\sqrt{\bw_{t}}}\right\Vert _{1}.
+\]
+
+For any fixed coordinate $i\in\left[d\right]$, we can bound
+\begin{align}
+ & \E_{t-1}\left[\frac{\nabla_{i}f(\bx_{t})\bg_{t,i}}{\lambda+\sqrt{\bw_{t,i}}}-\frac{\nabla_{i}f(\bx_{t})\bg_{t,i}}{\lambda+\sqrt{\bv_{t,i}}}\right]=\E_{t-1}\left[\frac{\left(\bg_{t,i}^{2}-(\nabla_{i}f(\bx_{t}))^{2}-\bc_{i}^{2}\right)\nabla_{i}f(\bx_{t})\bg_{t,i}}{(\lambda+\sqrt{\bw_{t,i}})(\lambda+\sqrt{\bv_{t,i}})(\sqrt{\bw_{t,i}}+\sqrt{\bv_{t,i}})}\right]\nonumber \\
+= & \E_{t-1}\left[\frac{(\bg_{t,i}+\nabla_{i}f(\bx_{t}))\bxi_{t,i}\nabla_{i}f(\bx_{t})\bg_{t,i}}{(\lambda+\sqrt{\bw_{t,i}})(\lambda+\sqrt{\bv_{t,i}})(\sqrt{\bw_{t,i}}+\sqrt{\bv_{t,i}})}\right]+\E_{t-1}\left[\frac{-\bc_{i}^{2}\nabla_{i}f(\bx_{t})\bg_{t,i}}{(\lambda+\sqrt{\bw_{t,i}})(\lambda+\sqrt{\bv_{t,i}})(\sqrt{\bw_{t,i}}+\sqrt{\bv_{t,i}})}\right]\nonumber \\
+\leq & \E_{t-1}\left[\frac{\left(\left|\bg_{t,i}\right|+\left|\nabla_{i}f(\bx_{t})\right|\right)\left|\bxi_{t,i}\right|\left|\nabla_{i}f(\bx_{t})\right|\left|\bg_{t,i}\right|}{(\lambda+\sqrt{\bw_{t,i}})(\lambda+\sqrt{\bv_{t,i}})(\sqrt{\bw_{t,i}}+\sqrt{\bv_{t,i}})}\right]+\E_{t-1}\left[\frac{\bc_{i}^{2}\left|\nabla_{i}f(\bx_{t})\right|\left|\bg_{t,i}\right|}{(\lambda+\sqrt{\bw_{t,i}})(\lambda+\sqrt{\bv_{t,i}})(\sqrt{\bw_{t,i}}+\sqrt{\bv_{t,i}})}\right]\nonumber \\
+\overset{(a)}{\leq} & \E_{t-1}\left[\frac{\left|\bxi_{t,i}\right|\left|\nabla_{i}f(\bx_{t})\right|\left|\bg_{t,i}\right|}{(\lambda+\sqrt{\bw_{t,i}})(\lambda+\sqrt{\bv_{t,i}})}\right]+\E_{t-1}\left[\frac{\bc_{i}\left|\nabla_{i}f(\bx_{t})\right|\left|\bg_{t,i}\right|}{(\lambda+\sqrt{\bw_{t,i}})(\lambda+\sqrt{\bv_{t,i}})}\right]\nonumber \\
+\overset{(b)}{\leq} & \frac{\left|\nabla_{i}f(\bx_{t})\right|}{\lambda+\sqrt{\bw_{t,i}}}\left(\E_{t-1}\left[\frac{\left|\bxi_{t,i}\right|\left|\bg_{t,i}\right|}{\lambda+\sqrt{\bv_{t,i}}}\right]+\E_{t-1}\left[\frac{\bc_{i}\left|\bg_{t,i}\right|}{\lambda+\sqrt{\bv_{t,i}}}\right]\right)\nonumber \\
+\overset{(c)}{\leq} & \frac{(\nabla_{i}f(\bx_{t}))^{2}}{2(\lambda+\sqrt{\bw_{t,i}})}+\frac{1}{\lambda+\sqrt{\bw_{t,i}}}\left(\left(\E_{t-1}\left[\frac{\left|\bxi_{t,i}\right|\left|\bg_{t,i}\right|}{\lambda+\sqrt{\bv_{t,i}}}\right]\right)^{2}+\left(\E_{t-1}\left[\frac{\bc_{i}\left|\bg_{t,i}\right|}{\lambda+\sqrt{\bv_{t,i}}}\right]\right)^{2}\right),\label{eq:AdaGrad-core-2}
+\end{align}
+where $(a)$ is due to $\left|\bg_{t,i}\right|+\left|\nabla_{i}f(\bx_{t})\right|\leq\sqrt{\bw_{t,i}}+\sqrt{\bv_{t,i}}$
+and $\bc_{i}\leq\sqrt{\bw_{t,i}}+\sqrt{\bv_{t,i}}$, $(b)$ is from
+$\frac{\left|\nabla_{i}f(\bx_{t})\right|}{\lambda+\sqrt{\bw_{t,i}}}\in\F_{t-1}$,
+and $(c)$ holds by AM-GM inequality, i.e., $\left|\nabla_{i}f(\bx_{t})\right|X\leq\frac{(\nabla_{i}f(\bx_{t}))^{2}}{4}+X^{2}$
+for $X=\E_{t-1}\left[\frac{\left|\bxi_{t,i}\right|\left|\bg_{t,i}\right|}{\lambda+\sqrt{\bv_{t,i}}}\right]$
+and $\E_{t-1}\left[\frac{\bc_{i}\left|\bg_{t,i}\right|}{\lambda+\sqrt{\bv_{t,i}}}\right]$,
+respectively. Next, we apply H\"{o}lder's inequality to get
+\begin{align}
+ & \left(\E_{t-1}\left[\frac{\left|\bxi_{t,i}\right|\left|\bg_{t,i}\right|}{\lambda+\sqrt{\bv_{t,i}}}\right]\right)^{2}\leq\left(\E_{t-1}\left[\left|\bxi_{t,i}\right|^{\p}\right]\right)^{\frac{2}{\p}}\left(\E_{t-1}\left[\frac{\left|\bg_{t,i}\right|^{\cp}}{(\lambda+\sqrt{\bv_{t,i}})^{\cp}}\right]\right)^{\frac{2}{\cp}}\nonumber \\
+\overset{\text{Assumption }\ref{assu:heavy}}{\leq} & \bsig_{i}^{2}\left(\E_{t-1}\left[\frac{\left|\bg_{t,i}\right|^{\cp}}{(\lambda+\sqrt{\bv_{t,i}})^{\cp}}\right]\right)^{\frac{2}{\cp}}\leq\bsig_{i}^{2}\left(\E_{t-1}\left[\left(\frac{\bg_{t,i}^{2}}{\lambda^{2}+\bv_{t,i}}\right)^{\frac{\cp}{2}}\right]\right)^{\frac{2}{\cp}},\label{eq:AdaGrad-core-3}
+\end{align}
+and
+\begin{equation}
+\left(\E_{t-1}\left[\frac{\bc_{i}\left|\bg_{t,i}\right|}{\lambda+\sqrt{\bv_{t,i}}}\right]\right)^{2}\leq\E_{t-1}\left[\frac{\bc_{i}^{2}\bg_{t,i}^{2}}{(\lambda+\sqrt{\bv_{t,i}})^{2}}\right]\leq\E_{t-1}\left[\frac{\bc_{i}^{2}\bg_{t,i}^{2}}{\lambda^{2}+\bv_{t,i}}\right].\label{eq:AdaGrad-core-4}
+\end{equation}
+Plug (\ref{eq:AdaGrad-core-3}) and (\ref{eq:AdaGrad-core-4}) into
+(\ref{eq:AdaGrad-core-2}) to obtain
+\begin{align}
+ & \E_{t-1}\left[\frac{\nabla_{i}f(\bx_{t})\bg_{t,i}}{\lambda+\sqrt{\bw_{t,i}}}-\frac{\nabla_{i}f(\bx_{t})\bg_{t,i}}{\lambda+\sqrt{\bv_{t,i}}}\right]\nonumber \\
+\leq & \frac{(\nabla_{i}f(\bx_{t}))^{2}}{2(\lambda+\sqrt{\bw_{t,i}})}+\frac{\bsig_{i}^{2}}{\lambda+\sqrt{\bw_{t,i}}}\left(\E_{t-1}\left[\left(\frac{\bg_{t,i}^{2}}{\lambda^{2}+\bv_{t,i}}\right)^{\frac{\cp}{2}}\right]\right)^{\frac{2}{\cp}}+\frac{\bc_{i}^{2}}{\lambda+\sqrt{\bw_{t,i}}}\E_{t-1}\left[\frac{\bg_{t,i}^{2}}{\lambda^{2}+\bv_{t,i}}\right]\nonumber \\
+\leq & \frac{(\nabla_{i}f(\bx_{t}))^{2}}{2(\lambda+\sqrt{\bw_{t,i}})}+\frac{\bsig_{i}^{2}}{\bc_{i}}\left(\E_{t-1}\left[\frac{\bg_{t,i}^{2}}{\lambda^{2}+\bv_{t,i}}\right]\right)^{\frac{2}{\cp}}+\bc_{i}\E_{t-1}\left[\frac{\bg_{t,i}^{2}}{\lambda^{2}+\bv_{t,i}}\right],\label{eq:AdaGrad-core-5}
+\end{align}
+where the last step is by $\lambda+\sqrt{\bw_{t,i}}\geq\bc_{i}$,
+$\frac{\bg_{t,i}^{2}}{\lambda^{2}+\bv_{t,i}}\leq1$, and $\frac{\cp}{2}\geq1$.
+
+We combine (\ref{eq:AdaGrad-core-1}) and (\ref{eq:AdaGrad-core-5})
+to have
+\begin{align*}
+\E_{t-1}\left[f(\bx_{t+1})\right]\leq & f(\bx_{t})-\frac{\gamma}{2}\left\Vert \frac{(\nabla f(\bx_{t}))^{2}}{\lambda+\sqrt{\bw_{t}}}\right\Vert _{1}+\gamma\sum_{i=1}^{d}\frac{\bsig_{i}^{2}}{\bc_{i}}\left(\E_{t-1}\left[\frac{\bg_{t,i}^{2}}{\lambda^{2}+\bv_{t,i}}\right]\right)^{\frac{2}{\cp}}\\
+ & +\gamma\sum_{i=1}^{d}\left(\bc_{i}+\frac{\gamma\bL_{i}}{2}\right)\E_{t-1}\left[\frac{\bg_{t,i}^{2}}{\lambda^{2}+\bv_{t,i}}\right].
+\end{align*}
+Taking expectations on both sides and rearranging terms, we know
+\begin{align*}
+\frac{\gamma}{2}\E\left[\left\Vert \frac{(\nabla f(\bx_{t}))^{2}}{\lambda+\sqrt{\bw_{t}}}\right\Vert _{1}\right]\leq & \E\left[f(\bx_{t})-f(\bx_{t+1})\right]+\gamma\sum_{i=1}^{d}\frac{\bsig_{i}^{2}}{\bc_{i}}\E\left[\left(\E_{t-1}\left[\frac{\bg_{t,i}^{2}}{\lambda^{2}+\bv_{t,i}}\right]\right)^{\frac{2}{\cp}}\right]\\
+ & +\gamma\sum_{i=1}^{d}\left(\bc_{i}+\frac{\gamma\bL_{i}}{2}\right)\E\left[\frac{\bg_{t,i}^{2}}{\lambda^{2}+\bv_{t,i}}\right].
+\end{align*}
+Finally, noticing that $\frac{\cp}{2}\geq1$, we hence can invoke
+H\"{o}lder's inequality again to have, for any $i\in\left[d\right]$,
+\[
+\E\left[\left(\E_{t-1}\left[\frac{\bg_{t,i}^{2}}{\lambda^{2}+\bv_{t,i}}\right]\right)^{\frac{2}{\cp}}\right]\leq\left(\E\left[\E_{t-1}\left[\frac{\bg_{t,i}^{2}}{\lambda^{2}+\bv_{t,i}}\right]\right]\right)^{\frac{2}{\cp}}=\left(\E\left[\frac{\bg_{t,i}^{2}}{\lambda^{2}+\bv_{t,i}}\right]\right)^{\frac{2}{\cp}},
+\]
+which leads us to the desired result.
+\end{proof}
+
+Lemma \ref{lem:AdaGrad-general-ln} can be viewed as a generalization
+of the existing inequality in the literature (see, e.g., \citet{pmlr-v97-ward19a})
+from $q=1$ to any $q\in\left[0,1\right]$.
+\begin{lem}
+\label{lem:AdaGrad-general-ln}For any $T\in\N$, $i\in\left[d\right]$,
+and $q\in\left[0,1\right]$, $\AdaGrad$ (Algorithm \ref{alg:AdaGrad})
+guarantees
+\[
+\sum_{t=1}^{T}\left(\E\left[\frac{\bg_{t,i}^{2}}{\lambda^{2}+\bv_{t,i}}\right]\right)^{q}\leq T^{1-q}\left(\E\left[\ln\left(1+\frac{\bv_{T,i}}{\lambda^{2}}\right)\right]\right)^{q}.
+\]
+\end{lem}
+
+\begin{proof}
+By the concavity of $x^{q}$ (since $q\in\left[0,1\right]$), we have
+\[
+\frac{1}{T}\sum_{t=1}^{T}\left(\E\left[\frac{\bg_{t,i}^{2}}{\lambda^{2}+\bv_{t,i}}\right]\right)^{q}\leq\left(\frac{1}{T}\sum_{t=1}^{T}\E\left[\frac{\bg_{t,i}^{2}}{\lambda^{2}+\bv_{t,i}}\right]\right)^{q},
+\]
+which implies that
+\begin{align*}
+\sum_{t=1}^{T}\left(\E\left[\frac{\bg_{t,i}^{2}}{\lambda^{2}+\bv_{t,i}}\right]\right)^{q} & \leq T^{1-q}\left(\E\left[\sum_{t=1}^{T}\frac{\bg_{t,i}^{2}}{\lambda^{2}+\bv_{t,i}}\right]\right)^{q}=T^{1-q}\left(\E\left[\sum_{t=1}^{T}1-\frac{\lambda^{2}+\bv_{t-1,i}}{\lambda^{2}+\bv_{t,i}}\right]\right)^{q}\\
+ & \overset{(a)}{\leq}T^{1-q}\left(\E\left[\sum_{t=1}^{T}\ln\left(\frac{\lambda^{2}+\bv_{t,i}}{\lambda^{2}+\bv_{t-1,i}}\right)\right]\right)^{q}=T^{1-q}\left(\E\left[\ln\left(1+\frac{\bv_{T,i}}{\lambda^{2}}\right)\right]\right)^{q},
+\end{align*}
+where $(a)$ is due to $1-x^{-1}\leq\ln x,\forall x>0$.
+\end{proof}
+
+The next Lemma \ref{lem:AdaGrad-v} is the coordinate-wise version
+of Lemma \ref{lem:main-AdaGradNorm-v}.
+\begin{lem}
+\label{lem:AdaGrad-v}Under Assumption \ref{assu:heavy}, for any
+$t\in\N$ and $i\in\left[d\right]$, $\AdaGrad$ (Algorithm \ref{alg:AdaGrad})
+guarantees
+\[
+\E\left[\sqrt{\bv_{t,i}}\right]\leq\sqrt{2}\bsig_{i}t^{\frac{1}{\p}}+\E\left[\sqrt{2\bu_{t,i}}\right],
+\]
+where $\bu_{t,i}\triangleq\sum_{s=1}^{t}(\nabla_{i}f(\bx_{s}))^{2},\forall t\in\N$.
+\end{lem}
+
+\begin{proof}
+By the definition of $\bv_{t,i}$, we have
+\begin{align*}
+\sqrt{\bv_{t,i}} & =\sqrt{\sum_{s=1}^{t}\bg_{s,i}^{2}}=\sqrt{\sum_{s=1}^{t}(\bxi_{s,i}+\nabla_{i}f(\bx_{s}))^{2}}\leq\sqrt{2\sum_{s=1}^{t}\bxi_{s,i}^{2}+2\sum_{s=1}^{t}(\nabla_{i}f(\bx_{s}))^{2}}\\
+ & \leq\sqrt{2\sum_{s=1}^{t}\bxi_{s,i}^{2}}+\sqrt{2\bu_{t,i}}\leq\sqrt{2}\left(\sum_{s=1}^{t}\left|\bxi_{s,i}\right|^{\p}\right)^{\frac{1}{\p}}+\sqrt{2\bu_{t,i}},
+\end{align*}
+where the last step is due to $\left\Vert \cdot\right\Vert _{2}\leq\left\Vert \cdot\right\Vert _{\p}$
+when $\p\in\left[1,2\right]$. By H\"{o}lder's inequality, we conclude
+\[
+\E\left[\sqrt{\bv_{t,i}}\right]\leq\sqrt{2}\left(\E\left[\sum_{s=1}^{t}\left|\bxi_{s,i}\right|^{\p}\right]\right)^{\frac{1}{\p}}+\E\left[\sqrt{2\bu_{t,i}}\right]\overset{\text{Assumption }\ref{assu:heavy}}{\leq}\sqrt{2}\bsig_{i}t^{\frac{1}{\p}}+\E\left[\sqrt{2\bu_{t,i}}\right].
+\]
+\end{proof}
+
+Finally, we prove Lemma \ref{lem:AdaGrad-ln-bound}, which is also
+inspired by \citet{pmlr-v97-ward19a}.
+\begin{lem}
+\label{lem:AdaGrad-ln-bound}Under Assumptions \ref{assu:smooth}
+and \ref{assu:heavy}, for any $i\in\left[d\right]$, $\AdaGrad$
+(Algorithm \ref{alg:AdaGrad}) guarantees
+\[
+\E\left[\ln\left(1+\frac{\bv_{T,i}}{\lambda^{2}}\right)\right]\leq2\ln\left(1+\frac{\sqrt{2}\bsig_{i}T^{\frac{1}{\p}}+\E\left[\sqrt{2\bu_{T,i}}\right]}{\lambda}\right)\leq2\ln\res_{T},
+\]
+where $\res_{T}\defeq1+\frac{\sqrt{2}\left\Vert \bsig\right\Vert _{\infty}T^{\frac{1}{\p}}+2\left\Vert \nabla f(\bx_{1})\right\Vert _{\infty}T^{\frac{1}{2}}+2\gamma\sqrt{\left\Vert \bL\right\Vert _{1}\left\Vert \bL\right\Vert _{\infty}}T^{\frac{3}{2}}}{\lambda}.$
+\end{lem}
+
+\begin{proof}
+Note that
+\[
+\E\left[\ln\left(1+\frac{\bv_{T,i}}{\lambda^{2}}\right)\right]=2\E\left[\ln\left(\sqrt{1+\frac{\bv_{T,i}}{\lambda^{2}}}\right)\right]\leq2\E\left[\ln\left(1+\frac{\sqrt{\bv_{T,i}}}{\lambda}\right)\right]\leq2\ln\left(1+\frac{\E\left[\sqrt{\bv_{T,i}}\right]}{\lambda}\right),
+\]
+where the last step is due to the concavity of $\ln x$. Next, we
+invoke Lemma \ref{lem:AdaGrad-v} to obtain
+\begin{equation}
+\E\left[\ln\left(1+\frac{\bv_{T,i}}{\lambda^{2}}\right)\right]\leq2\ln\left(1+\frac{\sqrt{2}\bsig_{i}T^{\frac{1}{\p}}+\E\left[\sqrt{2\bu_{T,i}}\right]}{\lambda}\right).\label{eq:AdaGrad-ln-bound-1}
+\end{equation}
+
+Moreover, under Assumption \ref{assu:smooth}, we have almost surely,
+for any $t\in\left[T\right]$,
+\begin{align*}
+\left|\nabla_{i}f(\bx_{t})-\nabla_{i}f(\bx_{1})\right| & \leq\sqrt{\bL_{i}}\left\Vert \nabla f(\bx_{t})-\nabla f(\bx_{1})\right\Vert _{\nicefrac{1}{\bL}}\leq\sqrt{\bL_{i}}\left\Vert \bx_{t}-\bx_{1}\right\Vert _{\bL}\leq\sqrt{\bL_{i}}\sum_{s=1}^{t-1}\left\Vert \bx_{s+1}-\bx_{s}\right\Vert _{\bL}\\
+ & =\sqrt{\bL_{i}}\sum_{s=1}^{t-1}\left\Vert \frac{\gamma}{\lambda+\sqrt{\bv_{s}}}\bg_{s}\right\Vert _{\bL}=\gamma\sqrt{\bL_{i}}\sum_{s=1}^{t-1}\sqrt{\sum_{j=1}^{d}\frac{\bL_{j}\bg_{s,j}^{2}}{(\lambda+\sqrt{\bv_{s,j}})^{2}}}\\
+ & \leq\gamma\sqrt{\bL_{i}}\sum_{s=1}^{t-1}\sqrt{\sum_{j=1}^{d}\bL_{j}}=\gamma\sqrt{\bL_{i}\left\Vert \bL\right\Vert _{1}}(t-1)\\
+\Rightarrow\left|\nabla_{i}f(\bx_{t})\right| & \leq\left|\nabla_{i}f(\bx_{1})\right|+\gamma\sqrt{\bL_{i}\left\Vert \bL\right\Vert _{1}}(t-1).
+\end{align*}
+Hence, there is almost surely
+\begin{align}
+\sqrt{2\bu_{T,i}} & =\sqrt{2\sum_{t=1}^{T}(\nabla_{i}f(\bx_{t}))^{2}}\leq\sqrt{2\sum_{t=1}^{T}\left(\left|\nabla_{i}f(\bx_{1})\right|+\gamma\sqrt{\bL_{i}\left\Vert \bL\right\Vert _{1}}(t-1)\right)^{2}}\nonumber \\
+ & \leq2\sqrt{\sum_{t=1}^{T}\left|\nabla_{i}f(\bx_{1})\right|^{2}+\sum_{t=1}^{T}\gamma^{2}\bL_{i}\left\Vert \bL\right\Vert _{1}(t-1)^{2}}\nonumber \\
+ & \leq2\left|\nabla_{i}f(\bx_{1})\right|T^{\frac{1}{2}}+2\gamma\sqrt{\bL_{i}\left\Vert \bL\right\Vert _{1}}T^{\frac{3}{2}}.\label{eq:AdaGrad-ln-bound-2}
+\end{align}
+
+Finally, we plug (\ref{eq:AdaGrad-ln-bound-2}) back into (\ref{eq:AdaGrad-ln-bound-1})
+to have
+\begin{align*}
+ & 2\ln\left(1+\frac{\sqrt{2}\bsig_{i}T^{\frac{1}{\p}}+\E\left[\sqrt{2\bu_{T,i}}\right]}{\lambda}\right)\\
+\leq & 2\ln\left(1+\frac{\sqrt{2}\bsig_{i}T^{\frac{1}{\p}}+2\left|\nabla_{i}f(\bx_{1})\right|T^{\frac{1}{2}}+2\gamma\sqrt{\bL_{i}\left\Vert \bL\right\Vert _{1}}T^{\frac{3}{2}}}{\lambda}\right)\\
+\leq & 2\ln\left(1+\frac{\sqrt{2}\left\Vert \bsig\right\Vert _{\infty}T^{\frac{1}{\p}}+2\left\Vert \nabla f(\bx_{1})\right\Vert _{\infty}T^{\frac{1}{2}}+2\gamma\sqrt{\left\Vert \bL\right\Vert _{1}\left\Vert \bL\right\Vert _{\infty}}T^{\frac{3}{2}}}{\lambda}\right)=2\ln\res_{T}.
+\end{align*}
+\end{proof}
+
+
+\section{Algorithm-Dependent Lower Bound for $\protect\AdaGrad$\label{sec:AdaGrad-lb}}
+
+This section provides the full statement of Theorem \ref{thm:main-AdaGrad-lb-1d}
+and its proof.
+
+\subsection{Full Theorem and Its Proof}
+\begin{thm}[Full statement of Theorem \ref{thm:main-AdaGrad-lb-1d}]
+\label{thm:AdaGrad-lb-1d}Let $d=1$, for any given $\Delta>0$,
+$L>0$, $\p\in\left(1,2\right]$, $\sigma\geq0$, $0<\epsilon\leq\sqrt{2\Delta L}$,
+$\sx_{1}\in\R$, $\gamma>0$, $\lambda\geq0$ satisfying $\lambda=0$
+when $\sigma=0$, there exists a function $f:\R\to\R$ associated
+with a function $g:\R\times\left\{ 0,1\right\} \to\R$ and a Bernoulli
+distribution $\P$ on $\left\{ 0,1\right\} $ satisfying
+\begin{enumerate}
+\item $f(\sx_{1})-\inf_{\sx\in\R}f(\sx)\leq\Delta$ and $f$ is $L$-smooth;
+\item $\E_{r\sim\P}\left[g(\sx;r)\right]=f'(\sx)$ and $\E_{r\sim\P}\left[\left|g(\sx;r)-f'(\sx)\right|^{\p}\right]\leq\sigma^{\p}$.
+\end{enumerate}
+Moreover, if using $\AdaGrad$ (Algorithm \ref{alg:AdaGrad}), with
+initial point $\sx_{1}$, learning rate $\gamma$, and hyperparameter
+$\lambda$, to optimize $f$ by interacting with $g$ (i.e., $g_{t}=g(\sx_{t};r_{t})$
+where $r_{t}\sim\P$ is independent of the history), one must use
+at least
+\[
+\Omega\left(\frac{\lambda\Delta/\gamma+\Delta^{2}/\gamma^{2}+\gamma^{2}L^{2}\ln^{2}\left(\frac{\gamma L(1+\sigma^{\frac{\p}{\p-1}}\epsilon^{-\frac{\p}{\p-1}})}{\lambda+\epsilon(1+\sigma^{\frac{\p}{\p-1}}\epsilon^{-\frac{\p}{\p-1}})}\right)}{\epsilon^{2}}+\frac{\left(\Delta^{2}/\gamma^{2}+\gamma^{2}L^{2}\ln^{2}\left(\frac{\gamma L(1+\sigma^{\frac{\p}{\p-1}}\epsilon^{-\frac{\p}{\p-1}})}{\lambda+\epsilon(1+\sigma^{\frac{\p}{\p-1}}\epsilon^{-\frac{\p}{\p-1}})}\right)\right)\sigma^{\frac{\p}{\p-1}}}{\epsilon^{\frac{3\p-2}{\p-1}}}\right)
+\]
+iterations to make $\E\left[\frac{1}{T}\sum_{t=1}^{T}\left|f'(\sx_{t})\right|\right]<\frac{\epsilon}{2}$
+for small enough $\epsilon$ (see (\ref{eq:AdaGrad-lb-1d-eps}) for
+the precise condition on $\epsilon$).
+\end{thm}
+
+\begin{rem}
+The technical condition $\lambda=0$ when $\sigma=0$ is imposed to
+ensure that the second and third inequalities in (\ref{eq:AdaGrad-lb-1d-eps})
+hold in the deterministic case. In fact, it suffices to require $\lambda\leq\O(\epsilon)$
+when $\sigma=0$, but we set $\lambda=0$ for simplicity.
+\end{rem}
+
+\begin{proof}
+In the proof, we write
+\begin{equation}
+q\defeq\frac{1}{\left[1+\frac{\p-1}{4}\left(\frac{2\sigma}{\epsilon}\right)^{\p}\right]^{\frac{1}{\p-1}}}\in\left[0,1\right].\label{eq:AdaGrad-lb-1d-q}
+\end{equation}
+Moreover, let
+\begin{equation}
+\delta_{t}\defeq\frac{\gamma}{\frac{\lambda q}{\epsilon}+\sqrt{t}},\label{eq:AdaGrad-lb-1d-delta}
+\end{equation}
+and
+\begin{equation}
+T_{\star}\defeq\inf\left\{ T\in\N:\Delta-\epsilon\sum_{t=1}^{T}\delta_{t}+\frac{L}{4}\sum_{t=1}^{T}\delta_{t}^{2}<\frac{\epsilon^{2}}{2L}\right\} .\label{eq:AdaGrad-lb-1d-Tstar}
+\end{equation}
+Now, let us consider the function $f$ constructed in Lemma \ref{lem:AdaGrad-lb-1d-construction}
+and the following function $g:\R\times\left\{ 0,1\right\} \to\R$,
+\begin{equation}
+g(\sx;r)=\begin{cases}
+f'(\sx) & \sx\notin\left\{ \sy_{1},\mydots,\sy_{T_{\star}}\right\} \\
+\frac{r}{q}f'(x) & x\in\left\{ \sy_{1},\mydots,\sy_{T_{\star}}\right\} 
+\end{cases},\label{eq:AdaGrad-lb-1d-g}
+\end{equation}
+where we recall that $\sy_{t}=\sx_{1}+\sum_{s=1}^{t-1}\delta_{s},\forall t\in\left[T_{\star}\right]$
+is introduced in Lemma \ref{lem:AdaGrad-lb-1d-construction} satisfying
+\begin{equation}
+f'(y_{t})=-\epsilon,\forall t\in\left[T_{\star}\right].\label{eq:AdaGrad-lb-1d-f'(y)}
+\end{equation}
+
+According to Lemma \ref{lem:AdaGrad-lb-1d-construction}, we know
+\begin{eqnarray*}
+f(\sx_{1})-\inf_{\sx\in\R}f(\sx)\leq\Delta & \text{and} & f\text{ is }L\text{-smooth}.
+\end{eqnarray*}
+Next, let $\P$ be the Bernoulli distribution with the parameter $q$
+given in (\ref{eq:AdaGrad-lb-1d-q}), i.e.,
+\begin{eqnarray}
+\P\left[r=0\right]=1-q & \text{and} & \P\left[r=1\right]=q.\label{eq:AdaGrad-lb-1d-prob}
+\end{eqnarray}
+One can find that $\E_{r\sim\P}\left[g(\sx;r)\right]\overset{(\ref{eq:AdaGrad-lb-1d-g}),(\ref{eq:AdaGrad-lb-1d-prob})}{=}f'(\sx)$
+and $\E_{r\sim\P}\left[\left|g(\sx;r)-f'(\sx)\right|^{\p}\right]\overset{(\ref{eq:AdaGrad-lb-1d-g})}{=}0\leq\sigma^{\p}$
+if $\sx\notin\left\{ \sy_{1},\mydots,\sy_{T_{\star}}\right\} $. If
+$x\in\left\{ \sy_{1},\mydots,\sy_{T_{\star}}\right\} $, we know
+\begin{align*}
+\E_{r\sim\P}\left[\left|g(\sx;r)-f'(\sx)\right|^{\p}\right] & \overset{(\ref{eq:AdaGrad-lb-1d-g}),(\ref{eq:AdaGrad-lb-1d-prob})}{=}\left|f'(x)\right|^{\p}(1-q)+\left|\frac{f'(x)}{q}-f'(x)\right|^{\p}q\overset{(\ref{eq:AdaGrad-lb-1d-f'(y)})}{=}\left(1-q\right)\frac{q^{\p-1}+(1-q)^{\p-1}}{q^{\p-1}}\epsilon^{\p}\\
+ & \overset{(a)}{\leq}\left(1-q\right)\frac{2^{2-\p}\epsilon^{\p}}{q^{\p-1}}\overset{(b)}{\leq}\frac{\left(1-q^{\p-1}\right)2^{2-\p}\epsilon^{\p}}{\left(\p-1\right)q^{\p-1}}\overset{(\ref{eq:AdaGrad-lb-1d-q})}{=}\sigma^{\p},
+\end{align*}
+where $(a)$ is by $\frac{q^{\p-1}+(1-q)^{\p-1}}{2}\leq\frac{1}{2^{\p-1}}$
+due to the concavity of $\sx^{\p-1}$ (since $\p-1\in\left(0,1\right]$)
+and $(b)$ holds by $1-q\leq\frac{1-q^{\p-1}}{\p-1},\forall q\in\left[0,1\right],\p\in\left(1,2\right]$.
+Therefore, we know
+\begin{eqnarray*}
+\E_{r\sim\P}\left[g(\sx;r)\right]=f'(\sx) & \text{and} & \E_{r\sim\P}\left[\left|g(\sx;r)-f'(\sx)\right|^{\p}\right]\leq\sigma^{\p}.
+\end{eqnarray*}
+
+Suppose one runs $\AdaGrad$ to optimize $f$ by interacting with
+$g$. Let us define
+\begin{eqnarray}
+R_{t}\defeq\sum_{s=1}^{t}r_{t},\forall t\in\N & \text{and} & E_{T}\defeq\left\{ R_{T}\leq T_{\star}-1\right\} ,\forall T\in\N.\label{eq:AdaGrad-lb-1d-R-E}
+\end{eqnarray}
+Given $T\in\N$, for any sample path in $E_{T}$, we use induction
+to show
+\begin{equation}
+\left\{ \sx_{1},\mydots,\sx_{t}\right\} \subseteq\left\{ \sy_{1},\mydots,\sy_{T_{\star}}\right\} ,\forall t\in\left[T\right].\label{eq:AdaGrad-lb-1d-hypothesis}
+\end{equation}
+For $t=1$, (\ref{eq:AdaGrad-lb-1d-hypothesis}) is true since $\sy_{1}=\sx_{1}$.
+Suppose (\ref{eq:AdaGrad-lb-1d-hypothesis}) holds for some $t\leq T-1$,
+then we know 
+\[
+g_{s}=g(\sx_{s};r_{s})\overset{(\ref{eq:AdaGrad-lb-1d-g}),(\ref{eq:AdaGrad-lb-1d-f'(y)}),(\ref{eq:AdaGrad-lb-1d-hypothesis})}{=}-\frac{r_{s}}{q}\epsilon,\forall s\in\left[t\right],
+\]
+which implies that 
+\[
+v_{s}=\sum_{\ell=1}^{s}g_{\ell}^{2}=\frac{\epsilon^{2}}{q^{2}}\sum_{\ell=1}^{s}r_{\ell}^{2}=\frac{\epsilon^{2}}{q^{2}}\sum_{\ell=1}^{s}r_{\ell}\overset{(\ref{eq:AdaGrad-lb-1d-R-E})}{=}\frac{\epsilon^{2}}{q^{2}}R_{s},\forall s\in\left[t\right].
+\]
+Therefore, by the update rule of $\AdaGrad$,
+\[
+\sx_{t+1}=\sx_{1}-\sum_{s=1}^{t}\frac{\gamma}{\lambda+\sqrt{v_{s}}}g_{s}=\sx_{1}+\sum_{s=1}^{t}\frac{\gamma r_{s}}{\frac{\lambda q}{\epsilon}+\sqrt{R_{s}}}\overset{(\ref{eq:AdaGrad-lb-1d-delta})}{=}\sx_{1}+\sum_{s=1}^{t}\delta_{R_{s}}r_{s}=\sx_{1}+\sum_{s=1}^{R_{t}}\delta_{s}\in\left\{ \sy_{1},\mydots,\sy_{T_{\star}}\right\} ,
+\]
+where the last step is due to $R_{t}\leq R_{T}\leq T_{\star}-1$ and
+$\sy_{t}=\sx_{1}+\sum_{s=1}^{t-1}\delta_{s},\forall t\in\left[T_{\star}\right]$.
+Thus, the induction is complete.
+
+If $T\leq\frac{T_{\star}-1}{2q}$, by Markov's inequality, we have
+\[
+\P\left[R_{T}>2qT\right]\leq\frac{\E\left[R_{T}\right]}{2qT}=\frac{1}{2}\Rightarrow\P\left[E_{T}\right]\geq\P\left[R_{T}\leq2qT\right]\geq\frac{1}{2},
+\]
+which implies that
+\[
+\E\left[\frac{1}{T}\sum_{t=1}^{T}\left|f'(\sx_{t})\right|\right]\geq\E\left[\frac{1}{T}\sum_{t=1}^{T}\left|f'(\sx_{t})\right|\mid E_{T}\right]\P\left[E_{T}\right]\geq\frac{\epsilon}{2},
+\]
+where the last step is due to $\left|f'(\sx_{t})\right|=\epsilon,\forall t\in\left[T\right]$
+since $\left\{ \sx_{1},\mydots,\sx_{T}\right\} \subseteq\left\{ \sy_{1},\mydots,\sy_{T_{\star}}\right\} $
+(see (\ref{eq:AdaGrad-lb-1d-hypothesis})) and $\left|f'(\sy_{t})\right|=\epsilon,\forall t\in\left[T_{\star}\right]$
+(see (\ref{eq:AdaGrad-lb-1d-f'(y)})). Therefore, to make $\E\left[\frac{1}{T}\sum_{t=1}^{T}\left|f'(\sx_{t})\right|\right]<\frac{\epsilon}{2}$,
+one must have
+\begin{equation}
+T>\frac{T_{\star}-1}{2q}.\label{eq:AdaGrad-lb-1d-T}
+\end{equation}
+
+Finally, let us assume $\epsilon$ is small enough to satisfy\footnote{The first condition is trivial to satisfy. To make the second one
+hold, since $\ln(1+\frac{1}{x})\geq\frac{1}{x+1}$, it suffices to
+ensure that $\frac{16\epsilon}{\gamma L}(\left(\frac{\lambda q}{\epsilon}\right)^{2}+2)\leq1$,
+which is possible when $\epsilon$ is small enough due to the definition
+of $q$ (see (\ref{eq:AdaGrad-lb-1d-q})). The third one is also true
+when $\epsilon$ is small enough by the definition of $q$.}
+\begin{eqnarray}
+\epsilon\leq\sqrt{\Delta L}, & \ln\left(1+\frac{1}{\left(\frac{\lambda q}{\epsilon}\right)^{2}+1}\right)\geq\frac{16\epsilon}{\gamma L}, & \frac{16\epsilon}{\gamma L}\sqrt{\left(\frac{\lambda q}{\epsilon}\right)^{2}+1}\leq\frac{\ln c}{\sqrt{2c}},\label{eq:AdaGrad-lb-1d-eps}
+\end{eqnarray}
+where $c\in\left[3.92,3.93\right]$ is the unique positive solution
+to $2c=(1+c)\ln(1+c)$. Note that
+\begin{align*}
+T_{\star} & \overset{(\ref{eq:AdaGrad-lb-1d-delta}),(\ref{eq:AdaGrad-lb-1d-Tstar})}{=}\inf\left\{ T\in\N:\Delta-\epsilon\gamma\sum_{t=1}^{T}\frac{1}{\frac{\lambda q}{\epsilon}+\sqrt{t}}+\frac{\gamma^{2}L}{4}\sum_{t=1}^{T}\frac{1}{\left(\frac{\lambda q}{\epsilon}+\sqrt{t}\right)^{2}}<\frac{\epsilon^{2}}{2L}\right\} \\
+ & \overset{(\ref{eq:AdaGrad-lb-1d-eps})}{\geq}\inf\left\{ T\in\N:\frac{\Delta}{2}-\epsilon\gamma\sum_{t=1}^{T}\frac{1}{\frac{\lambda q}{\epsilon}+\sqrt{t}}+\frac{\gamma^{2}L}{4}\sum_{t=1}^{T}\frac{1}{\left(\frac{\lambda q}{\epsilon}+\sqrt{t}\right)^{2}}<0\right\} \\
+ & =\inf\left\{ T\in\N:\frac{\Delta}{2\gamma\epsilon}+\frac{\gamma L}{4\epsilon}\sum_{t=1}^{T}\frac{1}{\left(\frac{\lambda q}{\epsilon}+\sqrt{t}\right)^{2}}<\sum_{t=1}^{T}\frac{1}{\frac{\lambda q}{\epsilon}+\sqrt{t}}\right\} .
+\end{align*}
+Moreover, we observe that
+\begin{align*}
+\sum_{t=1}^{T}\frac{1}{\frac{\lambda q}{\epsilon}+\sqrt{t}} & \leq\int_{0}^{T}\frac{\d t}{\frac{\lambda q}{\epsilon}+\sqrt{t}}\leq\int_{0}^{T}\frac{\d t}{\sqrt{\left(\frac{\lambda q}{\epsilon}\right)^{2}+t}}=2\sqrt{\left(\frac{\lambda q}{\epsilon}\right)^{2}+T}-\frac{2\lambda q}{\epsilon},\\
+\sum_{t=1}^{T}\frac{1}{\left(\frac{\lambda q}{\epsilon}+\sqrt{t}\right)^{2}} & \geq\int_{1}^{T+1}\frac{\d t}{\left(\frac{\lambda q}{\epsilon}+\sqrt{t}\right)^{2}}\geq\int_{1}^{T+1}\frac{\d t}{2\left(\left(\frac{\lambda q}{\epsilon}\right)^{2}+t\right)}=\frac{\ln\left(1+\frac{T}{\left(\frac{\lambda q}{\epsilon}\right)^{2}+1}\right)}{2},
+\end{align*}
+which together imply that
+\begin{align}
+T_{\star} & \geq\inf\left\{ T\in\N:\frac{\Delta}{2\gamma\epsilon}+\frac{\gamma L}{8\epsilon}\ln\left(1+\frac{T}{\left(\frac{\lambda q}{\epsilon}\right)^{2}+1}\right)<2\sqrt{\left(\frac{\lambda q}{\epsilon}\right)^{2}+T}-\frac{2\lambda q}{\epsilon}\right\} \nonumber \\
+ & \geq\frac{\inf\left\{ T\in\N:\frac{\Delta}{4\gamma\epsilon}<\sqrt{\left(\frac{\lambda q}{\epsilon}\right)^{2}+T}-\frac{\lambda q}{\epsilon}\right\} +\inf\left\{ T\in\N:\frac{\ln\left(1+\frac{T}{\left(\frac{\lambda q}{\epsilon}\right)^{2}+1}\right)}{\sqrt{T}}<\frac{16\epsilon}{\gamma L}\right\} }{2}\nonumber \\
+ & \geq\frac{\left\lceil \frac{\lambda\Delta q}{2\gamma\epsilon^{2}}+\frac{\Delta^{2}}{16\gamma^{2}\epsilon^{2}}\right\rceil +\left\lceil \frac{\gamma^{2}L^{2}}{64\epsilon^{2}}\ln^{2}\left(\frac{\gamma L}{8\epsilon\sqrt{\left(\frac{\lambda q}{\epsilon}\right)^{2}+1}}\right)\right\rceil }{2},\label{eq:AdaGrad-lb-1d-Tstar-lb}
+\end{align}
+where the last step is due to (\ref{eq:AdaGrad-lb-1d-eps}) and Lemma
+\ref{lem:AdaGrad-lb-1d-numeric-1}. Therefore, we obtain
+\begin{align*}
+T & \overset{(\ref{eq:AdaGrad-lb-1d-T}),(\ref{eq:AdaGrad-lb-1d-Tstar-lb})}{\geq}\Omega\left(\frac{\lambda\Delta}{\gamma\epsilon^{2}}+\frac{\Delta^{2}/\gamma^{2}+\gamma^{2}L^{2}\ln^{2}\left(\frac{\gamma L}{\lambda q+\epsilon}\right)}{\epsilon^{2}q}\right)\\
+ & \overset{(\ref{eq:AdaGrad-lb-1d-q})}{=}\Omega\left(\frac{\lambda\Delta/\gamma+\Delta^{2}/\gamma^{2}+\gamma^{2}L^{2}\ln^{2}\left(\frac{\gamma L(1+\sigma^{\frac{\p}{\p-1}}\epsilon^{-\frac{\p}{\p-1}})}{\lambda+\epsilon(1+\sigma^{\frac{\p}{\p-1}}\epsilon^{-\frac{\p}{\p-1}})}\right)}{\epsilon^{2}}+\frac{\left(\Delta^{2}/\gamma^{2}+\gamma^{2}L^{2}\ln^{2}\left(\frac{\gamma L(1+\sigma^{\frac{\p}{\p-1}}\epsilon^{-\frac{\p}{\p-1}})}{\lambda+\epsilon(1+\sigma^{\frac{\p}{\p-1}}\epsilon^{-\frac{\p}{\p-1}})}\right)\right)\sigma^{\frac{\p}{\p-1}}}{\epsilon^{\frac{3\p-2}{\p-1}}}\right).
+\end{align*}
+\end{proof}
+
+
+\subsection{Helpful Lemmas}
+
+We provide three technical lemmas used in proving the algorithm-dependent
+lower bound for $\AdaGrad$.
+
+We first prove Lemma \ref{lem:AdaGrad-lb-1d-construction}, which
+is essentially Lemma 20 of \citet{pmlr-v258-hubler25a} (see also
+Lemma 15 of \citet{pmlr-v291-jiang25c}).
+\begin{lem}
+\label{lem:AdaGrad-lb-1d-construction}Given $\Delta>0$, $L>0$,
+$0<\epsilon\leq\sqrt{2\Delta L}$, $\sx_{1}\in\R$, and a nonnegative
+sequence $\left\{ \delta_{t}\right\} _{t=1}^{\infty}$, let 
+\[
+T_{\star}\defeq\inf\left\{ T\in\N:\Delta-\epsilon\sum_{t=1}^{T}\delta_{t}+\frac{L}{4}\sum_{t=1}^{T}\delta_{t}^{2}<\frac{\epsilon^{2}}{2L}\right\} ,
+\]
+and $\sy_{t}\defeq\sx_{1}+\sum_{s=1}^{t-1}\delta_{s},\forall t\in\left[T_{\star}\right]$,
+then there exists a function $f:\R\to\R$ such that:
+\begin{eqnarray*}
+f(\sx_{1})-\inf_{\sx\in\R}f(\sx)\leq\Delta; & f\text{ is }L\text{-smooth}; & f'(\sy_{t})=-\epsilon,\forall t\in\left[T_{\star}\right].
+\end{eqnarray*}
+\end{lem}
+
+\begin{proof}
+For any $\delta\geq0$, let
+\[
+g_{\delta}(\sx)\defeq\begin{cases}
+-\epsilon+L\sx & \sx\in\left[0,\delta/2\right]\\
+-\epsilon+L\delta-L\sx & \sx\in\left(\delta/2,\delta\right]
+\end{cases}.
+\]
+Now, we introduce 
+\[
+f'(\sx)\defeq\begin{cases}
+-\epsilon & \sx<\sy_{1}\\
+g_{\delta_{t}}(\sx-\sy_{t}) & \sx\in\left[\sy_{t},\sy_{t+1}\right),t\in\left[T_{\star}-1\right]\\
+-\epsilon+L(\sx-\sy_{T_{\star}}) & \sx\geq\sy_{T_{\star}}
+\end{cases},
+\]
+and 
+\[
+f(\sx)\defeq\Delta+\int_{\sy_{1}}^{\sx}f'(\sz)\d\sz.
+\]
+Note that $f$ is $L$-smooth and satisfies $f'(\sy_{t})=-\epsilon,\forall t\in\left[T_{\star}\right]$
+by its definition. Thus, we only need to verify $f(\sx_{1})-\inf_{\sx\in\R}f(\sx)\leq\Delta$.
+Note that $f(\sx_{1})=\Delta+\int_{\sy_{1}}^{\sx_{1}}f'(\sz)\d\sz=\Delta$
+due to $\sy_{1}=\sx_{1}$, it remains to show $\inf_{\sx\in\R}f(\sx)\geq0$.
+
+First, we can find that
+\[
+f(\sx)=\Delta+\epsilon(\sy_{1}-\sx),\forall\sx<\sy_{1}\Rightarrow\inf_{\sx<\sy_{1}}f(\sx)=f(\sy_{1}).
+\]
+Next, given $t\in\left[T_{\star}-1\right]$, we can find that
+\[
+\inf_{\sx\in\left[\sy_{t},\sy_{t+1}\right)}f(\sx)=\begin{cases}
+\min\left\{ f(\sy_{t})-\frac{\epsilon^{2}}{2L},f(\sy_{t+1})\right\}  & \frac{\delta_{t}}{2}\geq\frac{\epsilon}{L}\\
+f(\sy_{t+1}) & \frac{\delta_{t}}{2}<\frac{\epsilon}{L}
+\end{cases}\geq\min\left\{ f(\sy_{t})-\frac{\epsilon^{2}}{2L},f(\sy_{t+1})\right\} .
+\]
+Finally, we know
+\[
+\inf_{\sx\geq\sy_{T_{\star}}}f(\sx)=f(\sy_{T_{\star}}+\epsilon/L)=f(\sy_{T_{\star}})-\frac{\epsilon^{2}}{2L}.
+\]
+The above three results together imply that
+\[
+\inf_{\sx\in\R}f(\sx)\geq\min_{t\in\left[T_{\star}\right]}f(\sy_{t})-\frac{\epsilon^{2}}{2L}.
+\]
+Now, we compute
+\[
+f(\sy_{t})=\Delta+\sum_{s=1}^{t-1}\int_{\sy_{s}}^{\sy_{s+1}}g_{\delta_{s}}(\sz-\sy_{s})\d\sz=\Delta-\epsilon\sum_{s=1}^{t-1}\delta_{s}+\frac{L}{4}\sum_{s=1}^{t-1}\delta_{s}^{2},\forall t\in\left[T_{\star}\right],
+\]
+which implies that, by the definition of $T_{\star}$,
+\[
+\min_{t\in\left[T_{\star}\right]}f(\sy_{t})-\frac{\epsilon^{2}}{2L}=\min_{t\in\left[T_{\star}\right]}\Delta-\epsilon\sum_{s=1}^{t-1}\delta_{s}+\frac{L}{4}\sum_{s=1}^{t-1}\delta_{s}^{2}-\frac{\epsilon^{2}}{2L}\geq0.
+\]
+\end{proof}
+
+Next, Lemma \ref{lem:AdaGrad-lb-1d-numeric-1} provides a lower bound
+for an important quantity used in the proof of Theorem \ref{thm:AdaGrad-lb-1d}.
+\begin{lem}
+\label{lem:AdaGrad-lb-1d-numeric-1}Let $c\in\left[3.92,3.93\right]$
+denote the unique positive solution to $2c=(1+c)\ln(1+c)$, given
+$A>0$ and $B\geq1$ satisfying $\ln\left(1+\frac{1}{B}\right)\geq A$
+and $A\sqrt{B}\leq\frac{\ln c}{\sqrt{2c}}$, we have
+\[
+\inf\left\{ T\in\N:\frac{\ln\left(1+\frac{T}{B}\right)}{\sqrt{T}}<A\right\} \geq\left\lceil \frac{4}{A^{2}}\ln^{2}\left(\frac{2}{A\sqrt{B}}\right)\right\rceil .
+\]
+\end{lem}
+
+\begin{proof}
+Let $h(x)\defeq\frac{\ln\left(1+\frac{x}{B}\right)}{\sqrt{x}}$ for
+$x\geq0$. We have
+\[
+h'(x)=\frac{B\left[\frac{2x}{B}-\left(1+\frac{x}{B}\right)\ln\left(1+\frac{x}{B}\right)\right]}{2x^{\frac{3}{2}}\left(B+x\right)}.
+\]
+We can find $h'(x)\geq0\Leftrightarrow\frac{2x}{B}-\left(1+\frac{x}{B}\right)\ln\left(1+\frac{x}{B}\right)\geq0\Leftrightarrow x\in\left[0,cB\right]$.
+Therefore, $h(T)\geq h(1)=\ln\left(1+\frac{1}{B}\right)\geq A$ when
+$T\in\left[\left\lfloor cB\right\rfloor \right]$, implying that
+\begin{align*}
+\inf\left\{ T\in\N:\frac{\ln\left(1+\frac{T}{B}\right)}{\sqrt{T}}<A\right\}  & =\inf\left\{ \left\lfloor cB\right\rfloor +1\leq T\in\N:\frac{\ln\left(1+\frac{T}{B}\right)}{\sqrt{T}}<A\right\} \\
+ & \geq\inf\left\{ \left\lfloor cB\right\rfloor +1\leq T\in\N:\frac{\ln\left(\frac{T}{B}\right)}{\sqrt{T}}<A\right\} \\
+ & =\inf\left\{ \left\lfloor cB\right\rfloor +1\leq T\in\N:-\frac{A\sqrt{T}}{2}\exp\left(-\frac{A\sqrt{T}}{2}\right)>-\frac{A\sqrt{B}}{2}\right\} .
+\end{align*}
+Now, we redefine $h(x)\defeq-x\exp(-x)$ for $x\geq0$. Note that
+$h'(x)=\exp(-x)(x-1)\Rightarrow\min_{x\geq0}h(x)=h(1)=-\frac{1}{e}$.
+Next, we observe that
+\[
+h\left(\frac{A\sqrt{\left\lfloor cB\right\rfloor +1}}{2}\right)\leq-\frac{A\sqrt{B}}{2}\Leftrightarrow\sqrt{\left\lfloor cB\right\rfloor +1}\geq\sqrt{B}\exp\left(\frac{A\sqrt{\left\lfloor cB\right\rfloor +1}}{2}\right),
+\]
+which holds due to 
+\[
+\sqrt{\left\lfloor cB\right\rfloor +1}\geq\sqrt{cB}\overset{A\sqrt{B}\leq\frac{\ln c}{\sqrt{2c}}}{\geq}\sqrt{B}\exp\left(\frac{A\sqrt{2cB}}{2}\right)\overset{cB\geq\left\lfloor cB\right\rfloor \geq1}{\geq}\sqrt{B}\exp\left(\frac{A\sqrt{\left\lfloor cB\right\rfloor +1}}{2}\right).
+\]
+Hence,
+\[
+\inf\left\{ \left\lfloor cB\right\rfloor +1\leq T\in\N:-\frac{A\sqrt{T}}{2}\exp\left(-\frac{A\sqrt{T}}{2}\right)>-\frac{A\sqrt{B}}{2}\right\} \geq\left\lceil T_{\text{root}}\right\rceil ,
+\]
+where $T_{\text{root}}\in\R$ is the unique solution of $h\left(\frac{A\sqrt{T}}{2}\right)=-\frac{A\sqrt{B}}{2}$
+that guarantees $\frac{A\sqrt{T_{\text{root}}}}{2}>1$. More precisely,
+let $W_{-1}$ be the Lambert $W$ function, we have
+\[
+\frac{A\sqrt{T_{\text{root}}}}{2}=-W_{-1}\left(-\frac{A\sqrt{B}}{2}\right)\Leftrightarrow T_{\text{root}}=\frac{4}{A^{2}}\left[-W_{-1}\left(-\frac{A\sqrt{B}}{2}\right)\right]^{2}.
+\]
+Finally, we apply the standard inequality $-W_{-1}(-x)\geq\ln\frac{1}{x}$
+to conclude.
+\end{proof}
+
+Lastly, we prove Lemma \ref{lem:AdaGrad-lb-1d-numeric-2}, which can
+help us further lower bound the algorithm-dependent lower bound.
+\begin{lem}
+\label{lem:AdaGrad-lb-1d-numeric-2}Given $A\geq1$, then $\inf_{\eta>0}\frac{1}{\eta}+\eta\ln^{2}(A\eta)\geq\ln A.$
+\end{lem}
+
+\begin{proof}
+Let $h(\eta)\defeq\frac{1}{\eta}+\eta\ln^{2}(A\eta),\forall\eta>0$.
+We can find
+\[
+h'(\eta)=-\frac{1}{\eta^{2}}+\ln^{2}(A\eta)+2\ln(A\eta)
+\]
+and
+\[
+h''(\eta)=\frac{2\left(1+\eta^{2}\ln(A\eta)+\eta^{2}\right)}{\eta^{3}}\geq\frac{2\left(1+\eta^{2}\ln\eta+\eta^{2}\right)}{\eta^{3}}\geq\frac{2\left(1+2\eta^{2}-\eta\right)}{\eta^{3}}>0.
+\]
+Therefore, $h'(\eta)$ is increasing, implying that $h'(\eta)=0$
+has a unique solution $\eta_{\star}>0$ as the minimizer of $h(\eta)$,
+since $h'(1/A)<0$.
+
+Let us denote by $\lambda_{\star}\defeq\ln(A\eta_{\star})$. Then
+we have
+\[
+h'(\eta_{\star})=0\Leftrightarrow\lambda_{\star}^{2}+2\lambda_{\star}=\frac{1}{\eta_{\star}^{2}}\Rightarrow h(\eta_{\star})=2\eta_{\star}\left(\lambda_{\star}^{2}+\lambda_{\star}\right)=\frac{2\exp\left(\lambda_{\star}\right)\left(\lambda_{\star}^{2}+\lambda_{\star}\right)}{A}.
+\]
+One more step, observe that
+\[
+\lambda_{\star}=\ln(A\eta_{\star})\Leftrightarrow A=\exp\left(\lambda_{\star}\right)/\eta_{\star}=\exp\left(\lambda_{\star}\right)\sqrt{\lambda_{\star}^{2}+2\lambda_{\star}},
+\]
+which implies that $\lambda_{\star}>0$ (if not, then $\lambda_{\star}\leq-2\Rightarrow A=\exp\left(\lambda_{\star}\right)\sqrt{\lambda_{\star}^{2}+2\lambda_{\star}}<1$,
+contradicting $A\geq1$).
+
+Now, we know
+\begin{eqnarray*}
+\lambda_{\star}>0, & h(\eta_{\star})=2\left(\lambda_{\star}+1\right)\sqrt{\frac{\lambda_{\star}}{\lambda_{\star}+2}}, & \ln A=\lambda_{\star}+\ln\left(\sqrt{\lambda_{\star}^{2}+2\lambda_{\star}}\right).
+\end{eqnarray*}
+As one can check, there is
+\[
+\ln A\leq\lambda_{\star}+\sqrt{\lambda_{\star}^{2}+2\lambda_{\star}}-1\leq2\left(\lambda_{\star}+1\right)\sqrt{\frac{\lambda_{\star}}{\lambda_{\star}+2}},\forall\lambda_{\star}>0,
+\]
+which implies what we want.
+\end{proof}
+
+
+\section{Another Upper Bound for $\protect\AdaGradNorm$\label{sec:AdaGradNorm-ub}}
+
+In this section, we provide another upper bound for $\AdaGradNorm$,
+given in Theorem \ref{thm:AdaGradNorm-ub}. Unlike Theorem \ref{thm:main-AdaGradNorm-ub-bounded},
+this bound does not require the objective function to be bounded.
+However, it is only in the order of $\tilde{\O}(1/T^{\frac{3\p-4}{4\p}})$
+as a trade-off (same as Theorem \ref{thm:AdaGrad-ub} for $\AdaGrad$),
+which becomes vacuous when $\p\in\left(1,\nicefrac{4}{3}\right]$.
+
+\subsection{Theorem and Its Proof}
+\begin{thm}
+\label{thm:AdaGradNorm-ub}Under Assumptions \ref{assu:lb}, \ref{assu:smooth},
+\ref{assu:unbias}, and \ref{assu:heavy}, let $\Delta\triangleq f(\bx_{1})-f_{\star}$,
+then for any $\gamma>0$ and $\lambda>0$, $\AdaGradNorm$ (Algorithm
+\ref{alg:AdaGradNorm}) guarantees
+\begin{align*}
+\E\left[\frac{1}{T}\sum_{t=1}^{T}\left\Vert \nabla f(\bx_{t})\right\Vert _{2}\right]\leq & \O\left(\frac{\lambda+\frac{\Delta}{\gamma}+\gamma\left\Vert \bL\right\Vert _{\infty}\ln\res_{T}}{\sqrt{T}}+\frac{\left\Vert \bsig\right\Vert _{\p}\ln^{\frac{1}{\cp}+\frac{1}{2}}\res_{T}}{T^{\frac{\p-1}{\p}}}\right.\\
+ & \left.\quad+\frac{\sqrt{\left(\frac{\Delta}{\gamma}+\gamma\left\Vert \bL\right\Vert _{\infty}\ln\res_{T}\right)\left\Vert \bsig\right\Vert _{\p}}}{T^{\frac{\p-1}{2\p}}}+\frac{\left\Vert \bsig\right\Vert _{\p}\ln^{\frac{1}{2\cp}+\frac{1}{4}}\res_{T}}{T^{\frac{3\p-4}{4\p}}}\right),
+\end{align*}
+where $\res_{T}=1+\frac{\sqrt{2}\left\Vert \bsig\right\Vert _{\p}T^{\frac{1}{\p}}+2\left\Vert \nabla f(\bx_{1})\right\Vert _{2}T^{\frac{1}{2}}+2\gamma\left\Vert \bL\right\Vert _{\infty}T^{\frac{3}{2}}}{\lambda}$
+is introduced in Lemma \ref{lem:AdaGradNorm-ln-bound}.
+\end{thm}
+
+\begin{proof}
+Equipped with Lemmas \ref{lem:AdaGradNorm-core} (choose $c\defeq\left\Vert \bsig\right\Vert _{\p}T^{\frac{1}{2}-\frac{1}{\cp}}/D_{T}^{\frac{1}{2}-\frac{1}{\cp}}$
+for $D_{T}\defeq2\ln(1+\frac{\sqrt{2}\left\Vert \bsig\right\Vert _{\p}T^{\frac{1}{\p}}+\E\left[\sqrt{2u_{T}}\right]}{\lambda})$
+when invoking it), \ref{lem:AdaGradNorm-general-ln}, \ref{lem:AdaGradNorm-v},
+and \ref{lem:AdaGradNorm-ln-bound}, the proof of Theorem \ref{thm:AdaGradNorm-ub}
+follows essentially the same way as proving Theorem \ref{thm:AdaGrad-ub},
+which is omitted here to save space.
+\end{proof}
+
+
+\subsection{Helpful Lemmas}
+
+This subsection provides all necessary lemmas to prove Theorem \ref{thm:AdaGradNorm-ub}.
+The following four lemmas correspond to Lemmas \ref{lem:AdaGrad-core},
+\ref{lem:AdaGrad-general-ln}, \ref{lem:AdaGrad-v}, and \ref{lem:AdaGrad-ln-bound}
+under the $\ell_{2}$ geometry. Their proofs do not involve new techniques,
+except that $w_{t}$ is now defined as follows
+\[
+w_{t}\defeq v_{t-1}+\left\Vert \nabla f(\bx_{t})\right\Vert _{2}^{2}+c^{2}\in\F_{t-1},\forall t\in\N,
+\]
+where $c\geq0$ can be an arbitrary constant and will be determined
+in the proof of Theorem \ref{thm:AdaGradNorm-ub}.
+\begin{lem}
+\label{lem:AdaGradNorm-core}Under Assumptions \ref{assu:smooth},
+\ref{assu:unbias}, and \ref{assu:heavy}, for any $c\geq0$ and $t\in\N$,
+$\AdaGradNorm$ (Algorithm \ref{alg:AdaGradNorm}) guarantees
+\[
+\frac{\gamma}{2}\E\left[\frac{\left\Vert \nabla f(\bx_{t})\right\Vert _{2}^{2}}{\lambda+\sqrt{w_{t}}}\right]\leq\E\left[f(\bx_{t})-f(\bx_{t+1})\right]+\gamma\frac{\left\Vert \bsig\right\Vert _{\p}^{2}}{c}\left(\E\left[\frac{\left\Vert \bg_{t}\right\Vert _{2}^{2}}{\lambda^{2}+v_{t}}\right]\right)^{\frac{2}{\cp}}+\gamma\left(c+\frac{\gamma\left\Vert \bL\right\Vert _{\infty}}{2}\right)\E\left[\frac{\left\Vert \bg_{t}\right\Vert _{2}^{2}}{\lambda^{2}+v_{t}}\right].
+\]
+\end{lem}
+
+\begin{proof}
+We start with Assumption \ref{assu:smooth} and use the update rule
+of $\AdaGradNorm$ to obtain
+\begin{align*}
+f(\bx_{t+1}) & \leq f(\bx_{t})+\left\langle \nabla f(\bx_{t}),\bx_{t+1}-\bx_{t}\right\rangle +\frac{\left\Vert \bx_{t+1}-\bx_{t}\right\Vert _{\bL}^{2}}{2}\\
+ & =f(\bx_{t})-\gamma\left\langle \nabla f(\bx_{t}),\frac{\bg_{t}}{\lambda+\sqrt{v_{t}}}\right\rangle +\frac{\gamma^{2}\left\Vert \bg_{t}\right\Vert _{\bL}^{2}}{2(\lambda+\sqrt{v_{t}})^{2}}\\
+ & \leq f(\bx_{t})-\gamma\left\langle \nabla f(\bx_{t}),\frac{\bg_{t}}{\lambda+\sqrt{v_{t}}}\right\rangle +\frac{\gamma^{2}\left\Vert \bL\right\Vert _{\infty}\left\Vert \bg_{t}\right\Vert _{2}^{2}}{2(\lambda^{2}+v_{t})}\\
+ & =f(\bx_{t})-\gamma\left\langle \nabla f(\bx_{t}),\frac{\bg_{t}}{\lambda+\sqrt{w_{t}}}\right\rangle +\gamma\left\langle \nabla f(\bx_{t}),\frac{\bg_{t}}{\lambda+\sqrt{w_{t}}}-\frac{\bg_{t}}{\lambda+\sqrt{v_{t}}}\right\rangle +\frac{\gamma^{2}\left\Vert \bL\right\Vert _{\infty}\left\Vert \bg_{t}\right\Vert _{2}^{2}}{2(\lambda^{2}+v_{t})}.
+\end{align*}
+Take conditional expectations on both sides of the above inequality
+and use 
+\[
+\E_{t-1}\left[\left\langle \nabla f(\bx_{t}),\frac{\bg_{t}}{\lambda+\sqrt{w_{t}}}\right\rangle \right]\overset{\bx_{t},w_{t}\in\F_{t-1}}{=}\left\langle \nabla f(\bx_{t}),\frac{\E_{t-1}\left[\bg_{t}\right]}{\lambda+\sqrt{w_{t}}}\right\rangle \overset{\text{Assumption }\ref{assu:unbias}}{=}\frac{\left\Vert \nabla f(\bx_{t})\right\Vert _{2}^{2}}{\lambda+\sqrt{w_{t}}}
+\]
+to obtain
+\begin{align}
+\E_{t-1}\left[f(\bx_{t+1})\right]\leq & f(\bx_{t})-\gamma\frac{\left\Vert \nabla f(\bx_{t})\right\Vert _{2}^{2}}{\lambda+\sqrt{w_{t}}}+\frac{\gamma^{2}\left\Vert \bL\right\Vert _{\infty}}{2}\E_{t-1}\left[\frac{\left\Vert \bg_{t}\right\Vert _{2}^{2}}{\lambda^{2}+v_{t}}\right]\nonumber \\
+ & +\gamma\E_{t-1}\left[\left\langle \nabla f(\bx_{t}),\frac{\bg_{t}}{\lambda+\sqrt{w_{t}}}-\frac{\bg_{t}}{\lambda+\sqrt{v_{t}}}\right\rangle \right].\label{eq:AdaGradNorm-core-1}
+\end{align}
+
+Now, we can bound
+\begin{align}
+ & \E_{t-1}\left[\left\langle \nabla f(\bx_{t}),\frac{\bg_{t}}{\lambda+\sqrt{w_{t}}}-\frac{\bg_{t}}{\lambda+\sqrt{v_{t}}}\right\rangle \right]\nonumber \\
+\leq & \E_{t-1}\left[\left\Vert \nabla f(\bx_{t})\right\Vert _{2}\left\Vert \bg_{t}\right\Vert _{2}\left|\frac{1}{\lambda+\sqrt{w_{t}}}-\frac{1}{\lambda+\sqrt{v_{t}}}\right|\right]\nonumber \\
+\overset{(a)}{=} & \frac{\left\Vert \nabla f(\bx_{t})\right\Vert _{2}}{\lambda+\sqrt{w_{t}}}\E_{t-1}\left[\frac{\left\Vert \bg_{t}\right\Vert _{2}\left|\left\Vert \bg_{t}\right\Vert _{2}^{2}-\left\Vert \nabla f(\bx_{t})\right\Vert _{2}^{2}-c^{2}\right|}{(\lambda+\sqrt{v_{t}})(\sqrt{w_{t}}+\sqrt{v_{t}})}\right]\nonumber \\
+\leq & \frac{\left\Vert \nabla f(\bx_{t})\right\Vert _{2}}{\lambda+\sqrt{w_{t}}}\left(\E_{t-1}\left[\frac{\left(\left\Vert \bg_{t}\right\Vert _{2}+\left\Vert \nabla f(\bx_{t})\right\Vert _{2}\right)\left\Vert \bxi_{t}\right\Vert _{2}\left\Vert \bg_{t}\right\Vert _{2}}{(\lambda+\sqrt{v_{t}})(\sqrt{w_{t}}+\sqrt{v_{t}})}\right]+\E_{t-1}\left[\frac{c^{2}\left\Vert \bg_{t}\right\Vert _{2}}{(\lambda+\sqrt{v_{t}})(\sqrt{w_{t}}+\sqrt{v_{t}})}\right]\right)\nonumber \\
+\overset{(b)}{\leq} & \frac{\left\Vert \nabla f(\bx_{t})\right\Vert _{2}}{\lambda+\sqrt{w_{t}}}\left(\E_{t-1}\left[\frac{\left\Vert \bxi_{t}\right\Vert _{2}\left\Vert \bg_{t}\right\Vert _{2}}{\lambda+\sqrt{v_{t}}}\right]+\E_{t-1}\left[\frac{c\left\Vert \bg_{t}\right\Vert _{2}}{\lambda+\sqrt{v_{t}}}\right]\right)\nonumber \\
+\overset{(c)}{\leq} & \frac{\left\Vert \nabla f(\bx_{t})\right\Vert _{2}^{2}}{2(\lambda+\sqrt{w_{t}})}+\frac{1}{\lambda+\sqrt{w_{t}}}\left(\left(\E_{t-1}\left[\frac{\left\Vert \bxi_{t}\right\Vert _{2}\left\Vert \bg_{t}\right\Vert _{2}}{\lambda+\sqrt{v_{t}}}\right]\right)^{2}+\left(\E_{t-1}\left[\frac{c\left\Vert \bg_{t}\right\Vert _{2}}{\lambda+\sqrt{v_{t}}}\right]\right)^{2}\right),\label{eq:AdaGradNorm-core-2}
+\end{align}
+where $(a)$ is by $\frac{\left\Vert \nabla f(\bx_{t})\right\Vert _{2}}{\lambda+\sqrt{w_{t}}}\in\F_{t-1}$,
+$(b)$ is due to $\left\Vert \bg_{t}\right\Vert _{2}+\left\Vert \nabla f(\bx_{t})\right\Vert _{2}\leq\sqrt{w_{t}}+\sqrt{v_{t}}$
+and $c\leq\sqrt{w_{t}}+\sqrt{v_{t}}$, and $(c)$ holds by AM-GM inequality,
+i.e., $\left\Vert \nabla f(\bx_{t})\right\Vert _{2}X\leq\frac{\left\Vert \nabla f(\bx_{t})\right\Vert _{2}^{2}}{4}+X^{2}$
+for $X=\E_{t-1}\left[\frac{\left\Vert \bxi_{t}\right\Vert _{2}\left\Vert \bg_{t}\right\Vert _{2}}{\lambda+\sqrt{v_{t}}}\right]$
+and $\E_{t-1}\left[\frac{c\left\Vert \bg_{t}\right\Vert _{2}}{\lambda+\sqrt{v_{t}}}\right]$,
+respectively. Next, we apply H\"{o}lder's inequality to get
+\begin{align}
+ & \left(\E_{t-1}\left[\frac{\left\Vert \bxi_{t}\right\Vert _{2}\left\Vert \bg_{t}\right\Vert _{2}}{\lambda+\sqrt{v_{t}}}\right]\right)^{2}\leq\left(\E_{t-1}\left[\left\Vert \bxi_{t}\right\Vert _{2}^{\p}\right]\right)^{\frac{2}{\p}}\left(\E_{t-1}\left[\frac{\left\Vert \bg_{t}\right\Vert _{2}^{\cp}}{(\lambda+\sqrt{v_{t}})^{\cp}}\right]\right)^{\frac{2}{\cp}}\nonumber \\
+\overset{\left\Vert \cdot\right\Vert _{2}\leq\left\Vert \cdot\right\Vert _{\p},\text{Assumption }\ref{assu:heavy}}{\leq} & \left\Vert \bsig\right\Vert _{\p}^{2}\left(\E_{t-1}\left[\frac{\left\Vert \bg_{t}\right\Vert _{2}^{\cp}}{(\lambda+\sqrt{v_{t}})^{\cp}}\right]\right)^{\frac{2}{\cp}}\leq\left\Vert \bsig\right\Vert _{\p}^{2}\left(\E_{t-1}\left[\left(\frac{\left\Vert \bg_{t}\right\Vert _{2}^{2}}{\lambda^{2}+v_{t}}\right)^{\frac{\cp}{2}}\right]\right)^{\frac{2}{\cp}},\label{eq:AdaGradNorm-core-3}
+\end{align}
+and
+\begin{equation}
+\left(\E_{t-1}\left[\frac{c\left\Vert \bg_{t}\right\Vert _{2}}{\lambda+\sqrt{v_{t}}}\right]\right)^{2}\leq\E_{t-1}\left[\frac{c^{2}\left\Vert \bg_{t}\right\Vert _{2}^{2}}{(\lambda+\sqrt{v_{t}})^{2}}\right]\leq\E_{t-1}\left[\frac{c^{2}\left\Vert \bg_{t}\right\Vert _{2}^{2}}{\lambda^{2}+v_{t}}\right].\label{eq:AdaGradNorm-core-4}
+\end{equation}
+Plug (\ref{eq:AdaGradNorm-core-3}) and (\ref{eq:AdaGradNorm-core-4})
+into (\ref{eq:AdaGradNorm-core-2}) to obtain
+\begin{align}
+ & \E_{t-1}\left[\left\langle \nabla f(\bx_{t}),\frac{\bg_{t}}{\lambda+\sqrt{w_{t}}}-\frac{\bg_{t}}{\lambda+\sqrt{v_{t}}}\right\rangle \right]\nonumber \\
+\leq & \frac{\left\Vert \nabla f(\bx_{t})\right\Vert _{2}^{2}}{2(\lambda+\sqrt{w_{t}})}+\frac{\left\Vert \bsig\right\Vert _{\p}^{2}}{\lambda+\sqrt{w_{t}}}\left(\E_{t-1}\left[\left(\frac{\left\Vert \bg_{t}\right\Vert _{2}^{2}}{\lambda^{2}+v_{t}}\right)^{\frac{\cp}{2}}\right]\right)^{\frac{2}{\cp}}+\frac{c^{2}}{\lambda+\sqrt{w_{t}}}\E_{t-1}\left[\frac{\left\Vert \bg_{t}\right\Vert _{2}^{2}}{\lambda^{2}+v_{t}}\right]\nonumber \\
+\leq & \frac{\left\Vert \nabla f(\bx_{t})\right\Vert _{2}^{2}}{2(\lambda+\sqrt{w_{t}})}+\frac{\left\Vert \bsig\right\Vert _{\p}^{2}}{c}\left(\E_{t-1}\left[\frac{\left\Vert \bg_{t}\right\Vert _{2}^{2}}{\lambda^{2}+v_{t}}\right]\right)^{\frac{2}{\cp}}+c\E_{t-1}\left[\frac{\left\Vert \bg_{t}\right\Vert _{2}^{2}}{\lambda^{2}+v_{t}}\right],\label{eq:AdaGradNorm-core-5}
+\end{align}
+where the last step is by $\lambda+\sqrt{w_{t}}\geq c$, $\frac{\left\Vert \bg_{t}\right\Vert _{2}^{2}}{\lambda^{2}+v_{t}}\leq1$,
+and $\frac{\cp}{2}\geq1$.
+
+We combine (\ref{eq:AdaGradNorm-core-1}) and (\ref{eq:AdaGradNorm-core-5})
+to have
+\[
+\E_{t-1}\left[f(\bx_{t+1})\right]\leq f(\bx_{t})-\frac{\gamma\left\Vert \nabla f(\bx_{t})\right\Vert _{2}^{2}}{2(\lambda+\sqrt{w_{t}})}+\gamma\frac{\left\Vert \bsig\right\Vert _{\p}^{2}}{c}\left(\E_{t-1}\left[\frac{\left\Vert \bg_{t}\right\Vert _{2}^{2}}{\lambda^{2}+v_{t}}\right]\right)^{\frac{2}{\cp}}+\gamma\left(c+\frac{\gamma\left\Vert \bL\right\Vert _{\infty}}{2}\right)\E_{t-1}\left[\frac{\left\Vert \bg_{t}\right\Vert _{2}^{2}}{\lambda^{2}+v_{t}}\right].
+\]
+Taking expectations on both sides and rearranging terms, we know
+\[
+\frac{\gamma}{2}\E\left[\frac{\left\Vert \nabla f(\bx_{t})\right\Vert _{2}^{2}}{\lambda+\sqrt{w_{t}}}\right]\leq\E\left[f(\bx_{t})-f(\bx_{t+1})\right]+\gamma\frac{\left\Vert \bsig\right\Vert _{\p}^{2}}{c}\E\left[\left(\E_{t-1}\left[\frac{\left\Vert \bg_{t}\right\Vert _{2}^{2}}{\lambda^{2}+v_{t}}\right]\right)^{\frac{2}{\cp}}\right]+\gamma\left(c+\frac{\gamma\left\Vert \bL\right\Vert _{\infty}}{2}\right)\E\left[\frac{\left\Vert \bg_{t}\right\Vert _{2}^{2}}{\lambda^{2}+v_{t}}\right].
+\]
+Finally, noticing that $\frac{\cp}{2}\geq1$, we hence can invoke
+H\"{o}lder's inequality again to have
+\[
+\E\left[\left(\E_{t-1}\left[\frac{\left\Vert \bg_{t}\right\Vert _{2}^{2}}{\lambda^{2}+v_{t}}\right]\right)^{\frac{2}{\cp}}\right]\leq\left(\E\left[\E_{t-1}\left[\frac{\left\Vert \bg_{t}\right\Vert _{2}^{2}}{\lambda^{2}+v_{t}}\right]\right]\right)^{\frac{2}{\cp}}=\left(\E\left[\frac{\left\Vert \bg_{t}\right\Vert _{2}^{2}}{\lambda^{2}+v_{t}}\right]\right)^{\frac{2}{\cp}},
+\]
+which leads us to the desired result.
+\end{proof}
+
+\begin{lem}
+\label{lem:AdaGradNorm-general-ln}For any $T\in\N$ and $q\in\left[0,1\right]$,
+$\AdaGradNorm$ (Algorithm \ref{alg:AdaGradNorm}) guarantees
+\[
+\sum_{t=1}^{T}\left(\E\left[\frac{\left\Vert \bg_{t}\right\Vert _{2}^{2}}{\lambda^{2}+v_{t}}\right]\right)^{q}\leq T^{1-q}\left(\E\left[\ln\left(1+\frac{v_{T}}{\lambda^{2}}\right)\right]\right)^{q}.
+\]
+\end{lem}
+
+\begin{proof}
+By the concavity of $x^{q}$ (since $q\in\left[0,1\right]$), we have
+\[
+\frac{1}{T}\sum_{t=1}^{T}\left(\E\left[\frac{\left\Vert \bg_{t}\right\Vert _{2}^{2}}{\lambda^{2}+v_{t}}\right]\right)^{q}\leq\left(\frac{1}{T}\sum_{t=1}^{T}\E\left[\frac{\left\Vert \bg_{t}\right\Vert _{2}^{2}}{\lambda^{2}+v_{t}}\right]\right)^{q},
+\]
+which implies that
+\begin{align*}
+\sum_{t=1}^{T}\left(\E\left[\frac{\left\Vert \bg_{t}\right\Vert _{2}^{2}}{\lambda^{2}+v_{t}}\right]\right)^{q} & \leq T^{1-q}\left(\E\left[\sum_{t=1}^{T}\frac{\left\Vert \bg_{t}\right\Vert _{2}^{2}}{\lambda^{2}+v_{t}}\right]\right)^{q}=T^{1-q}\left(\E\left[\sum_{t=1}^{T}1-\frac{\lambda^{2}+v_{t-1}}{\lambda^{2}+v_{t}}\right]\right)^{q}\\
+ & \overset{(a)}{\leq}T^{1-q}\left(\E\left[\sum_{t=1}^{T}\ln\left(\frac{\lambda^{2}+v_{t}}{\lambda^{2}+v_{t-1}}\right)\right]\right)^{q}=T^{1-q}\left(\E\left[\ln\left(1+\frac{v_{T}}{\lambda^{2}}\right)\right]\right)^{q},
+\end{align*}
+where $(a)$ is due to $1-x^{-1}\leq\ln x,\forall x>0$.
+\end{proof}
+
+\begin{lem}[Restatement of Lemma \ref{lem:main-AdaGradNorm-v}]
+\label{lem:AdaGradNorm-v}Under Assumption \ref{assu:heavy}, for
+any $t\in\N$, $\AdaGradNorm$ (Algorithm \ref{alg:AdaGradNorm})
+guarantees
+\[
+\E\left[\sqrt{v_{t}}\right]\leq\sqrt{2}\left\Vert \bsig\right\Vert _{\p}t^{\frac{1}{\p}}+\E\left[\sqrt{2u_{t}}\right],
+\]
+where $u_{t}\triangleq\sum_{s=1}^{t}\left\Vert \nabla f(\bx_{s})\right\Vert _{2}^{2},\forall t\in$$\N$.
+\end{lem}
+
+\begin{lem}
+\label{lem:AdaGradNorm-ln-bound}Under Assumptions \ref{assu:smooth}
+and \ref{assu:heavy}, $\AdaGradNorm$ (Algorithm \ref{alg:AdaGradNorm})
+guarantees
+\[
+\E\left[\ln\left(1+\frac{v_{T}}{\lambda^{2}}\right)\right]\leq2\ln\left(1+\frac{\sqrt{2}\left\Vert \bsig\right\Vert _{\p}T^{\frac{1}{\p}}+\E\left[\sqrt{2u_{T}}\right]}{\lambda}\right)\leq2\ln\res_{T},
+\]
+where $\res_{T}\defeq1+\frac{\sqrt{2}\left\Vert \bsig\right\Vert _{\p}T^{\frac{1}{\p}}+2\left\Vert \nabla f(\bx_{1})\right\Vert _{2}T^{\frac{1}{2}}+2\gamma\left\Vert \bL\right\Vert _{\infty}T^{\frac{3}{2}}}{\lambda}.$
+\end{lem}
+
+\begin{proof}
+Note that
+\[
+\E\left[\ln\left(1+\frac{v_{T}}{\lambda^{2}}\right)\right]=2\E\left[\ln\left(\sqrt{1+\frac{v_{T}}{\lambda^{2}}}\right)\right]\leq2\E\left[\ln\left(1+\frac{\sqrt{v_{T}}}{\lambda}\right)\right]\leq2\ln\left(1+\frac{\E\left[\sqrt{v_{T}}\right]}{\lambda}\right),
+\]
+where the last step is due to the concavity of $\ln x$. Next, we
+invoke Lemma \ref{lem:AdaGradNorm-v} to obtain
+\begin{equation}
+\E\left[\ln\left(1+\frac{v_{T}}{\lambda^{2}}\right)\right]\leq2\ln\left(1+\frac{\sqrt{2}\left\Vert \bsig\right\Vert _{\p}T^{\frac{1}{\p}}+\E\left[\sqrt{2u_{T}}\right]}{\lambda}\right).\label{eq:AdaGradNorm-ln-bound-1}
+\end{equation}
+
+Moreover, under Assumption \ref{assu:smooth}, we have almost surely,
+for any $t\in\left[T\right]$,
+\begin{align*}
+\left\Vert \nabla f(\bx_{t})-\nabla f(\bx_{1})\right\Vert _{\nicefrac{1}{\bL}} & \leq\left\Vert \bx_{t}-\bx_{1}\right\Vert _{\bL}\leq\sum_{s=1}^{t-1}\left\Vert \bx_{s+1}-\bx_{s}\right\Vert _{\bL}\\
+ & =\sum_{s=1}^{t-1}\frac{\gamma\left\Vert \bg_{s}\right\Vert _{\bL}}{\lambda+\sqrt{v_{s}}}\leq\sum_{s=1}^{t-1}\gamma\sqrt{\left\Vert \bL\right\Vert _{\infty}}=\gamma\sqrt{\left\Vert \bL\right\Vert _{\infty}}(t-1)\\
+\Rightarrow\left\Vert \nabla f(\bx_{t})-\nabla f(\bx_{1})\right\Vert  & \leq\gamma\left\Vert \bL\right\Vert _{\infty}(t-1).
+\end{align*}
+Hence, there is almost surely
+\begin{align}
+\sqrt{2u_{T}} & =\sqrt{2\sum_{t=1}^{T}\left\Vert \nabla f(\bx_{t})\right\Vert _{2}^{2}}\leq\sqrt{2\sum_{t=1}^{T}\left(\left\Vert \nabla f(\bx_{1})\right\Vert _{2}+\gamma\left\Vert \bL\right\Vert _{\infty}(t-1)\right)^{2}}\nonumber \\
+ & \leq2\sqrt{\sum_{t=1}^{T}\left\Vert \nabla f(\bx_{1})\right\Vert _{2}^{2}+\sum_{t=1}^{T}\gamma^{2}\left\Vert \bL\right\Vert _{\infty}^{2}(t-1)^{2}}\nonumber \\
+ & \leq2\left\Vert \nabla f(\bx_{1})\right\Vert _{2}T^{\frac{1}{2}}+2\gamma\left\Vert \bL\right\Vert _{\infty}T^{\frac{3}{2}}.\label{eq:AdaGradNorm-ln-bound-2}
+\end{align}
+
+Finally, we plug (\ref{eq:AdaGradNorm-ln-bound-2}) back into (\ref{eq:AdaGradNorm-ln-bound-1})
+to have
+\[
+2\ln\left(1+\frac{\sqrt{2}\left\Vert \bsig\right\Vert _{\p}T^{\frac{1}{\p}}+\E\left[\sqrt{2u_{T}}\right]}{\lambda}\right)\leq2\ln\left(1+\frac{\sqrt{2}\left\Vert \bsig\right\Vert _{\p}T^{\frac{1}{\p}}+2\left\Vert \nabla f(\bx_{1})\right\Vert _{2}T^{\frac{1}{2}}+2\gamma\left\Vert \bL\right\Vert _{\infty}T^{\frac{3}{2}}}{\lambda}\right)=2\ln\res_{T}.
+\]
+\end{proof}
+

@@ -1,0 +1,336 @@
+\begin{thebibliography}{55}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ahn et~al.(2024)Ahn, Cheng, Song, Yun, Jadbabaie, and Sra]{ahn2024linear}
+Ahn, K., Cheng, X., Song, M., Yun, C., Jadbabaie, A., and Sra, S.
+\newblock Linear attention is (maybe) all you need (to understand transformer optimization).
+\newblock In \emph{The Twelfth International Conference on Learning Representations}, 2024.
+\newblock URL \url{https://openreview.net/forum?id=0uI5415ry7}.
+
+\bibitem[Arjevani et~al.(2023)Arjevani, Carmon, Duchi, Foster, Srebro, and Woodworth]{arjevani2023lower}
+Arjevani, Y., Carmon, Y., Duchi, J.~C., Foster, D.~J., Srebro, N., and Woodworth, B.
+\newblock Lower bounds for non-convex stochastic optimization.
+\newblock \emph{Mathematical Programming}, 199\penalty0 (1-2):\penalty0 165--214, 2023.
+
+\bibitem[Attia \& Koren(2023)Attia and Koren]{pmlr-v202-attia23a}
+Attia, A. and Koren, T.
+\newblock {SGD} with {A}da{G}rad stepsizes: Full adaptivity with high probability to unknown parameters, unbounded gradients and affine variance.
+\newblock In Krause, A., Brunskill, E., Cho, K., Engelhardt, B., Sabato, S., and Scarlett, J. (eds.), \emph{Proceedings of the 40th International Conference on Machine Learning}, volume 202 of \emph{Proceedings of Machine Learning Research}, pp.\  1147--1171. PMLR, 23--29 Jul 2023.
+\newblock URL \url{https://proceedings.mlr.press/v202/attia23a.html}.
+
+\bibitem[Battash et~al.(2024)Battash, Wolf, and Lindenbaum]{pmlr-v238-battash24a}
+Battash, B., Wolf, L., and Lindenbaum, O.
+\newblock Revisiting the noise model of stochastic gradient descent.
+\newblock In Dasgupta, S., Mandt, S., and Li, Y. (eds.), \emph{Proceedings of The 27th International Conference on Artificial Intelligence and Statistics}, volume 238 of \emph{Proceedings of Machine Learning Research}, pp.\  4780--4788. PMLR, 02--04 May 2024.
+\newblock URL \url{https://proceedings.mlr.press/v238/battash24a.html}.
+
+\bibitem[Bernstein et~al.(2018)Bernstein, Wang, Azizzadenesheli, and Anandkumar]{pmlr-v80-bernstein18a}
+Bernstein, J., Wang, Y.-X., Azizzadenesheli, K., and Anandkumar, A.
+\newblock sign{SGD}: Compressed optimisation for non-convex problems.
+\newblock In Dy, J. and Krause, A. (eds.), \emph{Proceedings of the 35th International Conference on Machine Learning}, volume~80 of \emph{Proceedings of Machine Learning Research}, pp.\  560--569. PMLR, 10--15 Jul 2018.
+\newblock URL \url{https://proceedings.mlr.press/v80/bernstein18a.html}.
+
+\bibitem[Bernstein et~al.(2019)Bernstein, Zhao, Azizzadenesheli, and Anandkumar]{bernstein2018signsgd}
+Bernstein, J., Zhao, J., Azizzadenesheli, K., and Anandkumar, A.
+\newblock sign{SGD} with majority vote is communication efficient and fault tolerant.
+\newblock In \emph{International Conference on Learning Representations}, 2019.
+\newblock URL \url{https://openreview.net/forum?id=BJxhijAcY7}.
+
+\bibitem[Bottou et~al.(2018)Bottou, Curtis, and Nocedal]{doi:10.1137/16M1080173}
+Bottou, L., Curtis, F.~E., and Nocedal, J.
+\newblock Optimization methods for large-scale machine learning.
+\newblock \emph{SIAM Review}, 60\penalty0 (2):\penalty0 223--311, 2018.
+\newblock \doi{10.1137/16M1080173}.
+\newblock URL \url{https://doi.org/10.1137/16M1080173}.
+
+\bibitem[Chezhegov et~al.(2025)Chezhegov, Yaroslav, Semenov, Beznosikov, Gasnikov, Horv\'{a}th, Tak\'{a}\v{c}, and Gorbunov]{pmlr-v267-chezhegov25a}
+Chezhegov, S., Yaroslav, K., Semenov, A., Beznosikov, A., Gasnikov, A., Horv\'{a}th, S., Tak\'{a}\v{c}, M., and Gorbunov, E.
+\newblock Clipping improves {A}dam-norm and {A}da{G}rad-norm when the noise is heavy-tailed.
+\newblock In Singh, A., Fazel, M., Hsu, D., Lacoste-Julien, S., Berkenkamp, F., Maharaj, T., Wagstaff, K., and Zhu, J. (eds.), \emph{Proceedings of the 42nd International Conference on Machine Learning}, volume 267 of \emph{Proceedings of Machine Learning Research}, pp.\  10269--10333. PMLR, 13--19 Jul 2025.
+\newblock URL \url{https://proceedings.mlr.press/v267/chezhegov25a.html}.
+
+\bibitem[Crawshaw \& Liu(2025)Crawshaw and Liu]{crawshaw2025complexity}
+Crawshaw, M. and Liu, M.
+\newblock Complexity lower bounds of adaptive gradient algorithms for non-convex stochastic optimization under relaxed smoothness.
+\newblock In \emph{The Thirteenth International Conference on Learning Representations}, 2025.
+\newblock URL \url{https://openreview.net/forum?id=ZjOXuAfS6l}.
+
+\bibitem[Cutkosky \& Mehta(2020)Cutkosky and Mehta]{pmlr-v119-cutkosky20b}
+Cutkosky, A. and Mehta, H.
+\newblock Momentum improves normalized {SGD}.
+\newblock In III, H.~D. and Singh, A. (eds.), \emph{Proceedings of the 37th International Conference on Machine Learning}, volume 119 of \emph{Proceedings of Machine Learning Research}, pp.\  2260--2268. PMLR, 13--18 Jul 2020.
+\newblock URL \url{https://proceedings.mlr.press/v119/cutkosky20b.html}.
+
+\bibitem[Cutkosky \& Mehta(2021)Cutkosky and Mehta]{NEURIPS2021_26901deb}
+Cutkosky, A. and Mehta, H.
+\newblock High-probability bounds for non-convex stochastic optimization with heavy tails.
+\newblock In Ranzato, M., Beygelzimer, A., Dauphin, Y., Liang, P., and Vaughan, J.~W. (eds.), \emph{Advances in Neural Information Processing Systems}, volume~34, pp.\  4883--4895. Curran Associates, Inc., 2021.
+\newblock URL \url{https://proceedings.neurips.cc/paper_files/paper/2021/file/26901debb30ea03f0aa833c9de6b81e9-Paper.pdf}.
+
+\bibitem[De et~al.(2018)De, Mukherjee, and Ullah]{de2018convergence}
+De, S., Mukherjee, A., and Ullah, E.
+\newblock Convergence guarantees for rmsprop and adam in non-convex optimization and an empirical comparison to nesterov acceleration.
+\newblock \emph{arXiv preprint arXiv:1807.06766}, 2018.
+
+\bibitem[D{\'e}fossez et~al.(2022)D{\'e}fossez, Bottou, Bach, and Usunier]{defossez2022a}
+D{\'e}fossez, A., Bottou, L., Bach, F., and Usunier, N.
+\newblock A simple convergence proof of adam and adagrad.
+\newblock \emph{Transactions on Machine Learning Research}, 2022.
+\newblock ISSN 2835-8856.
+\newblock URL \url{https://openreview.net/forum?id=ZPQhzTSWA7}.
+
+\bibitem[Duchi et~al.(2011)Duchi, Hazan, and Singer]{JMLR:v12:duchi11a}
+Duchi, J., Hazan, E., and Singer, Y.
+\newblock Adaptive subgradient methods for online learning and stochastic optimization.
+\newblock \emph{Journal of Machine Learning Research}, 12\penalty0 (61):\penalty0 2121--2159, 2011.
+\newblock URL \url{http://jmlr.org/papers/v12/duchi11a.html}.
+
+\bibitem[Faw et~al.(2022)Faw, Tziotis, Caramanis, Mokhtari, Shakkottai, and Ward]{pmlr-v178-faw22a}
+Faw, M., Tziotis, I., Caramanis, C., Mokhtari, A., Shakkottai, S., and Ward, R.
+\newblock The power of adaptivity in sgd: Self-tuning step sizes with unbounded gradients and affine variance.
+\newblock In Loh, P.-L. and Raginsky, M. (eds.), \emph{Proceedings of Thirty Fifth Conference on Learning Theory}, volume 178 of \emph{Proceedings of Machine Learning Research}, pp.\  313--355. PMLR, 02--05 Jul 2022.
+\newblock URL \url{https://proceedings.mlr.press/v178/faw22a.html}.
+
+\bibitem[Faw et~al.(2023)Faw, Rout, Caramanis, and Shakkottai]{pmlr-v195-faw23a}
+Faw, M., Rout, L., Caramanis, C., and Shakkottai, S.
+\newblock Beyond uniform smoothness: A stopped analysis of adaptive sgd.
+\newblock In Neu, G. and Rosasco, L. (eds.), \emph{Proceedings of Thirty Sixth Conference on Learning Theory}, volume 195 of \emph{Proceedings of Machine Learning Research}, pp.\  89--160. PMLR, 12--15 Jul 2023.
+\newblock URL \url{https://proceedings.mlr.press/v195/faw23a.html}.
+
+\bibitem[Garg et~al.(2021)Garg, Zhanson, Parisotto, Prasad, Kolter, Lipton, Balakrishnan, Salakhutdinov, and Ravikumar]{pmlr-v139-garg21b}
+Garg, S., Zhanson, J., Parisotto, E., Prasad, A., Kolter, Z., Lipton, Z., Balakrishnan, S., Salakhutdinov, R., and Ravikumar, P.
+\newblock On proximal policy optimization's heavy-tailed gradients.
+\newblock In Meila, M. and Zhang, T. (eds.), \emph{Proceedings of the 38th International Conference on Machine Learning}, volume 139 of \emph{Proceedings of Machine Learning Research}, pp.\  3610--3619. PMLR, 18--24 Jul 2021.
+\newblock URL \url{https://proceedings.mlr.press/v139/garg21b.html}.
+
+\bibitem[Hong \& Lin(2024)Hong and Lin]{NEURIPS2024_14bb27f6}
+Hong, Y. and Lin, J.
+\newblock On convergence of adam for stochastic optimization under relaxed assumptions.
+\newblock In Globerson, A., Mackey, L., Belgrave, D., Fan, A., Paquet, U., Tomczak, J., and Zhang, C. (eds.), \emph{Advances in Neural Information Processing Systems}, volume~37, pp.\  10827--10877. Curran Associates, Inc., 2024.
+\newblock \doi{10.52202/079017-0346}.
+\newblock URL \url{https://proceedings.neurips.cc/paper_files/paper/2024/file/14bb27f680bee45d83bc769738e7f9b5-Paper-Conference.pdf}.
+
+\bibitem[H{\"u}bler et~al.(2025)H{\"u}bler, Fatkhullin, and He]{pmlr-v258-hubler25a}
+H{\"u}bler, F., Fatkhullin, I., and He, N.
+\newblock From gradient clipping to normalization for heavy tailed sgd.
+\newblock In Li, Y., Mandt, S., Agrawal, S., and Khan, E. (eds.), \emph{Proceedings of The 28th International Conference on Artificial Intelligence and Statistics}, volume 258 of \emph{Proceedings of Machine Learning Research}, pp.\  2413--2421. PMLR, 03--05 May 2025.
+\newblock URL \url{https://proceedings.mlr.press/v258/hubler25a.html}.
+
+\bibitem[Jiang et~al.(2025)Jiang, Maladkar, and Mokhtari]{pmlr-v291-jiang25c}
+Jiang, R., Maladkar, D., and Mokhtari, A.
+\newblock Provable complexity improvement of adagrad over sgd: Upper and lower bounds in stochastic non-convex optimization.
+\newblock In Haghtalab, N. and Moitra, A. (eds.), \emph{Proceedings of Thirty Eighth Conference on Learning Theory}, volume 291 of \emph{Proceedings of Machine Learning Research}, pp.\  3124--3158. PMLR, 30 Jun--04 Jul 2025.
+\newblock URL \url{https://proceedings.mlr.press/v291/jiang25c.html}.
+
+\bibitem[Kavis et~al.(2022)Kavis, Levy, and Cevher]{kavis2022high}
+Kavis, A., Levy, K.~Y., and Cevher, V.
+\newblock High probability bounds for a class of nonconvex algorithms with adagrad stepsize.
+\newblock In \emph{International Conference on Learning Representations}, 2022.
+\newblock URL \url{https://openreview.net/forum?id=dSw0QtRMJkO}.
+
+\bibitem[Kingma \& Ba(2014)Kingma and Ba]{kingma2014adam}
+Kingma, D.~P. and Ba, J.
+\newblock Adam: A method for stochastic optimization.
+\newblock \emph{arXiv preprint arXiv:1412.6980}, 2014.
+
+\bibitem[Lan(2020)]{lan2020first}
+Lan, G.
+\newblock \emph{First-order and stochastic optimization methods for machine learning}.
+\newblock Springer, 2020.
+
+\bibitem[Levy et~al.(2021)Levy, Kavis, and Cevher]{NEURIPS2021_ac10ff19}
+Levy, K., Kavis, A., and Cevher, V.
+\newblock Storm+: Fully adaptive sgd with recursive momentum for nonconvex optimization.
+\newblock In Ranzato, M., Beygelzimer, A., Dauphin, Y., Liang, P., and Vaughan, J.~W. (eds.), \emph{Advances in Neural Information Processing Systems}, volume~34, pp.\  20571--20582. Curran Associates, Inc., 2021.
+\newblock URL \url{https://proceedings.neurips.cc/paper_files/paper/2021/file/ac10ff1941c540cd87c107330996f4f6-Paper.pdf}.
+
+\bibitem[Li et~al.(2025)Li, Dong, and Lin]{JMLR:v26:24-0523}
+Li, H., Dong, Y., and Lin, Z.
+\newblock On the $o(\sqrt{d}/t^{1/4})$ convergence rate of rmsprop and its momentum extension measured by $\ell_1$ norm.
+\newblock \emph{Journal of Machine Learning Research}, 26\penalty0 (131):\penalty0 1--25, 2025.
+\newblock URL \url{http://jmlr.org/papers/v26/24-0523.html}.
+
+\bibitem[Li \& Orabona(2019)Li and Orabona]{pmlr-v89-li19c}
+Li, X. and Orabona, F.
+\newblock On the convergence of stochastic gradient descent with adaptive stepsizes.
+\newblock In Chaudhuri, K. and Sugiyama, M. (eds.), \emph{Proceedings of the Twenty-Second International Conference on Artificial Intelligence and Statistics}, volume~89 of \emph{Proceedings of Machine Learning Research}, pp.\  983--992. PMLR, 16--18 Apr 2019.
+\newblock URL \url{https://proceedings.mlr.press/v89/li19c.html}.
+
+\bibitem[Liu et~al.(2025)Liu, Pan, and Zhang]{liu2025adagrad}
+Liu, Y., Pan, R., and Zhang, T.
+\newblock Adagrad under anisotropic smoothness.
+\newblock In \emph{The Thirteenth International Conference on Learning Representations}, 2025.
+\newblock URL \url{https://openreview.net/forum?id=4GT9uTsAJE}.
+
+\bibitem[Liu(2026)]{pmlr-v313-liu26a}
+Liu, Z.
+\newblock Online convex optimization with heavy tails: Old algorithms, new regrets, and applications.
+\newblock In Telgarsky, M. and Ullman, J. (eds.), \emph{Proceedings of The 37th International Conference on Algorithmic Learning Theory}, volume 313 of \emph{Proceedings of Machine Learning Research}, pp.\  1--47. PMLR, 23--26 Feb 2026.
+\newblock URL \url{https://proceedings.mlr.press/v313/liu26a.html}.
+
+\bibitem[Liu \& Zhou(2025)Liu and Zhou]{liu2025nonconvex}
+Liu, Z. and Zhou, Z.
+\newblock Nonconvex stochastic optimization under heavy-tailed noises: Optimal convergence without gradient clipping.
+\newblock In \emph{The Thirteenth International Conference on Learning Representations}, 2025.
+\newblock URL \url{https://openreview.net/forum?id=NKotdPUc3L}.
+
+\bibitem[Liu et~al.(2023{\natexlab{a}})Liu, Nguyen, Ene, and Nguyen]{liu2023on}
+Liu, Z., Nguyen, T.~D., Ene, A., and Nguyen, H.
+\newblock On the convergence of adagrad(norm) on {$\mathbb{R}^{d}$}: Beyond convexity, non-asymptotic rate and acceleration.
+\newblock In \emph{The Eleventh International Conference on Learning Representations}, 2023{\natexlab{a}}.
+\newblock URL \url{https://openreview.net/forum?id=ULnHxczCBaE}.
+
+\bibitem[Liu et~al.(2023{\natexlab{b}})Liu, Nguyen, Nguyen, Ene, and Nguyen]{pmlr-v202-liu23aa}
+Liu, Z., Nguyen, T.~D., Nguyen, T.~H., Ene, A., and Nguyen, H.
+\newblock High probability convergence of stochastic gradient methods.
+\newblock In Krause, A., Brunskill, E., Cho, K., Engelhardt, B., Sabato, S., and Scarlett, J. (eds.), \emph{Proceedings of the 40th International Conference on Machine Learning}, volume 202 of \emph{Proceedings of Machine Learning Research}, pp.\  21884--21914. PMLR, 23--29 Jul 2023{\natexlab{b}}.
+\newblock URL \url{https://proceedings.mlr.press/v202/liu23aa.html}.
+
+\bibitem[Liu et~al.(2023{\natexlab{c}})Liu, Zhang, and Zhou]{pmlr-v195-liu23c}
+Liu, Z., Zhang, J., and Zhou, Z.
+\newblock Breaking the lower bound with (little) structure: Acceleration in non-convex stochastic optimization with heavy-tailed noise.
+\newblock In Neu, G. and Rosasco, L. (eds.), \emph{Proceedings of Thirty Sixth Conference on Learning Theory}, volume 195 of \emph{Proceedings of Machine Learning Research}, pp.\  2266--2290. PMLR, 12--15 Jul 2023{\natexlab{c}}.
+\newblock URL \url{https://proceedings.mlr.press/v195/liu23c.html}.
+
+\bibitem[Loshchilov \& Hutter(2019)Loshchilov and Hutter]{loshchilov2018decoupled}
+Loshchilov, I. and Hutter, F.
+\newblock Decoupled weight decay regularization.
+\newblock In \emph{International Conference on Learning Representations}, 2019.
+\newblock URL \url{https://openreview.net/forum?id=Bkg6RiCqY7}.
+
+\bibitem[McMahan \& Streeter(2010)McMahan and Streeter]{McMahanS10}
+McMahan, H.~B. and Streeter, M.~J.
+\newblock Adaptive bound optimization for online convex optimization.
+\newblock In \emph{Conference on Learning Theory {(COLT)}}, pp.\  244--256. Omnipress, 2010.
+
+\bibitem[Nesterov(1984)]{nesterov1984minimization}
+Nesterov, Y.~E.
+\newblock Minimization methods for nonsmooth convex and quasiconvex functions.
+\newblock \emph{Matekon}, 29\penalty0 (3):\penalty0 519--531, 1984.
+
+\bibitem[Nguyen et~al.(2023)Nguyen, Nguyen, Ene, and Nguyen]{NEURIPS2023_4c454d34}
+Nguyen, T.~D., Nguyen, T.~H., Ene, A., and Nguyen, H.
+\newblock Improved convergence in high probability of clipped gradient methods with heavy tailed noise.
+\newblock In Oh, A., Naumann, T., Globerson, A., Saenko, K., Hardt, M., and Levine, S. (eds.), \emph{Advances in Neural Information Processing Systems}, volume~36, pp.\  24191--24222. Curran Associates, Inc., 2023.
+\newblock URL \url{https://proceedings.neurips.cc/paper_files/paper/2023/file/4c454d34f3a4c8d6b4ca85a918e5d7ba-Paper-Conference.pdf}.
+
+\bibitem[Reddi et~al.(2018)Reddi, Kale, and Kumar]{j.2018on}
+Reddi, S.~J., Kale, S., and Kumar, S.
+\newblock On the convergence of adam and beyond.
+\newblock In \emph{International Conference on Learning Representations}, 2018.
+\newblock URL \url{https://openreview.net/forum?id=ryQu7f-RZ}.
+
+\bibitem[Sadiev et~al.(2023)Sadiev, Danilova, Gorbunov, Horv\'{a}th, Gidel, Dvurechensky, Gasnikov, and Richt\'{a}rik]{pmlr-v202-sadiev23a}
+Sadiev, A., Danilova, M., Gorbunov, E., Horv\'{a}th, S., Gidel, G., Dvurechensky, P., Gasnikov, A., and Richt\'{a}rik, P.
+\newblock High-probability bounds for stochastic optimization and variational inequalities: the case of unbounded variance.
+\newblock In Krause, A., Brunskill, E., Cho, K., Engelhardt, B., Sabato, S., and Scarlett, J. (eds.), \emph{Proceedings of the 40th International Conference on Machine Learning}, volume 202 of \emph{Proceedings of Machine Learning Research}, pp.\  29563--29648. PMLR, 23--29 Jul 2023.
+\newblock URL \url{https://proceedings.mlr.press/v202/sadiev23a.html}.
+
+\bibitem[Shazeer \& Stern(2018)Shazeer and Stern]{pmlr-v80-shazeer18a}
+Shazeer, N. and Stern, M.
+\newblock Adafactor: Adaptive learning rates with sublinear memory cost.
+\newblock In Dy, J. and Krause, A. (eds.), \emph{Proceedings of the 35th International Conference on Machine Learning}, volume~80 of \emph{Proceedings of Machine Learning Research}, pp.\  4596--4604. PMLR, 10--15 Jul 2018.
+\newblock URL \url{https://proceedings.mlr.press/v80/shazeer18a.html}.
+
+\bibitem[Shi et~al.(2021)Shi, Li, Hong, and Sun]{shi2021rmsprop}
+Shi, N., Li, D., Hong, M., and Sun, R.
+\newblock {RMS}prop converges with proper hyper-parameter.
+\newblock In \emph{International Conference on Learning Representations}, 2021.
+\newblock URL \url{https://openreview.net/forum?id=3UDSdyIcBDA}.
+
+\bibitem[Simsekli et~al.(2019)Simsekli, Sagun, and Gurbuzbalaban]{pmlr-v97-simsekli19a}
+Simsekli, U., Sagun, L., and Gurbuzbalaban, M.
+\newblock A tail-index analysis of stochastic gradient noise in deep neural networks.
+\newblock In Chaudhuri, K. and Salakhutdinov, R. (eds.), \emph{Proceedings of the 36th International Conference on Machine Learning}, volume~97 of \emph{Proceedings of Machine Learning Research}, pp.\  5827--5837. PMLR, 09--15 Jun 2019.
+\newblock URL \url{https://proceedings.mlr.press/v97/simsekli19a.html}.
+
+\bibitem[Sun et~al.(2025)Sun, Liu, and Yuan]{JMLR:v26:24-1991}
+Sun, T., Liu, X., and Yuan, K.
+\newblock Revisiting gradient normalization and clipping for nonconvex sgd under heavy-tailed noise: Necessity, sufficiency, and acceleration.
+\newblock \emph{Journal of Machine Learning Research}, 26\penalty0 (237):\penalty0 1--42, 2025.
+\newblock URL \url{http://jmlr.org/papers/v26/24-1991.html}.
+
+\bibitem[Tieleman et~al.(2012)Tieleman, Hinton, et~al.]{tieleman2012lecture}
+Tieleman, T., Hinton, G., et~al.
+\newblock Lecture 6.5-rmsprop: Divide the gradient by a running average of its recent magnitude.
+\newblock \emph{COURSERA: Neural networks for machine learning}, 4\penalty0 (2):\penalty0 26--31, 2012.
+
+\bibitem[Vaswani et~al.(2017)Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, and Polosukhin]{NIPS2017_3f5ee243}
+Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A.~N., Kaiser, L.~u., and Polosukhin, I.
+\newblock Attention is all you need.
+\newblock In Guyon, I., Luxburg, U.~V., Bengio, S., Wallach, H., Fergus, R., Vishwanathan, S., and Garnett, R. (eds.), \emph{Advances in Neural Information Processing Systems}, volume~30. Curran Associates, Inc., 2017.
+\newblock URL \url{https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf}.
+
+\bibitem[Wang et~al.(2023{\natexlab{a}})Wang, Fu, Zhang, Zheng, and Chen]{NEURIPS2023_7ac19fdc}
+Wang, B., Fu, J., Zhang, H., Zheng, N., and Chen, W.
+\newblock Closing the gap between the upper bound and lower bound of adam\textquotesingle s iteration complexity.
+\newblock In Oh, A., Naumann, T., Globerson, A., Saenko, K., Hardt, M., and Levine, S. (eds.), \emph{Advances in Neural Information Processing Systems}, volume~36, pp.\  39006--39032. Curran Associates, Inc., 2023{\natexlab{a}}.
+\newblock URL \url{https://proceedings.neurips.cc/paper_files/paper/2023/file/7ac19fdcdf4f311f3e3ef2e7ef4784d7-Paper-Conference.pdf}.
+
+\bibitem[Wang et~al.(2023{\natexlab{b}})Wang, Zhang, Ma, and Chen]{pmlr-v195-wang23a}
+Wang, B., Zhang, H., Ma, Z., and Chen, W.
+\newblock Convergence of adagrad for non-convex objectives: Simple proofs and relaxed assumptions.
+\newblock In Neu, G. and Rosasco, L. (eds.), \emph{Proceedings of Thirty Sixth Conference on Learning Theory}, volume 195 of \emph{Proceedings of Machine Learning Research}, pp.\  161--190. PMLR, 12--15 Jul 2023{\natexlab{b}}.
+\newblock URL \url{https://proceedings.mlr.press/v195/wang23a.html}.
+
+\bibitem[Wang et~al.(2024)Wang, Zhang, Zhang, Meng, Sun, Ma, Liu, Luo, and Chen]{10.1145/3637528.3671718}
+Wang, B., Zhang, Y., Zhang, H., Meng, Q., Sun, R., Ma, Z.-M., Liu, T.-Y., Luo, Z.-Q., and Chen, W.
+\newblock Provable adaptivity of adam under non-uniform smoothness.
+\newblock In \emph{Proceedings of the 30th ACM SIGKDD Conference on Knowledge Discovery and Data Mining}, KDD '24, pp.\  2960--2969, New York, NY, USA, 2024. Association for Computing Machinery.
+\newblock ISBN 9798400704901.
+\newblock \doi{10.1145/3637528.3671718}.
+\newblock URL \url{https://doi.org/10.1145/3637528.3671718}.
+
+\bibitem[Ward et~al.(2019)Ward, Wu, and Bottou]{pmlr-v97-ward19a}
+Ward, R., Wu, X., and Bottou, L.
+\newblock {A}da{G}rad stepsizes: Sharp convergence over nonconvex landscapes.
+\newblock In Chaudhuri, K. and Salakhutdinov, R. (eds.), \emph{Proceedings of the 36th International Conference on Machine Learning}, volume~97 of \emph{Proceedings of Machine Learning Research}, pp.\  6677--6686. PMLR, 09--15 Jun 2019.
+\newblock URL \url{https://proceedings.mlr.press/v97/ward19a.html}.
+
+\bibitem[YANG et~al.(2023)YANG, Li, Fatkhullin, and He]{NEURIPS2023_eb1a323f}
+YANG, J., Li, X., Fatkhullin, I., and He, N.
+\newblock Two sides of one coin: the limits of untuned sgd and the power of adaptive methods.
+\newblock In Oh, A., Naumann, T., Globerson, A., Saenko, K., Hardt, M., and Levine, S. (eds.), \emph{Advances in Neural Information Processing Systems}, volume~36, pp.\  74257--74288. Curran Associates, Inc., 2023.
+\newblock URL \url{https://proceedings.neurips.cc/paper_files/paper/2023/file/eb1a323fa10d4102ff13422476a744ff-Paper-Conference.pdf}.
+
+\bibitem[Zaheer et~al.(2018)Zaheer, Reddi, Sachan, Kale, and Kumar]{NEURIPS2018_90365351}
+Zaheer, M., Reddi, S., Sachan, D., Kale, S., and Kumar, S.
+\newblock Adaptive methods for nonconvex optimization.
+\newblock In Bengio, S., Wallach, H., Larochelle, H., Grauman, K., Cesa-Bianchi, N., and Garnett, R. (eds.), \emph{Advances in Neural Information Processing Systems}, volume~31. Curran Associates, Inc., 2018.
+\newblock URL \url{https://proceedings.neurips.cc/paper_files/paper/2018/file/90365351ccc7437a1309dc64e4db32a3-Paper.pdf}.
+
+\bibitem[Zhang et~al.(2020{\natexlab{a}})Zhang, He, Sra, and Jadbabaie]{Zhang2020Why}
+Zhang, J., He, T., Sra, S., and Jadbabaie, A.
+\newblock Why gradient clipping accelerates training: A theoretical justification for adaptivity.
+\newblock In \emph{International Conference on Learning Representations}, 2020{\natexlab{a}}.
+\newblock URL \url{https://openreview.net/forum?id=BJgnXpVYwS}.
+
+\bibitem[Zhang et~al.(2020{\natexlab{b}})Zhang, Karimireddy, Veit, Kim, Reddi, Kumar, and Sra]{NEURIPS2020_b05b57f6}
+Zhang, J., Karimireddy, S.~P., Veit, A., Kim, S., Reddi, S., Kumar, S., and Sra, S.
+\newblock Why are adaptive methods good for attention models?
+\newblock In Larochelle, H., Ranzato, M., Hadsell, R., Balcan, M., and Lin, H. (eds.), \emph{Advances in Neural Information Processing Systems}, volume~33, pp.\  15383--15393. Curran Associates, Inc., 2020{\natexlab{b}}.
+\newblock URL \url{https://proceedings.neurips.cc/paper_files/paper/2020/file/b05b57f6add810d3b7490866d74c0053-Paper.pdf}.
+
+\bibitem[Zhang et~al.(2025)Zhang, Zhou, and Zou]{zhang2025convergence}
+Zhang, Q., Zhou, Y., and Zou, S.
+\newblock Convergence guarantees for {RMSP}rop and adam in generalized-smooth non-convex optimization with affine noise variance.
+\newblock \emph{Transactions on Machine Learning Research}, 2025.
+\newblock ISSN 2835-8856.
+\newblock URL \url{https://openreview.net/forum?id=QIzRdjIWnS}.
+
+\bibitem[Zhang et~al.(2022)Zhang, Chen, Shi, Sun, and Luo]{NEURIPS2022_b6260ae5}
+Zhang, Y., Chen, C., Shi, N., Sun, R., and Luo, Z.-Q.
+\newblock Adam can converge without any modification on update rules.
+\newblock In Koyejo, S., Mohamed, S., Agarwal, A., Belgrave, D., Cho, K., and Oh, A. (eds.), \emph{Advances in Neural Information Processing Systems}, volume~35, pp.\  28386--28399. Curran Associates, Inc., 2022.
+\newblock URL \url{https://proceedings.neurips.cc/paper_files/paper/2022/file/b6260ae5566442da053e5ab5d691067a-Paper-Conference.pdf}.
+
+\bibitem[Zou et~al.(2019)Zou, Shen, Jie, Zhang, and Liu]{Zou_2019_CVPR}
+Zou, F., Shen, L., Jie, Z., Zhang, W., and Liu, W.
+\newblock A sufficient condition for convergences of adam and rmsprop.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}, June 2019.
+
+\end{thebibliography}

@@ -1,0 +1,112 @@
+
+\section{Preliminary}
+
+\begin{algorithm*}[t]
+\caption{\label{alg:AdaGrad}$\protect\AdaGrad$ \citep{McMahanS10,JMLR:v12:duchi11a}}
+
+\textbf{Input:} initial point $\bx_{1}\in\R^{d}$, learning rate $\gamma>0$,
+hyperparameter $\lambda>0$
+
+\textbf{Initialization:} $\bv_{0}=\bzero$
+
+\textbf{for} $t=1$ \textbf{to} $T$ \textbf{do}
+
+$\quad$$\bv_{t}=\bv_{t-1}+\bg_{t}^{2}$
+
+$\quad$$\bx_{t+1}=\bx_{t}-\frac{\gamma}{\lambda+\sqrt{\bv_{t}}}\bg_{t}$
+
+\textbf{end for}
+\end{algorithm*}
+
+
+\paragraph{Notation.}
+
+In this paper, scalars and vectors are denoted by regular and bold
+fonts, respectively. $\N$ is the set of natural numbers (excluding
+$0$). $\left[n\right]\triangleq\left\{ 1,\mydots,n\right\} ,\forall n\in\N$.
+$\left\lceil \cdot\right\rceil $ is the ceiling function. For $a>1$,
+we denote by $\bar{a}$ the conjugate of $a$ (i.e., $\frac{1}{a}+\frac{1}{\bar{a}}=1$).
+$\R_{>0}^{d}$ (resp. $\R_{\geq0}^{d}$) is the set of vectors in
+$\R^{d}$ whose coordinates are all positive (resp. non-negative).
+Given $\boldsymbol{\Lambda}\in\R_{>0}^{d}$, its induced inner product
+and norm are $\left\langle \bx,\by\right\rangle _{\boldsymbol{\Lambda}}\triangleq\sum_{i=1}^{d}\bx_{i}\boldsymbol{\Lambda}_{i}\by_{i}$
+and $\left\Vert \bx\right\Vert _{\boldsymbol{\Lambda}}\triangleq\sqrt{\left\langle \bx,\bx\right\rangle _{\boldsymbol{\Lambda}}}$,
+respectively. In addition, we use the following shorthands $(\bx\by)_{i}\defeq\bx_{i}\by_{i}$,
+$\bx^{2}\defeq\bx\bx$, $(\frac{\bx}{\by})_{i}\defeq\frac{\bx_{i}}{\by_{i}}$,
+and $(\sqrt{\bz})_{i}=\sqrt{\bz_{i}}$ for any $i\in\left[d\right]$
+and $\bx,\by\in\R^{d},\bz\in\R_{\geq0}^{d}$. Given a differentiable
+function $h$, $\nabla_{i}h$ is the partial derivative w.r.t. the
+$i$-th coordinate.
+
+\paragraph{Objective.}
+
+This work studies the optimization problem
+\[
+\min_{\bx\in\R^{d}}f(\bx),
+\]
+where $f:\R^{d}\to\R$ is differentiable and possibly non-convex.
+Since finding a global optimal solution can be computationally intractable,
+we shift the focus to minimizing $\left\Vert \nabla f(\bx)\right\Vert $
+as in the non-convex optimization literature.
+
+\paragraph{Assumptions.}
+
+We first make the following assumptions.
+\begin{assumption}[Lower boundedness]
+\label{assu:lb}The objective satisfies $f_{\star}\triangleq\inf_{\bx\in\R^{d}}f(\bx)>-\infty$.
+\end{assumption}
+
+\begin{assumption}[Smoothness]
+\label{assu:smooth}$\exists\bL\in\R_{>0}^{d}$ such that $\left|f(\bx)-f(\by)-\left\langle \nabla f(\by),\bx-\by\right\rangle \right|\leq\frac{1}{2}\left\Vert \bx-\by\right\Vert _{\bL}^{2}$
+ for any $\bx,\by\in\R^{d}$, or equivalently, $\left\Vert \nabla f(\bx)-\nabla f(\by)\right\Vert _{\nicefrac{1}{\bL}}\leq\left\Vert \bx-\by\right\Vert _{\bL}$
+for any $\bx,\by\in\R^{d}$.
+\end{assumption}
+
+Assumption \ref{assu:lb} is standard in the literature. Assumption
+\ref{assu:smooth} is the coordinate-wise counterpart of the classical
+smoothness condition. This kind of fine-grained smoothness has been
+studied before, for example, in \citet{pmlr-v80-bernstein18a,bernstein2018signsgd,liu2023on,pmlr-v291-jiang25c,liu2025adagrad}.
+
+Since we consider stochastic optimization, given a point $\bx_{t}\in\R^{d}$
+at the $t$-th iteration, $\bg_{t}$ hereinafter denotes the stochastic
+gradient queried at $\bx_{t}$. $\F_{t}\defeq\sigma\left(\bg_{1},\mydots,\bg_{t}\right)$
+is the natural filtration, and $\E_{t}\left[\cdot\right]\defeq\E\left[\cdot\mid\F_{t}\right]$
+represents the conditional expectation given $\F_{t}$.
+
+Our analysis also relies on the next two assumptions.
+\begin{assumption}[Unbiased gradient]
+\label{assu:unbias}The stochastic gradient satisfies $\E_{t-1}\left[\bg_{t}\right]=\nabla f(\bx_{t})$.
+\end{assumption}
+
+\begin{assumption}[Heavy-tailed noise]
+\label{assu:heavy}$\exists\p\in\left(1,2\right]$ and $\bsig\in\R_{\geq0}^{d}$
+such that $\E_{t-1}\left[\left|\bxi_{t,i}\right|^{\p}\right]\leq\bsig_{i}^{\p},\forall i\in\left[d\right]$,
+where $\bxi_{t,i}\triangleq\bg_{t,i}-\nabla_{i}f(\bx_{t})$.
+\end{assumption}
+
+\begin{rem}
+Our proof strategy still works when replacing Assumption \ref{assu:heavy}
+with a weaker version: $\E_{t-1}\left[\left|\bxi_{t,i}\right|^{\p_{i}}\right]\leq\bsig_{i}^{\p_{i}},\forall i\in\left[d\right]$,
+where $\p_{i}\in\left(1,2\right]$ can take different values for different
+coordinates. However, to make the work more concise, we keep the current
+simpler version.
+\end{rem}
+
+Assumption \ref{assu:unbias} is a common condition in stochastic
+optimization. Assumption \ref{assu:heavy} appears in \citet{pmlr-v267-chezhegov25a}
+and differs slightly from the popular one for heavy-tailed noise in
+the literature, which typically takes the form of $\E_{t-1}\left[\left\Vert \bxi\right\Vert _{2}^{\p}\right]\leq\sigma^{\p}$
+for some $\sigma\geq0$. It can be interpreted as a coordinate-wise
+version of heavy-tailed noise, which is natural in our setting since
+$\AdaGrad$ employs a coordinate-specific update rule. Moreover, Assumption
+\ref{assu:heavy} also generalizes the coordinate-wise finite-variance
+assumption considered in prior works \citep{pmlr-v80-bernstein18a,bernstein2018signsgd,pmlr-v291-jiang25c,liu2025adagrad,JMLR:v26:24-0523}.
+\begin{rem}
+A seemingly similar condition to Assumption \ref{assu:heavy}, but
+in fact fundamentally different, is Assumption 2 in \citet{NEURIPS2020_b05b57f6},
+where each coordinate of the stochastic gradient $\bg_{t,i}$ is assumed
+to have a finite $\p$-th moment, rather than each coordinate of the
+noise $\bxi_{t,i}$.
+\end{rem}
+
+
