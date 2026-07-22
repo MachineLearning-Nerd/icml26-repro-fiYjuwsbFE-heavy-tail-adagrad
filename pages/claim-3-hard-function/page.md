@@ -57,7 +57,7 @@ AUDIT_SHA256=6a93f8afd1d3ac5e7d427f2274226c9ec45373cc4ffea4b2149412eed1af3a97
 
 The auditor does not import the verifier. It independently reimplements the formulas, reruns the verifier twice, and confirms byte-identical results.
 
-Verifier script SHA-256: `1ebcc151967e56d5e42e7409fa82549aaa27f6ad9e76635260c7e64524a80f8e`  
+Verifier script SHA-256: `1ebcc151967e56d5e42e7409fa82549aaa27f6ad9e76635260c7e64524a80f8e`
 Auditor script SHA-256: `6ea88b7c72604844fea6ad5283c0581a69451a2b7c56a3d8c9722e26e33110f2`
 
 ## Conclusion
