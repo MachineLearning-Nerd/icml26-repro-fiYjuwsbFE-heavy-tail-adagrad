@@ -5,7 +5,7 @@
   "space_id": "DineshAI/fiYjuwsbFE",
   "paper": {"openreview_id": "fiYjuwsbFE", "arxiv_id": "2605.18694"},
   "tags": ["icml2026-repro", "paper-fiYjuwsbFE"],
-  "updated_at": "2026-07-22T15:20:15+00:00",
+  "updated_at": "2026-07-27T12:30:00+00:00",
   "root": {
     "slug": "index",
     "title": "Repro - Heavy-Tailed AdaGrad",
