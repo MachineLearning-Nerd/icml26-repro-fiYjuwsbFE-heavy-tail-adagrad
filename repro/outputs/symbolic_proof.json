@@ -1,5 +1,7 @@
 {
-  "auxiliary_checks": [
+  "paper_id": "fiYjuwsbFE",
+  "method": "independent symbolic proof reconstruction (exact rational + sympy)",
+  "auxiliary_inequality_checks": [
     {
       "name": "I1_1_minus_inv_x_le_ln_x",
       "passed": true,

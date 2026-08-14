@@ -1,8 +1,5 @@
 # Claim 2 — Tail-index adaptivity
 
+`VERIFIED_SCOPED`: the clean-room update excludes `p` and `sigma` from its inputs. The local audit checks a 768-step trajectory, a p-aware negative control, and the symbolic adaptivity argument. The retained report records 9/9 grid cells plus an SGD control; its raw JSON is absent.
 
----
-<!-- trackio-cell
-{"type": "markdown", "id": "cell_a3ec86aa1e29", "created_at": "2026-07-20T08:35:36+00:00", "title": "Outcome"}
--->
-Verified: source-faithful AdaGrad accepts only gradients, gamma, and lambda. A 768-step trajectory is exactly identical under p=1.34, 1.5, 1.75, and 2.0. An intentionally p-aware learning-rate mutation yields a 1.79517 trajectory gap.
+Producer: `repro/src/symbolic_proof.py` and `repro/src/verify_heavy_tail_adagrad.py`.

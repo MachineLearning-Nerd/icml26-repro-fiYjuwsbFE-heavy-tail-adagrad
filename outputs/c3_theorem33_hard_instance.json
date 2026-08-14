@@ -1,0 +1,102 @@
+{
+  "claim": "C3_Theorem3.3_TheoremB.1_actual_hard_instance",
+  "claim_grade": true,
+  "equation_19_exact_q": true,
+  "equation_20_delta_1": "0.5",
+  "equation_21": {
+    "T_star": 4699,
+    "phi_Tstar": "0.00005865779740683682983568099388598012200341955224393366549",
+    "phi_Tstar_minus_1": "0.00029453991686599198547938056706606473271165749129887997125",
+    "strict_first_crossing": true,
+    "threshold": "0.0002"
+  },
+  "equations_28_29": {
+    "equation_28_all_hold": true,
+    "equation_28_conditions": [
+      true,
+      true,
+      true
+    ],
+    "equation_29_T_star": 4699,
+    "equation_29_closed_form_1": 182,
+    "equation_29_closed_form_2": 87,
+    "equation_29_closed_form_rhs": 134.5,
+    "equation_29_full_chain_holds": true,
+    "equation_29_main_infimum": 1104,
+    "equation_29_split_infimum_1": 182,
+    "equation_29_split_infimum_2": 215,
+    "lemma_B4_c": 3.921553634568
+  },
+  "gates": {
+    "exact_q": true,
+    "fail_sensitive_controls": true,
+    "hard_function": true,
+    "lemma_B4_equation_29": true,
+    "oracle": true,
+    "strict_T_star": true,
+    "trajectory_event": true
+  },
+  "lemma_B3": {
+    "L_smooth_by_piecewise_slopes_and_continuity": true,
+    "all_knot_gradients_equal_minus_epsilon": true,
+    "global_minimum": "0.000094539916865991985479380567066064732711657491298879971391570",
+    "initial_gap": "0.999905460083134008014520619432933935267288342508701120028608",
+    "initial_gap_le_Delta": true,
+    "knot_gradient_max_abs_error": "0.00",
+    "knot_value_max_abs_error": "0.00",
+    "nonconvex_by_negative_slope_piece": true,
+    "piece_boundary_continuity_max_abs_error": "0",
+    "piecewise_slope_absolute_bound": "1"
+  },
+  "negative_controls": {
+    "event_violation_leaves_hard_knot_set": true,
+    "larger_epsilon_breaks_equation_28": true,
+    "missing_1_over_q_factor_breaks_unbiasedness": true,
+    "removing_final_rising_branch_is_unbounded_below": true,
+    "smaller_sigma_breaks_p_moment_bound": true,
+    "using_previous_accumulator_breaks_trajectory": true
+  },
+  "oracle": {
+    "centered_p_moment": "0.00579555495773440972049845919837338420580342903405042730241404",
+    "moment_ratio": "0.724444369716801215062307399796673025725428629256303412801755",
+    "off_knot_oracle_is_deterministic_gradient": true,
+    "oracle_at_knot_r0": "0",
+    "oracle_at_knot_r1": "-0.08",
+    "oracle_mean": "-0.0200",
+    "p_moment_bound_holds": true,
+    "q_exact": "1/4",
+    "sigma_to_p": "0.008",
+    "target_gradient": "-0.02",
+    "unbiased_exact": true
+  },
+  "paper": "arXiv:2605.18694",
+  "parameters": {
+    "Delta": "1",
+    "L": "1",
+    "epsilon": "0.02",
+    "gamma": "1",
+    "lambda": "0.08",
+    "lambda_q_over_epsilon": "1.00",
+    "p": "3/2",
+    "q": "1/4",
+    "sigma": "0.04",
+    "x1": "0"
+  },
+  "source_scope": "Section 3.2; Appendix B Theorem B.1; Equations (19)-(29); Lemmas B.3-B.4",
+  "source_url": "https://ar5iv.labs.arxiv.org/html/2605.18694",
+  "standard_library_only": true,
+  "trajectory_equations_25_27": {
+    "accumulator_max_abs_error": "0",
+    "all_preupdate_points_are_knots": true,
+    "binomial_complement_log10_probability": -589.348035,
+    "equation_27_threshold": "9396",
+    "event_R_T_le_Tstar_minus_1": true,
+    "event_probability_at_least_one_half": true,
+    "expected_average_abs_gradient_lower_bound": "0.0100021281123643328367737816556714194509470100021281123643328",
+    "horizon_T": 9396,
+    "markov_event_probability_lower_bound": "0.500106405618216641838689082783570972547350500106405618216642",
+    "successes_R_T": 2349,
+    "theorem_epsilon_over_2_lower_bound": "0.01",
+    "trajectory_max_abs_position_error": "1E-59"
+  }
+}

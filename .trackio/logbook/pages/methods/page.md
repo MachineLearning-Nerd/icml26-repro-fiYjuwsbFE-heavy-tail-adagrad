@@ -1,15 +1,5 @@
 # Methods
 
+Clean-room audit of arXiv `2605.18694v1`; no author implementation was released. The recorded source-tar SHA-256 is `d05a2ae40b36532b904645509fe24492f51ad857c5e482ad9fc2061c8fba7005`, but the tar is not present in this clone. Source file hashes are in `docs/SOURCE_MANIFEST.md`.
 
----
-<!-- trackio-cell
-{"type": "markdown", "id": "cell_c385cff8751a", "created_at": "2026-07-20T08:34:05+00:00", "title": "Source and method"}
--->
-Clean-room, standard-library verifier for arXiv:2605.18694v1. Source tar SHA-256: . No author implementation was released. The source Appendix display defining R_t has an index typo; the audited recurrence uses cumulative successes , exactly as required by its following equations.
-
-
----
-<!-- trackio-cell
-{"type": "markdown", "id": "cell_d71b6a1e070a", "created_at": "2026-07-20T08:34:42+00:00", "title": "Source and method — corrected literal record"}
--->
-Clean-room, standard-library verifier for arXiv:2605.18694v1. Source tar SHA-256: d05a2ae40b36532b904645509fe24492f51ad857c5e482ad9fc2061c8fba7005. No author implementation was released. The source Appendix display defining R_t has an index typo; the audited recurrence uses cumulative successes sum_{s=1}^t r_s, exactly as required by its following equations.
+The Appendix display for `R_t` uses `r_t` where cumulative `r_s` is required by the following equations. The recurrence-consistent interpretation is used and disclosed.

@@ -1,0 +1,43 @@
+{
+  "status": "RETAINED_REPORT_NOT_FRESH_CLONE",
+  "producer": "repro/src/empirical.py via repro/run_all.py",
+  "raw_json_committed": false,
+  "report": "reports/heavy-tail-adagrad/report.md",
+  "eval": "EVAL.md",
+  "configuration": {
+    "T": 100000,
+    "seeds": 120,
+    "compute": "HF cpu-upgrade",
+    "wall_seconds": 628.3,
+    "noise": "symmetric Pareto with Gaussian p=2 control"
+  },
+  "claim_1": {
+    "reported_cells": 30,
+    "reported_pass_cells": 30,
+    "status": "RETAINED_REPORT"
+  },
+  "claim_2": {
+    "reported_cells": 9,
+    "reported_pass_cells": 9,
+    "sgd_control": "reported final metric 18.6x larger than AdaGrad at p=1.5",
+    "status": "RETAINED_REPORT"
+  },
+  "claim_4": {
+    "reported_cells": 18,
+    "reported_pass_cells": 17,
+    "exception": {
+      "dimension": 1,
+      "p": 1.2,
+      "observed": 0.0676,
+      "predicted": 0.0833,
+      "confidence_interval": [0.059, 0.0794],
+      "note": "reported as pre-asymptotic"
+    },
+    "status": "RETAINED_REPORT_PARTIAL"
+  },
+  "limitations": [
+    "The retained empirical raw JSON is not committed and was not regenerated in a fresh clone.",
+    "The empirical sweep is corroboration; the local gate relies on the source-pinned finite and symbolic evidence instead.",
+    "The p=1.2, dimension=1 Claim 4 cell is an explicit reported exception to the upper-bound screen."
+  ]
+}

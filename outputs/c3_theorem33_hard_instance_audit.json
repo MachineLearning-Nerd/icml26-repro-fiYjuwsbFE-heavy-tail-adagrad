@@ -1,0 +1,50 @@
+{
+  "checks": {
+    "T_star_matches_equation_21": true,
+    "all_negative_controls_trigger": true,
+    "equation_28": true,
+    "equation_29": true,
+    "event_lower_bound": true,
+    "lemma_B3_gap_and_smooth_structure": true,
+    "oracle_p_moment_bounded": true,
+    "oracle_unbiased": true,
+    "q_matches_equation_19": true,
+    "stored_claim_grade": true,
+    "trajectory_matches_knot_prefix": true,
+    "verifier_byte_deterministic": true,
+    "verifier_stdout_deterministic": true
+  },
+  "claim": "C3_Theorem3.3_TheoremB.1_actual_hard_instance",
+  "independent_audit_pass": true,
+  "independent_method": "binary64 reimplementation; verifier module not imported",
+  "negative_controls": {
+    "event_violation_leaves_hard_knot_set": true,
+    "larger_epsilon_breaks_equation_28": true,
+    "missing_1_over_q_factor_breaks_unbiasedness": true,
+    "removing_final_rising_branch_is_unbounded_below": true,
+    "smaller_sigma_breaks_p_moment_bound": true,
+    "using_previous_accumulator_breaks_trajectory": true
+  },
+  "recomputed": {
+    "T_star": 4699,
+    "accumulator_max_abs_error": "6.111e-13",
+    "centered_p_moment": 0.005795554957734,
+    "equation_29_chain": [
+      4699,
+      1104,
+      198.5,
+      134.5
+    ],
+    "global_minimum": 9.4539916865e-05,
+    "horizon": 9396,
+    "initial_gap": 0.999905460083135,
+    "markov_event_probability_lower_bound": 0.500106405618217,
+    "phi_Tstar": 5.8657797407e-05,
+    "phi_Tstar_minus_1": 0.000294539916865,
+    "q": 0.25,
+    "sigma_to_p": 0.008,
+    "successes": 2349,
+    "trajectory_max_abs_error": "1.279e-13"
+  },
+  "source_result_sha256": "2eb905822db25861a9109c74ad3a96d216401cbe6c5ffdcbebcb72a924e554f0"
+}

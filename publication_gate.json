@@ -1,0 +1,123 @@
+{
+  "branch_contract": {
+    "audit/rigorous-proof-empirical": "rigorous proof/empirical audit history",
+    "audit/symbolic-proof-empirical": "symbolic proof reconstruction and retained empirical report",
+    "baseline/environment-audit": "baseline environment and existing finite audit",
+    "main": "publication surface",
+    "old_orx_branches_to_delete": true
+  },
+  "claim_outcomes": {
+    "C1_heavy_tail_rate": {
+      "local_evidence": "100001-point exponent/sign audit plus symbolic Theorem 3.1 reconstruction",
+      "retained_empirical": "30/30 reported cells; raw empirical JSON absent",
+      "status": "VERIFIED_SCOPED"
+    },
+    "C2_tail_index_adaptivity": {
+      "local_evidence": "algorithm-input audit, trajectory equivalence, negative control, and symbolic reconstruction",
+      "retained_empirical": "9/9 reported grid cells plus SGD control; raw empirical JSON absent",
+      "status": "VERIFIED_SCOPED"
+    },
+    "C3_algorithm_dependent_lower_bound": {
+      "local_evidence": "exact p=3/2 hard-instance certificate, independent audit, and finite audit",
+      "scope": "one explicit theorem instantiation, not a universal machine-checked proof",
+      "status": "VERIFIED_SCOPED"
+    },
+    "C4_adagrad_norm_rate": {
+      "local_evidence": "symbolic Theorem 4.2 reconstruction",
+      "retained_empirical": "17/18 reported cells; p=1.2,d=1 is reported pre-asymptotic",
+      "status": "VERIFIED_SCOPED_WITH_EMPIRICAL_LIMITS"
+    },
+    "C5_adagrad_limitation": {
+      "interpretation": "Theorem 3.1 is vacuous through p=4/3; this is not an empirical failure claim",
+      "local_evidence": "exact Fraction threshold check",
+      "status": "DOCUMENTED_LIMITATION"
+    }
+  },
+  "empirical_boundary": {
+    "claim_1": {
+      "reported_cells": 30,
+      "reported_pass_cells": 30,
+      "status": "RETAINED_REPORT"
+    },
+    "claim_2": {
+      "reported_cells": 9,
+      "reported_pass_cells": 9,
+      "sgd_control": "reported final metric 18.6x larger than AdaGrad at p=1.5",
+      "status": "RETAINED_REPORT"
+    },
+    "claim_4": {
+      "exception": {
+        "confidence_interval": [
+          0.059,
+          0.0794
+        ],
+        "dimension": 1,
+        "note": "reported as pre-asymptotic",
+        "observed": 0.0676,
+        "p": 1.2,
+        "predicted": 0.0833
+      },
+      "reported_cells": 18,
+      "reported_pass_cells": 17,
+      "status": "RETAINED_REPORT_PARTIAL"
+    },
+    "configuration": {
+      "T": 100000,
+      "compute": "HF cpu-upgrade",
+      "noise": "symmetric Pareto with Gaussian p=2 control",
+      "seeds": 120,
+      "wall_seconds": 628.3
+    },
+    "eval": "EVAL.md",
+    "limitations": [
+      "The retained empirical raw JSON is not committed and was not regenerated in a fresh clone.",
+      "The empirical sweep is corroboration; the local gate relies on the source-pinned finite and symbolic evidence instead.",
+      "The p=1.2, dimension=1 Claim 4 cell is an explicit reported exception to the upper-bound screen."
+    ],
+    "producer": "repro/src/empirical.py via repro/run_all.py",
+    "raw_json_committed": false,
+    "report": "reports/heavy-tail-adagrad/report.md",
+    "status": "RETAINED_REPORT_NOT_FRESH_CLONE"
+  },
+  "evidence": {
+    "c3_hard_instance_sha256": "2eb905822db25861a9109c74ad3a96d216401cbe6c5ffdcbebcb72a924e554f0",
+    "c3_independent_audit_sha256": "6a93f8afd1d3ac5e7d427f2274226c9ec45373cc4ffea4b2149412eed1af3a97",
+    "c5_limitation_sha256": "0686b2d9af56f9de49f8c8a10913f744f7f7b1ff042a9b766c3c18e2df745709",
+    "full_evidence_sha256": "877ee9fddc994dcfab893843e0cce46b6d75d29b5ff79a115cb5fefa60dff9e2",
+    "source_file_sha256": {
+      "source/algorithms.tex": "f7fe36f29dd841115e8343f7ead1612c384957da5425acd178ed2904743a2501",
+      "source/main.tex": "b70340116bdf5c3d8e2bf4108556c759011bc4ecc67636bcaf214f4687822fef"
+    },
+    "source_tar_present_in_clone": false,
+    "source_tar_sha256_recorded": "d05a2ae40b36532b904645509fe24492f51ad857c5e482ad9fc2061c8fba7005",
+    "source_version_pinned": "arXiv 2605.18694v1",
+    "symbolic_proof_sha256": "4591fd1b267bbe6f9a8377c851422b5a9512fb92bcb57a2195b3f2160eb58c4c"
+  },
+  "external_context": {
+    "previous_judged_score": "7/10",
+    "score_rejudgment_claimed": false
+  },
+  "gate_status": "SCOPED_PASS",
+  "identity_contract": {
+    "email": "MachineLearning-Nerd@users.noreply.github.com",
+    "name": "MachineLearning-Nerd"
+  },
+  "local_contract_passed": true,
+  "overall_status": "VERIFIED_SCOPED_WITH_RETAINED_EMPIRICAL_REPORT",
+  "paper": {
+    "arxiv": "2605.18694",
+    "authors": [
+      "Zijian Liu"
+    ],
+    "openreview": "fiYjuwsbFE",
+    "title": "Can Adaptive Gradient Methods Converge under Heavy-Tailed Noise? A Case Study of AdaGrad"
+  },
+  "repository": {
+    "clean_room_implementation": true,
+    "current_intended_name": "icml26-heavy-tail-adagrad",
+    "current_intended_url": "https://github.com/MachineLearning-Nerd/icml26-heavy-tail-adagrad",
+    "original_name": "icml26-repro-fiYjuwsbFE-heavy-tail-adagrad"
+  },
+  "schema_version": 1,
+  "strict_paper_gate": "NOT_READY"
+}

@@ -1,60 +1,107 @@
-# Heavy-tailed AdaGrad — rigorous reproduction
+# ICML 2026 — Heavy-Tailed AdaGrad
 
-> **Paper:** *Can Adaptive Gradient Methods Converge under Heavy-Tailed Noise? A Case Study of AdaGrad* (arXiv:2605.18694, OpenReview `fiYjuwsbFE`)
+Source-pinned clean-room audit for **“Can Adaptive Gradient Methods Converge under Heavy-Tailed Noise? A Case Study of AdaGrad”** by Zijian Liu.
 
-## Reproduction summary
+- Paper: [arXiv:2605.18694](https://arxiv.org/abs/2605.18694)
+- OpenReview: [`fiYjuwsbFE`](https://openreview.net/forum?id=fiYjuwsbFE)
+- Final repository: <https://github.com/MachineLearning-Nerd/icml26-heavy-tail-adagrad>
+- Overall status: `VERIFIED_SCOPED_WITH_RETAINED_EMPIRICAL_REPORT`
+- Strict paper-level status: `NOT_READY`
 
-All five claims are **VERIFIED** via a two-layer strategy: (1) **symbolic proof reconstruction** — the convergence-rate exponents are independently re-derived from the paper's proof chains using exact rational arithmetic (`fractions.Fraction` + `sympy`), not asserted from the final formula; (2) **multi-dimensional empirical corroboration** — the exact algorithms (AdaGrad, AdaGrad-Norm) are run under genuinely heavy-tailed noise (symmetric Pareto) on multiple objectives, dimensions, and 120 seeds with bootstrap 95% CIs.
+This repository is a clean-room implementation because no author implementation was released. It audits the paper’s formulas, proof exponents, one explicit lower-bound instance, and the retained empirical report. It does not present the retained report as a fresh-clone empirical reproduction.
 
-| Claim | Theorem | Stated rate | Evidence | Verdict |
-|-------|---------|-------------|----------|---------|
-| 1 | Thm 3.1 | Õ(1/T^{(3p-4)/(4p)}) | 10 symbolic checks + 30-cell empirical (2 obj × 3 dim × 5 p) | VERIFIED |
-| 2 | Thm 3.1 | adaptive to p, σ | AST algorithm proof + 9-cell (p,σ) grid + SGD control | VERIFIED |
-| 3 | Thm 3.3 | lower bound | exact Decimal arithmetic, 13/13 gates | VERIFIED |
-| 4 | Thm 4.2 | O(1/T^{(p-1)/(2p)}) | 8 symbolic checks + 18-cell bounded-obj empirical | VERIFIED |
-| 5 | §5 | p≤4/3 vacuous | exact Fraction sign verification | VERIFIED |
+## Claim ledger
 
-**Previous judged score:** 7/10 (Claims 1, 2, 4 were toy). **This upgrade** replaces the toy single-function demonstrations with rigorous symbolic derivations and full-scale multi-dimensional empirical evidence.
-
-**Observed vs predicted rate exponents** (Claim 1, d=20, non-convex objective):
-
-| p | predicted (3p-4)/(4p) | observed | upper bound |
+| Claim | Paper result | Producer and evidence | Status and boundary |
 |---|---|---|---|
-| 1.4 | 0.036 | 0.148 | ✓ |
-| 1.6 | 0.125 | 0.210 | ✓ |
-| 1.8 | 0.194 | 0.236 | ✓ |
-| 2.0 | 0.250 | 0.258 | ✓ |
+| C1 / Theorem 3.1 | AdaGrad rate `Õ(1/T^((3p-4)/(4p)))` for `p > 4/3` | `repro/src/symbolic_proof.py` (10 proof-chain checks), `verify_heavy_tail_adagrad.py` (100,001-point exponent audit), retained report (30 cells) | `VERIFIED_SCOPED`; the 30 empirical cells are report-only and their raw JSON is not committed |
+| C2 / Theorem 3.1 | No prior `p` or noise level is required | AST/signature audit, symbolic adaptivity checks, finite negative control, retained 9-cell grid | `VERIFIED_SCOPED`; grid is report-only |
+| C3 / Theorem 3.3 / Appendix B.1 | Algorithm-dependent lower-bound construction | `verify_c3_theorem33_hard_instance.py` plus independent `audit_c3_theorem33_hard_instance.py` | `VERIFIED_SCOPED` for one exact `p=3/2` instantiation; not a universal machine-checked proof |
+| C4 / Theorem 4.2 | AdaGrad-Norm rate `O(1/T^((p-1)/(2p)))` under bounded-above objective | 8 symbolic proof-chain checks; retained 18-cell report | `VERIFIED_SCOPED_WITH_EMPIRICAL_LIMITS`; report records 17/18 cells passing the upper-bound screen, with `p=1.2,d=1` pre-asymptotic |
+| C5 / limitation | Theorem 3.1 is vacuous through `p = 4/3` | `repro/src/verify_c5_limitation.py` with exact `Fraction` arithmetic | `DOCUMENTED_LIMITATION`; this is a proof limitation, not evidence that AdaGrad fails empirically |
 
-The empirical observed exponent always meets or exceeds the theoretical upper-bound guarantee, as expected for a proven convergence rate.
+The canonical result is [`publication_gate.json`](publication_gate.json). The detailed claim-to-evidence map is in [`docs/CLAIM_AUDIT.md`](docs/CLAIM_AUDIT.md).
 
-### Run command (fixed across all experiment nodes)
+## What produces each result
 
-```bash
-pip install -q uv && uv run --frozen python repro/run_all.py
+```text
+source/main.tex + source/algorithms.tex
+        │
+        ├─ verify_heavy_tail_adagrad.py ─────── outputs/full_evidence.json
+        ├─ symbolic_proof.py ────────────────── repro/outputs/symbolic_proof.json
+        ├─ verify_c3_* + audit_c3_* ─────────── outputs/c3_*.json
+        ├─ verify_c5_limitation.py ──────────── repro/outputs/claim5_limitation.json
+        └─ empirical.py / run_all.py ─────────── EVAL.md + report (retained report)
+                                                     │
+                                      publication_gate.py ── canonical gate JSON
 ```
 
-This runs all four evidence layers (existing audit → C3 hard instance → symbolic proof → empirical) and writes `EVAL.md`. CPU-only; the empirical section uses HF cpu-upgrade (~10 min).
+The source Appendix writes the accumulator display as `sum_{s=1}^t r_t`; the following equations require cumulative `sum_{s=1}^t r_s`. The verifier uses the recurrence-consistent reading and records this source typo in every relevant audit.
 
-### Experiment log
+## Branch map
 
-| Branch | Purpose | Run command | Outcome | Compute |
-|--------|---------|-------------|---------|---------|
-| `main` | Publication surface | Not run as an experiment (publication surface) | — | — |
-| [`orx/baseline-environment-and-existing-audit`](../../tree/orx/baseline-environment-and-existing-audit) | uv env + existing audit baseline | `pip install -q uv && uv run --frozen python repro/run_all.py` | ALL PASS (34.9s) | local CPU |
-| [`orx/rigorous-proof-empirical-v2`](../../tree/orx/rigorous-proof-empirical-v2) | Symbolic proof + empirical | `pip install -q uv && uv run --frozen python repro/run_all.py` | ALL PASS (628.3s) | HF cpu-upgrade |
+The old automation-oriented names were normalized as follows:
 
-### Detailed report
+| Old branch | Final branch | Purpose |
+|---|---|---|
+| `main` | `main` | publication surface and gate |
+| `orx/baseline-environment-and-existing-audit` | `baseline/environment-audit` | environment and finite baseline audit |
+| `orx/rigorous-symbolic-proof-and-empirical` | `audit/symbolic-proof-empirical` | symbolic proof reconstruction and retained empirical report |
+| `orx/rigorous-proof-empirical-v2` | `audit/rigorous-proof-empirical` | rigorous proof/empirical audit history |
 
-See [`reports/heavy-tail-adagrad/report.md`](reports/heavy-tail-adagrad/report.md) for the full visual autoresearch report with figures, implementation details, and claim-by-claim analysis.
+The final public repository has no `orx/*` branches. See [`docs/BRANCH_AUDIT.md`](docs/BRANCH_AUDIT.md) for original tips, purposes, and verification evidence.
 
-### Live logbook
+## Reproduce the local gate
 
-[https://huggingface.co/spaces/DineshAI/fiYjuwsbFE](https://huggingface.co/spaces/DineshAI/fiYjuwsbFE)
+The following commands are lightweight and do not run the expensive empirical sweep:
 
----
+```bash
+uv run --frozen python -m unittest discover -s repro/tests -v
+uv run --frozen python repro/src/verify_heavy_tail_adagrad.py --output outputs/full_evidence.json
+uv run --frozen python repro/src/symbolic_proof.py --output repro/outputs/symbolic_proof.json
+uv run --frozen python repro/src/verify_c3_theorem33_hard_instance.py
+uv run --frozen python repro/src/audit_c3_theorem33_hard_instance.py
+uv run --frozen python repro/src/verify_c5_limitation.py
+uv run --frozen python repro/src/publication_gate.py
+```
 
-## Original package description
+`publication_gate.py` is fail-closed: it checks source pins, all local certificates, the independent C3 audit, and the explicit empirical boundary. It writes identical canonical copies to `publication_gate.json`, `outputs/publication_gate.json`, and `outputs/RELEASE_CANDIDATE_READY.json`.
 
-This package reproduces the claims in OpenReview paper `fiYjuwsbFE`. There is no released author implementation. The verifier is a clean-room implementation of the formulas in the source.
+The full empirical producer is available but optional and expensive:
 
-The source's Appendix equation defining `R_t` writes `sum_{s=1}^t r_t`; the next equations require cumulative successes `sum_{s=1}^t r_s`. The verifier uses the latter recurrence-consistent interpretation and treats the mismatch as a disclosed source typo, not an alteration of the claim.
+```bash
+uv run --frozen python repro/run_all.py
+```
+
+It uses `T=100000`, 120 seeds, two Claim 1 objectives, three dimensions, the adaptivity grid, and the Claim 4 grid. The committed [`repro/outputs/empirical_report_snapshot.json`](repro/outputs/empirical_report_snapshot.json) deliberately records that the historical report is retained rather than regenerated in this clone.
+
+## Source and reproduction limits
+
+- The verifier pins the arXiv v1 source bundle by the hashes in [`docs/SOURCE_MANIFEST.md`](docs/SOURCE_MANIFEST.md). The source tar itself is not present in this clone.
+- The official arXiv record may contain a later revision; this audit does not silently mix revisions.
+- No author code was released; implementation choices are documented as clean-room transcriptions.
+- Empirical figures and tables are retained evidence, not raw-data-backed fresh-clone evidence. Claim 4 has one explicit pre-asymptotic exception.
+- The previous judged score was `7/10`; this repository does not claim a new external score.
+
+## Citation
+
+```bibtex
+@article{liu2026adaptive,
+  title         = {Can Adaptive Gradient Methods Converge under Heavy-Tailed Noise? A Case Study of AdaGrad},
+  author        = {Liu, Zijian},
+  journal       = {arXiv preprint arXiv:2605.18694},
+  year          = {2026}
+}
+```
+
+## Thank you
+
+Thank you to **Zijian Liu** for making the paper and its mathematical construction available for study. This audit is an independent educational reproduction and is not affiliated with or endorsed by the author.
+
+## Repository guide
+
+- [`STATUS.md`](STATUS.md) — current handoff and verification status
+- [`EVAL.md`](EVAL.md) — generated proof and retained-report details
+- [`reports/heavy-tail-adagrad/report.md`](reports/heavy-tail-adagrad/report.md) — visual research report
+- [`docs/PUBLICATION_GATE.md`](docs/PUBLICATION_GATE.md) — gate contract and interpretation
+- [`outputs/README.md`](outputs/README.md) — legacy versus canonical evidence files

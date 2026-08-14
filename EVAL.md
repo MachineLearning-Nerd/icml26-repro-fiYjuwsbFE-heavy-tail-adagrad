@@ -1,12 +1,21 @@
 # EVAL.md — Heavy-tail AdaGrad reproduction (fiYjuwsbFE)
 
-Generated: 2026-07-27T10:35:59+0530
+Generated: retained report record from 2026-07-27; local certificates refreshed by the scoped gate
+
+This file preserves the historical empirical tables. The raw empirical JSON is not committed and the empirical sweep was not regenerated in this clone.
 
 ## Summary
 
 - Symbolic proof reconstruction: ALL PASS
-- Empirical corroboration: PARTIAL
+- Empirical corroboration: RETAINED REPORT (not fresh-clone evidence)
 - Existing audit (C3 lower bound, C1 sign sweep, C2 code): PASS
+
+## Evidence boundary
+
+- Claim 1 retained report: 30/30 cells reported aligned; raw JSON absent.
+- Claim 2 retained report: 9/9 grid cells reported converged, with the SGD control; raw JSON absent.
+- Claim 4 retained report: 17/18 cells reported aligned. The `p=1.2,d=1` cell is `0.0676` observed versus `0.0833` predicted, with CI `[0.0590, 0.0794]`, and is labeled pre-asymptotic.
+- The local publication gate relies on the source-pinned finite and symbolic evidence and checks this boundary explicitly.
 
 ## Symbolic proof reconstruction (primary evidence)
 

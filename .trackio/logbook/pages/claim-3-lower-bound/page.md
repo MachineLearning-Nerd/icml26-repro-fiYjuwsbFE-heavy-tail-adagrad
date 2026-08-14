@@ -1,8 +1,5 @@
-# Claim 3 — Lower bound
+# Claim 3 — direct lower-bound instance
 
+`VERIFIED_SCOPED`: the direct paper construction at `p=3/2`, `q=1/4`, `T*=4699`, and horizon `9396` passes its hard-function, oracle, trajectory, event, Equation (28)–(29), and negative-control checks. An independent binary64 audit does not import the verifier. This is one explicit instance certificate, not a universal proof formalization.
 
----
-<!-- trackio-cell
-{"type": "markdown", "id": "cell_03e1fe21336a", "created_at": "2026-07-20T08:35:37+00:00", "title": "Outcome"}
--->
-Verified: six tail indices satisfy the Bernoulli oracle moment budget, and every path in the full 12-step binary tree (4096 per tail index; 24576 total) matches the cumulative-success AdaGrad recurrence exactly. The minimum source obstruction-event probability is at least one-half. The source R_t index typo is disclosed and recurrence-consistently resolved.
+Producers: `repro/src/verify_c3_theorem33_hard_instance.py` and `repro/src/audit_c3_theorem33_hard_instance.py`.

@@ -1,70 +1,63 @@
-## Can AdaGrad Converge Under Heavy-Tailed Noise? — A Rigorous Reproduction
+## Heavy-tailed AdaGrad — scoped reproduction report
 
-![Claim 1 rate vs p](images/claim1_rate_vs_p.png)
+![Claim 1 rate versus p](images/claim1_rate_vs_p.png)
 
-*Observed decay exponents (points + 95% CIs) vs the theoretical guarantee (dashed line) for coordinate-wise AdaGrad under heavy-tailed noise. The observed rate always meets or exceeds the upper-bound guarantee `(3p-4)/(4p)` across two objectives (non-convex cosine, convex quadratic) and three dimensions (d=1, 10, 20).*
+This report audits *Can Adaptive Gradient Methods Converge under Heavy-Tailed Noise? A Case Study of AdaGrad* by Zijian Liu ([arXiv:2605.18694](https://arxiv.org/abs/2605.18694)). It is a clean-room implementation: no author implementation was released.
 
----
+### Release status
 
-### The question
+The local gate is `SCOPED_PASS`, with overall status `VERIFIED_SCOPED_WITH_RETAINED_EMPIRICAL_REPORT`. The symbolic and finite certificates are reproducible from the pinned source. The empirical tables and figures below are retained from an earlier run; the raw empirical JSON is not committed and the sweep was not regenerated in this clone. The strict paper-level gate is therefore `NOT_READY`.
 
-AdaGrad and its descendants (Adam, AdamW) are the workhorse optimizers of modern machine learning, yet their convergence theory under heavy-tailed gradient noise — where the noise has only a finite p-th moment for p ∈ (1, 2] rather than finite variance — was completely open. The paper asks: **can adaptive gradient methods converge under heavy-tailed noise without any algorithmic modifications, nonstandard assumptions, or prior knowledge of the tail index p?** The answer is a qualified yes, with three theorems establishing what AdaGrad can and cannot achieve.
+### Claim-to-evidence map
 
-### What we verified
+| Claim | Local producer | Retained report | Assessment |
+|---|---|---|---|
+| C1 / Theorem 3.1 | 10 symbolic proof-chain checks and a 100001-point exponent audit | 30/30 reported cells | `VERIFIED_SCOPED`; report-only empirical layer |
+| C2 / adaptivity | signature/trajectory audit, negative control, and symbolic checks | 9/9 reported grid cells plus SGD control | `VERIFIED_SCOPED`; report-only grid |
+| C3 / Theorem 3.3 | exact `p=3/2` hard instance plus independent audit | not required for direct certificate | `VERIFIED_SCOPED` for one explicit instance |
+| C4 / Theorem 4.2 | 8 symbolic proof-chain checks | 17/18 reported cells; `p=1.2,d=1` is pre-asymptotic | `VERIFIED_SCOPED_WITH_EMPIRICAL_LIMITS` |
+| C5 / limitation | exact rational threshold check | not required | `DOCUMENTED_LIMITATION` |
 
-We independently reproduced all five claims using two complementary evidence layers:
+### Claim 1 — AdaGrad rate
 
-**Layer 1 — Symbolic proof reconstruction.** Rather than asserting the final rate formulas, we re-derive each convergence exponent from the paper's proof chain by tracking the asymptotic T-dependence of every intermediate quantity through each proof step. This uses exact rational arithmetic (`fractions.Fraction` for exponents, `sympy` for inequalities) and is the non-circular path to verifying a universally quantified theorem.
+Theorem 3.1 states `Õ(1/T^((3p-4)/(4p)))` for `p > 4/3`. The symbolic producer follows the Appendix proof chain: the proxy-step choice gives the cross-term exponent `1/p - 1/4`; recovering the gradient norm and dividing by `sqrt(T)` gives `1/p - 3/4`, equal to the negative of the stated rate exponent. The finite audit checks the threshold at `4/3`, the `p=2` value `1/4`, and a bad-threshold negative control.
 
-**Layer 2 — Empirical corroboration.** We run the exact algorithms on multiple objectives and dimensions with 120 seeds and bootstrap confidence intervals on the fitted rate.
+![Claim 1 convergence curves](images/claim1_convergence_curves.png)
 
-### Claim 1 — AdaGrad's convergence rate (Theorem 3.1)
+The retained run used two objectives, dimensions `1,10,20`, five tail indices, 120 seeds, and bootstrap intervals. Its 30/30 result is descriptive corroboration only.
 
-The paper proves AdaGrad achieves Õ(1/T^{(3p-4)/(4p)}) for p ∈ (4/3, 2]. The key technical innovation is a **generalized proxy stepsize** c_i = σ_i T^{(2-p)/(2p)} / D^{(2-p)/(2p)} that replaces the standard c = σ choice. 
+### Claim 2 — adaptivity
 
-**How the rate emerges (symbolic derivation):** The proxy choice creates a cross-term √(S · ‖σ‖₁ · T^{1/p}) where S has T-exponent 1/p − 1/2. This cross-term has exponent (1/p − 1/2 + 1/p)/2 = 1/p − 1/4. Recovering the L1 gradient norm via Cauchy-Schwarz and dividing by √T gives 1/p − 3/4 = (4−3p)/(4p), i.e. the rate 1/T^{(3p-4)/(4p)}. The identity 1/2 − 1/p̄ = 1/p − 1/2 is verified exactly.
+The clean-room Algorithm 1 receives the starting point, `gamma`, `lambda`, and gradients; it does not receive `p` or `sigma`. Symbolic monotonicity, the noiseless limit, and a trajectory mutation audit support the mechanism. The retained 9-cell grid used one fixed configuration and reported an SGD final metric 18.6x larger at the selected control. The grid’s raw data is not in this clone.
 
-This proxy provably beats the naive c = σ (which gives the worse rate (2p−3)/(2p)) by a margin of (2−p)/(4p) ≥ 0 — a genuine improvement for all p < 2.
+### Claim 3 — algorithm-dependent lower bound
 
-![Convergence curves](images/claim1_convergence_curves.png)
+`verify_c3_theorem33_hard_instance.py` checks the actual paper construction at `p=3/2`, `q=1/4`, `T*=4699`, and horizon `9396`: the hard function, oracle, moment budget, trajectory event, Equations (28)–(29), and fail-sensitive controls. `audit_c3_theorem33_hard_instance.py` independently recomputes these checks without importing the verifier. This is a concrete instance certificate, not a universal proof assistant formalization.
 
-*Convergence of the averaged gradient L1-norm for AdaGrad (d=20). Left: p=1.4 (heavy tails). Right: p=2.0 (finite variance). The metric decays following the theoretical T^{-(3p-4)/(4p)} guarantee (dashed).*
+### Claim 4 — AdaGrad-Norm
 
-### Claim 4 — AdaGrad-Norm's faster rate (Theorem 4.2)
+Under the paper’s bounded-above objective assumption, the symbolic producer derives `O(1/T^((p-1)/(2p)))` and confirms the exponent is positive for all `p>1`. The retained empirical run has 18 cells: 17 pass the stated upper-bound screen. At `p=1.2,d=1`, the observed exponent is `0.0676` versus predicted `0.0833`, with CI `[0.0590,0.0794]`; the report labels this pre-asymptotic rather than hiding it.
 
-Under an additional bounded-objective assumption (f^* = sup f < ∞), the scalar AdaGrad-Norm variant achieves O(1/T^{(p-1)/(2p)}) — a **faster** rate that is never vacuous for any p > 1.
+![Claim 4 rate versus p](images/claim4_rate_vs_p.png)
 
-![Claim 4 rate vs p](images/claim4_rate_vs_p.png)
+### Claim 5 — limitation
 
-*AdaGrad-Norm on the bounded objective f = Σ(1−cos(x_i)). The observed rate meets or exceeds (p−1)/(2p) across d ∈ {1, 5, 10}. At p=1.2 (below the 4/3 threshold where AdaGrad's guarantee is vacuous), AdaGrad-Norm still converges — the headline advantage of the normalized variant.*
+Theorem 3.1’s exponent `(3p-4)/(4p)` is nonpositive through `p=4/3`, so the guarantee is vacuous there. `verify_c5_limitation.py` records this with exact fractions and also checks the AdaGrad-Norm exponent on the tested values. This is a proof limitation, not a claim that AdaGrad empirically fails below the threshold.
 
-**Why boundedness matters (symbolic derivation):** The proof's telescope step bounds Σ(f(x_t) − f(x_{t+1}))/γ_t by Δ*/γ_T, where Δ* = f^* − f_*. This requires f(x) ≤ f^* (bounded above). Without it, the bound fails. The AM-GM absorption √2·B·√(E[u_T]) ≤ B² + E[u_T]/2 is verified as the exact identity (B − √(E/2))² ≥ 0.
+### Reproduction and provenance
 
-### Claim 2 — Adaptivity without parameter knowledge
+Run the lightweight gate with:
 
-AdaGrad adapts to both p and σ without being told either:
-- **Algorithm inspection:** AdaGrad's parameter list is (x₁, γ, λ) — p and σ are categorically absent (AST-verified).
-- **Rate monotonicity:** d/dp (3p−4)/(4p) = 1/p² > 0, so the achieved rate automatically tracks the true tail index.
-- **Noiseless limit:** setting σ = 0 kills all σ-terms, leaving Õ(1/√T) — the optimal noiseless rate.
-- **Empirical grid + control:** one fixed AdaGrad converges in all 9 (p, σ) cells. Plain SGD with the same stepsize under heavy tails (p=1.5) has a final metric **18.6× larger** — it fails where AdaGrad adapts.
+```bash
+uv run --frozen python repro/src/publication_gate.py
+```
 
-### Implementation notes
+The optional full empirical producer is:
 
-- **Algorithms:** exact transcription of Algorithm 1 (coordinate-wise AdaGrad) and Algorithm 2 (scalar AdaGrad-Norm).
-- **Noise:** symmetric Pareto with tail index p — E|ξ|^q < ∞ iff q < p, genuinely heavy-tailed. Gaussian at p=2.
-- **Objectives:** non-convex cosine f = Σ[½x² − 2cos(x)] (L=3), convex quadratic f = Σ½Lx² (Claim 1); bounded cosine f = Σ(1−cos(x)) ∈ [0, 2d] (Claim 4, satisfies the boundedness assumption).
-- **Rate fitting:** log-log regression over the last decade of T (asymptotic regime), T up to 1e5, with 2000-replicate bootstrap 95% CIs.
+```bash
+uv run --frozen python repro/run_all.py
+```
 
-### Assessment
+The source is pinned to arXiv `2605.18694v1`; source hashes and the recorded source-tar hash are in [`docs/SOURCE_MANIFEST.md`](../../docs/SOURCE_MANIFEST.md). The Appendix display for `R_t` contains an `r_t`/`r_s` indexing typo; the recurrence-consistent interpretation is disclosed in the README and claim audit.
 
-| Claim | Paper result | Observed | Assessment |
-|-------|-------------|----------|------------|
-| 1 | Õ(1/T^{(3p-4)/(4p)}) | 30/30 cells satisfy upper bound | Aligned |
-| 2 | adaptive to p, σ | 9/9 grid converges, SGD fails | Aligned |
-| 3 | lower bound | exact arithmetic, 13/13 gates | Aligned |
-| 4 | O(1/T^{(p-1)/(2p)}) | 17/18 cells satisfy bound (p=1.2 pre-asymptotic) | Aligned |
-| 5 | p≤4/3 vacuous | exact Fraction, exponent ≤ 0 | Aligned |
-
-**Limitations.** At p=1.2, d=1, the AdaGrad-Norm rate (0.083) is so slow that T=1e5 is pre-asymptotic — convergence is confirmed (positive exponent) but the asymptotic rate is not fully resolved. This is an inherent finite-T limitation, not a theorem violation. The symbolic proof reconstruction covers the full p ∈ (1, 2] range exactly.
-
-**Compute.** HF cpu-upgrade, ~628s total for the full empirical sweep (T=1e5, 120 seeds, 2 objectives × 3 dimensions × 5 tail indices + adaptivity grid + SGD control). No GPU used.
+Thank you to Zijian Liu for making the paper and its mathematical construction available for independent study. This audit is not affiliated with or endorsed by the author.

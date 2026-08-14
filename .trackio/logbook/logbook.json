@@ -11,7 +11,7 @@
     "icml2026-repro",
     "paper-fiYjuwsbFE"
   ],
-  "updated_at": "2026-07-20T08:35:38+00:00",
+  "updated_at": "2026-08-14T00:00:00+05:30",
   "root": {
     "slug": "index",
     "title": "Repro - Heavy-Tailed AdaGrad",
@@ -31,8 +31,20 @@
       },
       {
         "slug": "claim-3-lower-bound",
-        "title": "Claim 3 — Lower bound",
+        "title": "Claim 3 — Direct lower-bound instance",
         "file": "pages/claim-3-lower-bound/page.md",
+        "children": []
+      },
+      {
+        "slug": "claim-4-adagrad-norm",
+        "title": "Claim 4 — AdaGrad-Norm",
+        "file": "pages/claim-4-adagrad-norm/page.md",
+        "children": []
+      },
+      {
+        "slug": "claim-5-limitation",
+        "title": "Claim 5 — Limitation",
+        "file": "pages/claim-5-limitation/page.md",
         "children": []
       },
       {

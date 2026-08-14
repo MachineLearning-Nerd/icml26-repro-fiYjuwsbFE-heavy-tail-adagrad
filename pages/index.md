@@ -1,18 +1,22 @@
-# Repro - Heavy-Tailed AdaGrad
+# Heavy-tailed AdaGrad — audit index
 
-Rigorous reproduction of *Can Adaptive Gradient Methods Converge under Heavy-Tailed Noise? A Case Study of AdaGrad* (arXiv:2605.18694, OpenReview fiYjuwsbFE).
+Audit of [*Can Adaptive Gradient Methods Converge under Heavy-Tailed Noise? A Case Study of AdaGrad*](https://arxiv.org/abs/2605.18694) by Zijian Liu (`fiYjuwsbFE`).
 
-**Upgrade (2026-07-27):** Claims 1, 2, 4 upgraded from toy to rigorous via **symbolic proof reconstruction** (independent rate derivation with exact rational arithmetic) + **multi-dimensional empirical corroboration** (120 seeds, bootstrap CIs, multiple objectives). All 5 claims now VERIFIED.
+**Overall:** `VERIFIED_SCOPED_WITH_RETAINED_EMPIRICAL_REPORT`<br>
+**Strict fresh-clone gate:** `NOT_READY`
 
-## Pages
+The local certificates are reproducible. The historical empirical report is retained, but its raw JSON is not committed and was not regenerated in this clone.
 
 | Page | Status |
 | --- | --- |
-| [Claim 1 — Heavy-tail rate](#/claim-1-heavy-tail-rate) | VERIFIED (symbolic + empirical) |
-| [Claim 2 — Tail-index adaptivity](#/claim-2-tail-index-adaptivity) | VERIFIED (algorithm proof + grid) |
-| [Claim 3 — Lower bound](#/claim-3-lower-bound) | VERIFIED (exact Decimal) |
-| [Claim 4 — AdaGrad-Norm faster rate](#/claim-4-adagrad-norm) | VERIFIED (symbolic + empirical) |
-| [Claim 5 — Limitation](#/claim-5-limitation) | VERIFIED (exact Fraction) |
-| [Methods](#/methods) | |
-| [Negative controls](#/negative-controls) | |
-| [Conclusion](#/conclusion) | |
+| [Claim 1 — Heavy-tail rate](#/claim-1-heavy-tail-rate) | `VERIFIED_SCOPED` |
+| [Claim 2 — Tail-index adaptivity](#/claim-2-tail-index-adaptivity) | `VERIFIED_SCOPED` |
+| [Claim 3 — Direct hard instance](#/claim-3-hard-function) | `VERIFIED_SCOPED` |
+| [Claim 3 — Historical lower-bound page](#/claim-3-lower-bound) | historical locator |
+| [Claim 4 — AdaGrad-Norm rate](#/claim-4-adagrad-norm) | `VERIFIED_SCOPED_WITH_EMPIRICAL_LIMITS` |
+| [Claim 5 — Limitation](#/claim-5-limitation) | `DOCUMENTED_LIMITATION` |
+| [Methods](#/methods) | source and evidence paths |
+| [Negative controls](#/negative-controls) | local tests and rejected mutations |
+| [Conclusion](#/conclusion) | scoped release decision |
+
+See the repository [README](https://github.com/MachineLearning-Nerd/icml26-heavy-tail-adagrad) for the citation, thank-you note, branch map, and exact reproduction commands.

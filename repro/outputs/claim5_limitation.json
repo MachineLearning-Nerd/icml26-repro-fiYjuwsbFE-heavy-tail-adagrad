@@ -1,0 +1,49 @@
+{
+  "all_checks_passed": true,
+  "checks": {
+    "adagrad_nonpositive_on_1_to_4_over_3": true,
+    "adagrad_norm_positive_for_all_tested_p": true,
+    "adagrad_positive_above_4_over_3": true
+  },
+  "claim": "C5_AdaGrad_bound_limitation_at_p_le_4_over_3",
+  "interpretation": "Theorem 3.1's exponent is nonpositive through p=4/3, so its stated guarantee is vacuous there. This records a proof limitation; it does not prove that AdaGrad fails empirically below the threshold.",
+  "rows": [
+    {
+      "adagrad_exponent": "-7/44",
+      "adagrad_norm_exponent": "1/22",
+      "p": "11/10"
+    },
+    {
+      "adagrad_exponent": "-1/12",
+      "adagrad_norm_exponent": "1/12",
+      "p": "6/5"
+    },
+    {
+      "adagrad_exponent": "-1/52",
+      "adagrad_norm_exponent": "3/26",
+      "p": "13/10"
+    },
+    {
+      "adagrad_exponent": "0",
+      "adagrad_norm_exponent": "1/8",
+      "p": "4/3"
+    },
+    {
+      "adagrad_exponent": "1/28",
+      "adagrad_norm_exponent": "1/7",
+      "p": "7/5"
+    },
+    {
+      "adagrad_exponent": "1/8",
+      "adagrad_norm_exponent": "3/16",
+      "p": "8/5"
+    },
+    {
+      "adagrad_exponent": "1/4",
+      "adagrad_norm_exponent": "1/4",
+      "p": "2"
+    }
+  ],
+  "source_scope": "Theorem 3.1 and the limitations discussion in the paper conclusion",
+  "verdict": "DOCUMENTED_LIMITATION"
+}
